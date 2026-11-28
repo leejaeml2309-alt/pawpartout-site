@@ -337,7 +337,7 @@ MOTIFS={'seed':m_seed,'hex':m_hex,'phyllo':m_phyllo,'waves':m_waves,'nautilus':m
 SECTIONS=[
  # key, label, sub, href(None=soon), motif, metal, why
  ('ppc','PetPolicyCheck','Pet travel rules','https://petpolicycheck.com/','seed','gold','The master frame: the Seed of Life is the rosace itself.'),
- ('news','Paw News','Rule updates','https://petpolicycheck.com/news/','waves','platinum','A sine wave constructed on the rosace: news travels as a measured oscillation.'),
+ ('news','Paw News','Rule updates','/news/','waves','platinum','A sine wave constructed on the rosace: news travels as a measured oscillation.'),
  ('blog','Blog','Tickets & Tails','https://ticketsntails.com/','metatron','gold','Metatron\'s Cube: thirteen circles joined by straight lines — a story with its own architecture, not a spiral.'),
  ('books','Books','Future Noctis','/books/','nautilus','gold','A chambered nautilus: a logarithmic spiral of several turns, curved septa, and a golden-rectangle construction.'),
  ('shop','Paw Shop','Gear for pets','/shop/','hex','copper','Beehive cells: an ordered store of good things.'),
