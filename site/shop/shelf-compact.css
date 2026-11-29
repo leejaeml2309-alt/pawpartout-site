@@ -1,7 +1,7 @@
 /* Paw Shop compact catalog (2026-11-29, local preview)
-   Compact face: photo + 2-line name + CHECK PRICE ON AMAZON only.
+   Compact face: photo + 2-line name + View at Amazon only.
    Description, tip, size and caution live in the detail dialog.
-   No static prices — Amazon Associates and house rule. The price place is the button.
+   No static prices — Amazon Associates and house rule. The CTA is View at Amazon.
    Loaded only on shelf pages, after pp.css. */
 
 :root{
@@ -475,3 +475,31 @@ html.pp-shelf-modal-open body{overflow:hidden}
 @media (max-width:639px){
   .pp-shelf-modal-actions .cm-amazon{flex:1 1 100%;width:100%}
 }
+
+/* Editorial stills already in the repo (door style: photorealistic, golden light). */
+.pp-well--scene .lin{display:none}
+.pp-well-img--scene{
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 45%;
+  filter:none;
+}
+.pp-shelf-modal-photo--scene{
+  aspect-ratio:4/3;
+  border-radius:160px 160px 12px 12px / 120px 120px 12px 12px;
+  background:#091228;
+}
+.pp-shelf-modal-photo--scene img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;
+}
+
+/* Discreet affiliate line, one occurrence next to the grid. 14px minimum. */
+.pp-aff-line{
+  margin:0 0 14px;
+  font:400 14px/1.45 var(--text, "Inter", system-ui, sans-serif);
+  color:var(--mut, #aab3c5);
+  max-width:46rem;
+}
+.cm-section .pp-aff-line{margin:8px 0 16px}

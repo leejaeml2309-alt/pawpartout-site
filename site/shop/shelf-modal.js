@@ -52,7 +52,11 @@
 
     if (well) {
       var photo = document.createElement('div');
-      photo.className = well.classList.contains('cm-photo') ? 'pp-shelf-modal-photo pp-shelf-modal-photo--photo' : 'pp-shelf-modal-photo';
+      photo.className = well.classList.contains('cm-photo')
+        ? 'pp-shelf-modal-photo pp-shelf-modal-photo--photo'
+        : (well.classList.contains('pp-well--scene')
+          ? 'pp-shelf-modal-photo pp-shelf-modal-photo--scene'
+          : 'pp-shelf-modal-photo');
       photo.innerHTML = well.innerHTML;
       var photoImgs = photo.querySelectorAll('img');
       for (var i = 0; i < photoImgs.length; i++) {
