@@ -704,16 +704,15 @@ html[data-style="mandala"] .wheel .core{
     flex:0 0 var(--frame);
     scroll-snap-align:start;
   }
-  /* Filled photomontages first so the tone can be judged on the first screen,
-     then the empty frames in clockwise rosace order. */
-  .rf[data-k="books"]{order:1}
-  .rf[data-k="products"]{order:2}
-  .rf[data-k="camping"]{order:3}
-  .rf[data-k="ppc"]{order:4}
-  .rf[data-k="news"]{order:5}
-  .rf[data-k="blog"]{order:6}
-  .rf[data-k="forum"]{order:7}
-  .rf[data-k="adoption"]{order:8}
+  /* Clockwise order, same as the rosace, starting at the top petal. */
+  .rf[data-k="ppc"]{order:1}
+  .rf[data-k="news"]{order:2}
+  .rf[data-k="blog"]{order:3}
+  .rf[data-k="books"]{order:4}
+  .rf[data-k="products"]{order:5}
+  .rf[data-k="forum"]{order:6}
+  .rf[data-k="adoption"]{order:7}
+  .rf[data-k="camping"]{order:8}
   .rf[data-k="stays"]{order:9}
   .rf[data-k="events"]{order:10}
   .rf[data-k="memories"]{order:11}
