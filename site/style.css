@@ -585,3 +585,177 @@ html[data-style="mandala"] .wheel .core{
   }
   .wheel .node .lbl b{font-size:.64rem;line-height:1.1}
 }
+
+/* ===== rosace side frames (rosace-frames-20261129, preview) =====
+   6 identical frames on each side of the rosace on PC (≥1280px).
+   On narrower screens, a compact horizontal strip under the rosace.
+   Frames are decorative: they do not add a second link beside the pills.
+   Hover/focus on a filled frame highlights the matching pill, and vice versa. */
+.rf-layout{width:100%;max-width:100%}
+.rf-stage{list-style:none}
+.rf-col{list-style:none;margin:0;padding:0}
+.rf{
+  --rf-bd:#d9b765;
+  box-sizing:border-box;
+  width:var(--frame,110px);
+  height:var(--frame,110px);
+  min-width:var(--frame,110px);
+  max-width:var(--frame,110px);
+  min-height:var(--frame,110px);
+  max-height:var(--frame,110px);
+  margin:0;
+  padding:3px;
+  border:1px solid var(--rf-bd);
+  border-radius:8px;
+  background:#071330;
+  box-shadow:0 0 0 1px #3a220544,0 8px 18px #0006;
+  overflow:hidden;
+}
+.rf-mat{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:5px;
+  background:linear-gradient(180deg,#0c1f45,#071330 70%);
+  overflow:hidden;
+}
+.rf-has .rf-mat{background:#071330}
+.rf img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:5px;
+}
+
+/* PC: 6+6 in the empty side margins, without moving the rosace or its pills */
+@media (min-width:1280px){
+  .wheel-sec{
+    --fgap:8px;
+    --side-pad:16px;
+    --col-gap:12px;
+    --lbl-out:140px;
+    --avail:calc(50vw - (var(--rosace-W) / 2) - var(--lbl-out) - var(--side-pad) - var(--col-gap));
+    --frame:min(132px, max(96px, calc((var(--avail) - var(--fgap)) / 2)));
+    --col-w:calc(var(--frame) * 2 + var(--fgap));
+  }
+  .rf-layout{
+    display:grid;
+    grid-template-columns:var(--col-w) minmax(var(--lbl-out),1fr) auto minmax(var(--lbl-out),1fr) var(--col-w);
+    align-items:center;
+    column-gap:0;
+    padding:0 var(--side-pad);
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+  }
+  .rf-stage{display:contents}
+  .rf-col{
+    display:grid;
+    grid-template-columns:repeat(2,var(--frame));
+    grid-template-rows:repeat(3,var(--frame));
+    gap:var(--fgap);
+    width:var(--col-w);
+    pointer-events:auto;
+  }
+  .rf-col-l{grid-column:1;grid-row:1;justify-self:start;align-self:center}
+  .rf-layout > .wheel{grid-column:3;grid-row:1;margin-left:0;margin-right:0;align-self:center}
+  .rf-col-r{grid-column:5;grid-row:1;justify-self:end;align-self:center}
+  .rf-layout{grid-template-rows:auto}
+}
+
+/* Mobile / tablet (390 and 853): compact horizontal strip under the rosace.
+   Side gaps are too narrow for columns (≈25px at 390, ≈74px at 853).
+   A 3×N grid would add ~400px and push the rosace off short first screens.
+   The strip keeps the full rosace on the first screen and shows several frames. */
+@media (max-width:1279px){
+  .wheel-sec{--frame:84px;--fgap:8px}
+  .rf-layout{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    padding:0;
+  }
+  .rf-stage{
+    order:2;
+    display:flex;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    gap:var(--fgap);
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:16px;
+    -webkit-overflow-scrolling:touch;
+    padding:8px 16px 14px;
+    scrollbar-width:thin;
+    scrollbar-color:#d9b76555 transparent;
+  }
+  .rf-col{display:contents}
+  .rf{
+    flex:0 0 var(--frame);
+    scroll-snap-align:start;
+  }
+  /* Filled photomontages first so the tone can be judged on the first screen,
+     then the empty frames in clockwise rosace order. */
+  .rf[data-k="books"]{order:1}
+  .rf[data-k="products"]{order:2}
+  .rf[data-k="camping"]{order:3}
+  .rf[data-k="ppc"]{order:4}
+  .rf[data-k="news"]{order:5}
+  .rf[data-k="blog"]{order:6}
+  .rf[data-k="forum"]{order:7}
+  .rf[data-k="adoption"]{order:8}
+  .rf[data-k="stays"]{order:9}
+  .rf[data-k="events"]{order:10}
+  .rf[data-k="memories"]{order:11}
+  .rf[data-k="vet"]{order:12}
+}
+@media (min-width:641px) and (max-width:1279px){
+  .wheel-sec{--frame:92px;--fgap:10px}
+}
+
+/* Hover / data-hl: highlight the matching pill (and its frame).
+   Never transform the .node itself — its position uses rotate/translate. */
+.wheel-sec[data-hl] .node[data-k] .dot{transition:box-shadow .2s ease,transform .2s ease}
+.wheel-sec[data-hl="ppc"] .node[data-k="ppc"] .dot,
+.wheel-sec[data-hl="news"] .node[data-k="news"] .dot,
+.wheel-sec[data-hl="blog"] .node[data-k="blog"] .dot,
+.wheel-sec[data-hl="books"] .node[data-k="books"] .dot,
+.wheel-sec[data-hl="products"] .node[data-k="products"] .dot,
+.wheel-sec[data-hl="forum"] .node[data-k="forum"] .dot,
+.wheel-sec[data-hl="adoption"] .node[data-k="adoption"] .dot,
+.wheel-sec[data-hl="camping"] .node[data-k="camping"] .dot,
+.wheel-sec[data-hl="stays"] .node[data-k="stays"] .dot,
+.wheel-sec[data-hl="events"] .node[data-k="events"] .dot,
+.wheel-sec[data-hl="memories"] .node[data-k="memories"] .dot,
+.wheel-sec[data-hl="vet"] .node[data-k="vet"] .dot{
+  transform:scale(1.08);
+  box-shadow:0 0 0 1px #3a2205,inset 0 0 0 1px #3a2205,0 0 0 4px #0a1d48,0 0 0 5px #f0d58c,0 0 28px #f0d58c88;
+}
+.wheel-sec[data-hl="ppc"] .rf[data-k="ppc"],
+.wheel-sec[data-hl="news"] .rf[data-k="news"],
+.wheel-sec[data-hl="blog"] .rf[data-k="blog"],
+.wheel-sec[data-hl="books"] .rf[data-k="books"],
+.wheel-sec[data-hl="products"] .rf[data-k="products"],
+.wheel-sec[data-hl="forum"] .rf[data-k="forum"],
+.wheel-sec[data-hl="adoption"] .rf[data-k="adoption"],
+.wheel-sec[data-hl="camping"] .rf[data-k="camping"],
+.wheel-sec[data-hl="stays"] .rf[data-k="stays"],
+.wheel-sec[data-hl="events"] .rf[data-k="events"],
+.wheel-sec[data-hl="memories"] .rf[data-k="memories"],
+.wheel-sec[data-hl="vet"] .rf[data-k="vet"]{
+  border-color:#f0d58c;
+  box-shadow:0 0 0 1px #3a2205,0 0 0 3px #f0d58c88,0 8px 18px #0006;
+}
+@media (prefers-reduced-motion:reduce){
+  .wheel-sec[data-hl] .node[data-k] .dot{transition:none}
+}
