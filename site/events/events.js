@@ -10,18 +10,15 @@
 
   const state = { category: 'all', country: 'all', species: 'all' };
 
+  // Expiry follows Korea time (KST, UTC+9), like /expires.js and the nightly cleanup (Marc, 29/11/2026).
   function todayISO() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + day;
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   }
 
   const today = todayISO();
 
   function isExpired(card) {
-    const end = card && card.getAttribute('data-end-date');
+    const end = card && (card.parentNode.getAttribute('data-expires') || card.getAttribute('data-end-date'));
     return !!(end && end < today);
   }
 
