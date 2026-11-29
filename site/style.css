@@ -641,20 +641,24 @@ html[data-style="mandala"] .wheel .core{
     --W:var(--rosace-W);
     --R:calc(var(--W) * .41);
     --dot:64px;
-    --fgap:8px;
+    /* Generous uniform gap, 24px at the 1280×800 rosace (W≈435.56px),
+       rounded to a whole pixel and scaled with the wheel so it stays
+       proportional at 1440. Same value horizontally and vertically. */
+    --fgap:round(nearest, calc(var(--W) * 24 / 435.56), 1px);
     --side-pad:16px;
-    --near:12px;
-    /* Label overhang past the wheel edge + a 12px gap to the inner frame.
+    --near:18px;
+    /* Label overhang past the wheel edge + at least 16px to the nearest pill.
        Overhang = lbl width + 10px node gap + half-dot − (W/2 − R). */
     --gutter:calc(var(--R) - var(--W) / 2 + var(--dot) / 2 + 146px + var(--near));
     --avail:calc(50vw - (var(--rosace-W) / 2) - var(--gutter) - var(--side-pad));
-    --frame:min(132px, max(96px, calc((var(--avail) - var(--fgap)) / 2)));
+    /* Round the frame down so the 16px pill margin is never eaten by subpixels. */
+    --frame:max(96px, min(132px, round(down, calc((var(--avail) - var(--fgap)) / 2), 1px)));
     --col-w:calc(var(--frame) * 2 + var(--fgap));
     --block-h:calc(var(--frame) * 3 + var(--fgap) * 2);
   }
-  /* Wheel stays in normal flow and centred. The two 2×3 blocks are taken out of
-     flow and placed as exact mirrors of 50% ± (W/2 + gutter), so the symmetry
-     delta is 0 by construction (no unequal 1fr rounding). */
+  /* Wheel stays in normal flow and centred. The two 2×3 blocks live in a
+     single stage centred with left:50% + translateX(-50%), so left and right
+     are exact mirrors (no left/right property rounding mismatch). */
   .rf-layout{
     display:block;
     position:relative;
@@ -664,8 +668,22 @@ html[data-style="mandala"] .wheel .core{
     padding:0;
     overflow:visible;
   }
-  .rf-stage{display:contents}
+  .rf-stage{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:flex-start;
+    position:absolute;
+    position-anchor:--rf-wheel;
+    left:anchor(center);
+    top:calc(anchor(top) + (var(--W) - var(--block-h)) / 2);
+    width:calc(var(--W) + 2 * var(--gutter) + 2 * var(--col-w));
+    transform:translateX(-50%);
+    pointer-events:none;
+    z-index:0;
+  }
   .rf-layout > .wheel{
+    anchor-name:--rf-wheel;
     margin-left:auto;
     margin-right:auto;
     position:relative;
@@ -681,19 +699,12 @@ html[data-style="mandala"] .wheel .core{
     width:var(--col-w);
     height:var(--block-h);
     margin:0;
-    position:absolute;
-    top:calc((var(--W) - var(--block-h)) / 2);
+    position:relative;
+    top:auto;
+    left:auto;
+    right:auto;
     overflow:visible;
     pointer-events:none;
-    z-index:0;
-  }
-  .rf-col-l{
-    right:calc(50% + var(--W) / 2 + var(--gutter));
-    left:auto;
-  }
-  .rf-col-r{
-    left:calc(50% + var(--W) / 2 + var(--gutter));
-    right:auto;
   }
   .rf{position:relative;z-index:0;top:auto;left:auto;right:auto}
 

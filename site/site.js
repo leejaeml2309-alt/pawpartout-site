@@ -424,3 +424,63 @@
     reveal();
   });
 })();
+
+/* Keep the decorative 2×3 frame blocks exact mirrors of the rosace centre. */
+(function () {
+  var STYLES = ['left','top','width','transform','display','position'];
+  function clear(el, extra) {
+    if (!el) return;
+    STYLES.concat(extra || []).forEach(function (p) { el.style[p] = ''; });
+  }
+  function pxVar(host, name) {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:var(' + name + ')';
+    host.appendChild(probe);
+    var w = probe.getBoundingClientRect().width;
+    host.removeChild(probe);
+    return w;
+  }
+  function snap64(n) { return Math.round(n * 64) / 64; }
+  function align() {
+    var wheel = document.getElementById('wheel');
+    var layout = document.querySelector('.rf-layout');
+    var stage = layout && layout.querySelector('.rf-stage');
+    var colL = stage && stage.querySelector('.rf-col-l');
+    var colR = stage && stage.querySelector('.rf-col-r');
+    var sec = layout && (layout.closest('.wheel-sec') || layout);
+    if (!wheel || !layout || !stage || !colL || !colR || !sec) return;
+    if (!window.matchMedia('(min-width: 1280px)').matches) {
+      clear(stage);
+      clear(colL);
+      clear(colR);
+      return;
+    }
+    var wr = wheel.getBoundingClientRect();
+    var lr = layout.getBoundingClientRect();
+    var colW = pxVar(sec, '--col-w');
+    var gutter = pxVar(sec, '--gutter');
+    var blockH = pxVar(sec, '--block-h');
+    if (!colW || !gutter || !blockH) return;
+    var cx = wr.left + wr.width / 2 - lr.left;
+    var inset = wr.width / 2 + gutter;
+    var idealL = cx - inset - colW;
+    var leftX = snap64(idealL);
+    var rightX = 2 * cx - leftX - colW;
+    var top = wr.top - lr.top + (wr.height - blockH) / 2;
+    stage.style.left = '0px';
+    stage.style.width = '100%';
+    stage.style.transform = 'none';
+    stage.style.display = 'block';
+    stage.style.top = top + 'px';
+    colL.style.position = 'absolute';
+    colR.style.position = 'absolute';
+    colL.style.top = '0px';
+    colR.style.top = '0px';
+    colL.style.left = leftX + 'px';
+    colR.style.left = rightX + 'px';
+  }
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+  if (document.readyState === 'complete') align();
+  else document.addEventListener('DOMContentLoaded', align);
+})();
