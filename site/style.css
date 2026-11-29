@@ -586,12 +586,13 @@ html[data-style="mandala"] .wheel .core{
   .wheel .node .lbl b{font-size:.64rem;line-height:1.1}
 }
 
-/* ===== rosace side frames (rosace-frames-20261129, preview) =====
+/* ===== rosace side frames (rosace-frames-20261129) =====
    6 identical frames on each side of the rosace on PC (≥1280px),
    each on the same side as its section pill and as close as possible to it.
-   On narrower screens (including 1100 and 390), a compact horizontal strip
-   under the rosace. Frames are purely decorative: no link, no button,
-   no hover tied to a pill, pointer-events:none, aria-hidden. */
+   Below 1280px: exactly 4 fixed photos under the rosace, no scrolling
+   (a centred row of 4, or a 2×2 grid when a row would shrink below ~78px).
+   Frames are purely decorative: no link, no button, no hover tied to a pill,
+   pointer-events:none, aria-hidden. */
 .rf-layout{width:100%;max-width:100%}
 .rf-stage{list-style:none}
 .rf-col{list-style:none;margin:0;padding:0;pointer-events:none}
@@ -724,7 +725,13 @@ html[data-style="mandala"] .wheel .core{
 }
 
 @media (max-width:1279px){
-  .wheel-sec{--frame:84px;--fgap:8px}
+  .wheel-sec{
+    --rf-pad:16px;
+    --fgap:12px;
+    /* Row of 4, frames identical, gap equal, group centred.
+       Cap at 132px so 853 and 1100 stay clean rather than oversized. */
+    --frame:min(132px, round(down, calc((100vw - 2 * var(--rf-pad) - 3 * var(--fgap)) / 4), 1px));
+  }
   .rf-layout{
     display:flex;
     flex-direction:column;
@@ -739,40 +746,53 @@ html[data-style="mandala"] .wheel .core{
     display:flex;
     flex-direction:row;
     flex-wrap:nowrap;
+    justify-content:center;
+    align-items:center;
     gap:var(--fgap);
     width:100%;
     max-width:100%;
     box-sizing:border-box;
-    overflow-x:auto;
-    overflow-y:hidden;
-    overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory;
-    scroll-padding-inline:16px;
-    -webkit-overflow-scrolling:touch;
-    padding:8px 16px 14px;
-    scrollbar-width:thin;
-    scrollbar-color:#d9b76555 transparent;
+    overflow:hidden;
+    padding:10px var(--rf-pad) 14px;
   }
   .rf-col{display:contents}
+  /* Only the four chosen photos; the other eight stay for the desktop grid. */
+  .rf[data-k]:not([data-k="ppc"]):not([data-k="camping"]):not([data-k="products"]):not([data-k="adoption"]){
+    display:none;
+  }
   .rf{
     position:relative;
     flex:0 0 var(--frame);
-    scroll-snap-align:start;
   }
-  /* Clockwise order, same as the rosace, starting at the top petal. */
   .rf[data-k="ppc"]{order:1}
-  .rf[data-k="news"]{order:2}
-  .rf[data-k="blog"]{order:3}
-  .rf[data-k="books"]{order:4}
-  .rf[data-k="products"]{order:5}
-  .rf[data-k="forum"]{order:6}
-  .rf[data-k="adoption"]{order:7}
-  .rf[data-k="camping"]{order:8}
-  .rf[data-k="stays"]{order:9}
-  .rf[data-k="events"]{order:10}
-  .rf[data-k="memories"]{order:11}
-  .rf[data-k="vet"]{order:12}
+  .rf[data-k="camping"]{order:2}
+  .rf[data-k="products"]{order:3}
+  .rf[data-k="adoption"]{order:4}
 }
-@media (min-width:641px) and (max-width:1279px){
-  .wheel-sec{--frame:92px;--fgap:10px}
+/* Very narrow: a row of 4 would drop below ~78px (4×78 + 3×12 + 32 = 380). */
+@media (max-width:379px){
+  .wheel-sec{
+    --rf-pad:16px;
+    --fgap:12px;
+    --frame:min(160px, round(down, calc((100vw - 2 * var(--rf-pad) - var(--fgap)) / 2), 1px));
+  }
+  .rf-stage{
+    display:grid;
+    grid-template-columns:var(--frame) var(--frame);
+    grid-template-rows:var(--frame) var(--frame);
+    justify-content:center;
+    justify-items:center;
+    align-content:center;
+    gap:var(--fgap);
+    overflow:hidden;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    padding:10px var(--rf-pad) 14px;
+  }
+  .rf{flex:none}
+  .rf[data-k="ppc"]{grid-column:1;grid-row:1;order:1}
+  .rf[data-k="camping"]{grid-column:2;grid-row:1;order:2}
+  .rf[data-k="products"]{grid-column:1;grid-row:2;order:3}
+  .rf[data-k="adoption"]{grid-column:2;grid-row:2;order:4}
 }
