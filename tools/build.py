@@ -1,6 +1,6 @@
 """Builds the Pawpartout shop preview: /shop/, /shop/gifts/, /privacy/, /affiliate-disclosure/.
 Content source: /workspace/gifts-for-pets-20261125/products.json (== live PCC Gifts 59df486a, checked)."""
-import json, html, shutil, os, sys
+import json, html, shutil, os, sys, re
 sys.path.insert(0,os.path.dirname(__file__)); sys.path.insert(0,'/workspace/gifts-gen')
 from motifs import sprite, icon, SECTIONS
 from art import defs as art_defs, use as art_use
@@ -9,6 +9,11 @@ SRC='/workspace/gifts-for-pets-20261125'; PCC_IMG='/workspace/ppc-gifts-illus-20
 e=html.escape
 V='?v=20261127v9'
 d=json.load(open(f'{SRC}/products.json')); P=d['products']; CATS=d['categories']
+AMAZON_TAG='pawpartout-20'
+for _p in P:
+    _u=_p.get('amazon_url') or ''
+    if not _u: continue
+    _p['amazon_url']=re.sub(r'([?&]tag=)[^&]*', rf'\g<1>{AMAZON_TAG}', _u) if 'tag=' in _u else (_u + ('&' if '?' in _u else '?') + 'tag=' + AMAZON_TAG)
 SLUG={'toys-enrichment':'toys','beds-cushions':'beds','travel-accessories':'travel','premium-treats':'treats'}
 DISC='As an Amazon Associate I earn from qualifying purchases.'
 INTRO='Let’s be honest: your pet has been a very good boy (or girl) all year, give or take one shredded couch. Here are the gifts we’d actually wrap, grouped by need, each with an honest card and a tip that actually helps.'

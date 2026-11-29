@@ -20,7 +20,7 @@ async def main():
           const imgs=[...document.images];const bad=imgs.filter(i=>!(i.complete&&i.naturalWidth>0)).map(i=>i.src);
           const az=[...document.querySelectorAll('a[href*="amazon."]')];
           return {sw:document.documentElement.scrollWidth,W,imgs:imgs.length,badimgs:bad,
-           amazon:az.length,tagged:az.filter(a=>a.href.includes('tag=petpolicychec-20')).length,
+           amazon:az.length,tagged:az.filter(a=>a.href.includes('tag=pawpartout-20')).length,
            relok:az.filter(a=>/sponsored/.test(a.rel)&&/nofollow/.test(a.rel)).length,
            illus:document.querySelectorAll('.pp-illus').length,cards:document.querySelectorAll('.pp-card').length}}""")
         if mode=='full': await pg.screenshot(path=out,full_page=True)
