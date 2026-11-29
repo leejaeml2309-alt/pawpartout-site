@@ -1,7 +1,6 @@
-/* Paw Shop shelves: identical card height across every row, aligned slots. 2026-11-29 */
-.pp-grid{
-  align-items:stretch;
-}
+/* Paw Shop shelves: full descriptions always; equal card height only in multi-column. 2026-11-29 v2 */
+
+/* Integer column widths so wells (aspect-ratio) stay the same height in a row. */
 @media (min-width:1061px){
   .pp-grid{
     width:calc(3 * round(down, (100% - 52px) / 3, 1px) + 52px);
@@ -17,7 +16,7 @@
   }
 }
 
-/* Drop subgrid (it only equalised a single row) so every card uses the same fixed slots. */
+/* Turn off subgrid so a page-wide min-height can equalise every card. */
 @supports (grid-template-rows:subgrid){
   @media (min-width:721px){
     .pp-grid > .pp-card{
@@ -25,83 +24,49 @@
       grid-template-rows:none;grid-row:auto;height:auto;
     }
     .pp-card-in{
-      display:flex;flex-direction:column;
-      grid-template-rows:none;grid-row:auto;flex:1 0 auto;min-height:0;
+      display:flex;flex-direction:column;flex:1 1 auto;
+      grid-template-rows:none;grid-row:auto;min-height:0;
     }
     .pp-body{
-      display:flex;flex-direction:column;
+      display:flex;flex-direction:column;flex:1 1 auto;
       grid-template-rows:none;grid-row:auto;
-      padding:0;flex:1 0 auto;min-height:0;
+      padding:0;min-height:0;
     }
   }
 }
 
-.pp-grid > .pp-card{height:auto;}
-.pp-well{flex:none;}
+.pp-grid{align-items:stretch}
+.pp-well{flex:none}
+.pp-copy{flex:none}
 
-.pp-meta{
-  min-height:1.6em;
-}
-.pp-name{
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
-  line-clamp:2;
-  overflow:hidden;
-  height:calc(1.34rem * 1.2 * 2);
-  margin:10px 0 0;
-}
-.pp-brandn{
-  margin:2px 0 10px;
-  height:calc(.84rem * 1.6);
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-.pp-text{
-  margin:0 0 14px;
-  font-size:.93rem;
-  line-height:1.6;
-  height:calc(.93rem * 1.6 * 9);
-  overflow-x:hidden;
-  overflow-y:auto;
-  scrollbar-gutter:stable;
-  scrollbar-width:thin;
-  scrollbar-color:#d4af6355 transparent;
-}
-.pp-text::-webkit-scrollbar,
-.pp-notes::-webkit-scrollbar{width:6px}
-.pp-text::-webkit-scrollbar-thumb,
-.pp-notes::-webkit-scrollbar-thumb{background:#d4af6355;border-radius:99px}
-
-/* 8-line tip (padding included) plus the notes bottom padding. Longer tip + caution scroll. */
+/* Descriptions and titles must stay whole: no clamp, no inner scroll. */
+.pp-name,
+.pp-brandn,
+.pp-text,
+.pp-tip,
+.pp-caution,
 .pp-notes{
-  height:calc(24px + (.88rem * 1.6 * 8) + 14px);
-  overflow-x:hidden;
-  overflow-y:auto;
-  scrollbar-gutter:stable;
-  scrollbar-width:thin;
-  scrollbar-color:#d4af6355 transparent;
-  flex:none;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  -webkit-line-clamp:unset;
+  line-clamp:unset;
+  display:block;
 }
-.pp-notes .pp-tip:only-child{flex:1 1 auto;min-height:0;}
-.pp-body > .pp-size{
-  width:100%;
-  min-height:46px;
-  height:46px;
-  overflow:hidden;
-  flex:none;
-  align-self:stretch;
+.pp-notes{display:flex;flex-direction:column}
+.pp-name{display:block}
+
+/* Multi-column: pin Tip / size / CTA to the bottom; the gap sits under the description. */
+@media (min-width:721px){
+  .pp-notes{margin-top:auto}
 }
-/* Open size details may grow; keep the closed slot aligned. When open, allow overflow
-   without changing the neighbouring card heights (absolute? no — would overlap).
-   Leave height auto when [open] so the full options stay readable; card heights then
-   differ only while a details is open, which is expected. Closed state is the audit state. */
-.pp-body > .pp-size[open]{height:auto;overflow:visible;}
-.pp-body > .pp-actions{
-  width:100%;
-  min-height:66px;
-  height:66px;
-  flex:none;
-  align-self:stretch;
+
+/* One column: natural height, no leftover min-height, no empty block under the text. */
+@media (max-width:720px){
+  .pp-grid > .pp-card,
+  .pp-card-in,
+  .pp-body{height:auto;min-height:0!important}
+  .pp-notes{margin-top:0}
+  .pp-body > .pp-size,
+  .pp-body > .pp-actions{margin-top:0}
 }
