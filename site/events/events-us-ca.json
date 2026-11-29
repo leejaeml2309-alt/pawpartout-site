@@ -2,25 +2,25 @@
   "generated_at": "2026-11-27T22:20:02+09:00",
   "scope": "USA and Canada only. Festivals, fairs, shows, and competitions for dogs and cats, compiled for the Events & Festivals section of pawpartout.com. All dates, rules, and URLs were verified from official sources on 27 November 2026. Nothing was invented.",
   "state_or_province_format": "Two-letter codes for US states and Canadian provinces (e.g., NY, CA, ON, QC, AB).",
-  "total_events": 22,
+  "total_events": 21,
   "counts": {
     "by_category": {
-      "Dog & Cat Shows & Salon Competitions": 6,
+      "Dog & Cat Shows & Salon Competitions": 5,
       "Pet Expos & Fairs": 6,
       "Outdoor Pet Festivals & Community Events": 5,
       "Canine Sports & Agility Competitions": 5
     },
     "by_country": {
       "USA": 16,
-      "Canada": 6
+      "Canada": 5
     },
     "by_species": {
       "Dogs": 13,
-      "Cats": 3,
+      "Cats": 2,
       "Dogs & Cats": 6
     },
     "by_audience": {
-      "Public": 20,
+      "Public": 19,
       "Trade / Industry": 2
     }
   },
@@ -84,21 +84,6 @@
       "official_url": "https://cfa.org/catexpo/",
       "end_date": "2027-10-10",
       "expires": "2027-10-10"
-    },
-    {
-      "name": "Club Félin de Montréal Cat Show",
-      "category": "Dog & Cat Shows & Salon Competitions",
-      "country": "Canada",
-      "city": "Laval",
-      "state_or_province": "QC",
-      "dates_or_season": "November 28–29, 2026",
-      "species": "Cats",
-      "audience": "Public",
-      "visitor_pets_allowed": "Check official site before attending",
-      "summary": "This Canadian Cat Association championship show, hosted by Club Félin de Montréal at College Letendre in Laval, is one of Quebec’s upcoming pedigreed and household-pet cat shows.",
-      "official_url": "https://www.cca-afc.com/Shows/ShowSchedule",
-      "end_date": "2026-11-29",
-      "expires": "2026-11-29"
     },
     {
       "name": "Canadian Cat Fanciers' Club Show",
