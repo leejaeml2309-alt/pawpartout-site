@@ -424,30 +424,3 @@
     reveal();
   });
 })();
-
-/* Decorative rosace frames: hover/focus highlights the matching pill (no second link). */
-(function () {
-  var sec = document.getElementById('rosace');
-  if (!sec || !sec.querySelector('.rf-stage')) return;
-  function keyFrom(el) {
-    if (!el || !el.closest) return null;
-    var rf = el.closest('.rf-has, .node');
-    return rf ? rf.getAttribute('data-k') : null;
-  }
-  function setHl(k) {
-    if (k) sec.setAttribute('data-hl', k);
-    else sec.removeAttribute('data-hl');
-  }
-  sec.addEventListener('pointerover', function (e) { setHl(keyFrom(e.target)); });
-  sec.addEventListener('pointerout', function (e) {
-    var to = e.relatedTarget;
-    if (to && sec.contains(to) && keyFrom(to)) return;
-    setHl(null);
-  });
-  sec.addEventListener('focusin', function (e) { setHl(keyFrom(e.target)); });
-  sec.addEventListener('focusout', function (e) {
-    var to = e.relatedTarget;
-    if (to && sec.contains(to) && keyFrom(to)) return;
-    setHl(null);
-  });
-})();
