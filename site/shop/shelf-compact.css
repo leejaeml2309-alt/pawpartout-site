@@ -629,6 +629,35 @@ html.pp-shelf-modal-open body{overflow:hidden}
   object-position:center 45%;
   filter:none;
 }
+
+/* Creator Connections: visible Sponsored label, overlaid so card geometry stays identical. */
+.pp-sponsored{
+  position:absolute;
+  left:10px;
+  bottom:8px;
+  z-index:3;
+  margin:0;
+  padding:3px 7px;
+  font:700 10px/1.2 var(--text, "Inter", system-ui, sans-serif);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#071330;
+  background:rgba(255,248,235,.94);
+  border:1px solid rgba(201,162,70,.55);
+  border-radius:2px;
+  pointer-events:none;
+  box-shadow:0 1px 2px rgba(7,19,48,.12);
+}
+.pp-shelf-modal-photo .pp-sponsored{
+  left:12px;
+  bottom:10px;
+}
+.pp-shelf-modal .pp-size a{
+  color:var(--mt, #e8c05a);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+
 .pp-shelf-modal-photo--scene{
   aspect-ratio:4/3;
   border-radius:160px 160px 12px 12px / 120px 120px 12px 12px;
