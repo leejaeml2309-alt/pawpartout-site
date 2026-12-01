@@ -571,3 +571,14 @@ a.cm-card:focus-visible{outline:2px solid #f3d98f;outline-offset:3px}
   }
   .cm-pill{height:24px}
 }
+
+
+/* 2026-12-01hc · center camping headings and card text (first-screen metrics unchanged) */
+.cm-kicker,
+.cm-h2,
+.cm-lead,
+.cm-card h2,
+.cm-card p,
+.cm-name,
+.cm-sum{text-align:center;}
+.cm-kicker,.cm-h2,.cm-lead{margin-left:auto;margin-right:auto;}

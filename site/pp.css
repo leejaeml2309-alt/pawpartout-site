@@ -367,3 +367,13 @@ img{max-width:100%;height:auto}
   .pp-door h3{margin:8px 0 2px}
   .pp-door .go{padding-top:6px}
 }
+
+
+/* 2026-12-01hc · systematic text centering (typography only; first-screen font/padding/gaps unchanged) */
+.pp-hero > div{text-align:center;}
+.pp-eyebrow{justify-content:center;}
+.pp-hero h1,
+.pp-sub{text-align:center;}
+.pp-intro{text-align:center;margin-left:auto;margin-right:auto;}
+.pp-crumbs{text-align:center;}
+.pp-disc{justify-content:center;text-align:center;}

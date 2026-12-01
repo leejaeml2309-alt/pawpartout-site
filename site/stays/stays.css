@@ -463,3 +463,15 @@
     overflow:hidden;line-height:16px;
   }
 }
+
+
+/* 2026-12-01hc · center stay card text (heights/line-clamps unchanged) */
+.st-card h2,
+.st-name,
+.st-sum,
+.st-meta,
+.st-loc,
+.st-flab{text-align:center;}
+.st-filters,
+.st-fg{text-align:center;}
+.st-pills{justify-content:center;}

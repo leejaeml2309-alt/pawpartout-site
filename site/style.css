@@ -818,3 +818,17 @@ html[data-style="mandala"] .wheel .core{
     margin:0 auto 8px;
   }
 }
+
+
+/* 2026-12-01hc · systematic centering of books/home kickers, titles, ledes */
+.eyebrow,
+.lede,
+.page-books .hero,
+.page-books h1,
+.books-head,
+.book-group-h,
+.pp-sec-head,
+.pp-sec-head h2,
+.pp-sec-lede{text-align:center;}
+.lede,
+.pp-sec-lede{margin-left:auto;margin-right:auto;}

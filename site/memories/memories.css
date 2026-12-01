@@ -184,3 +184,9 @@
   .tm-band{min-height:5.55rem;height:5.55rem;padding:8px 8px 10px}
   .tm-name,.tm-cap{flex-shrink:0}
 }
+
+
+/* 2026-12-01hc · center Polaroid names and captions (frame heights unchanged) */
+.tm-name,
+.tm-cap,
+.tm-band{text-align:center;}

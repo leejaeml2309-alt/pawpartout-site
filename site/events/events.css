@@ -318,3 +318,15 @@
     overflow:hidden;line-height:20px;
   }
 }
+
+
+/* 2026-12-01hc · center event card text (heights/line-clamps unchanged) */
+.ev-card h2,
+.ev-name,
+.ev-sum,
+.ev-meta,
+.ev-loc,
+.ev-flab{text-align:center;}
+.ev-filters,
+.ev-fg{text-align:center;}
+.ev-pills{justify-content:center;}

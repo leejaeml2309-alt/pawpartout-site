@@ -688,3 +688,10 @@
   .edition{margin-top:10px}
   .an-door{padding:16px 16px 14px}
 }
+
+
+/* 2026-12-01hc · keep masthead/cards centered; center section heads if any remain left */
+.masthead,
+.mast-title,
+.edition,
+.edition-bar{text-align:center;}
