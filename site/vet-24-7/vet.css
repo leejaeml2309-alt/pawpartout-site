@@ -438,3 +438,17 @@
 @media print{
   .vet-top,.vet-hero,.vet-command,.vfoot,.skip{display:none!important}
 }
+/* 2026-12-01 lot: breadcrumb (replaces back button), dated sources, lost & found entry */
+.vet-crumbs{font-size:.86rem;color:var(--mut)}
+.vet-crumbs a{color:var(--au-l);text-decoration:none}
+.vet-crumbs a:hover{text-decoration:underline}
+.vet-sources{margin:18px auto 0;max-width:46rem;font-size:.86rem;color:var(--mut);text-align:center}
+.vet-sources a{color:var(--au-l)}
+.vet-lost{padding-top:6px;padding-bottom:26px}
+.lost-card{position:relative;display:grid;gap:6px;max-width:46rem;margin:0 auto;padding:20px 56px 20px 22px;border-radius:16px;border:var(--ok-line);background:linear-gradient(180deg,#0e2452,#0a1a3c);color:var(--ink);text-decoration:none}
+.lost-card b{font:400 1.3rem/1.2 var(--disp);color:var(--head)}
+.lost-card .eyebrow{margin:0}
+.lost-card:hover{border-color:var(--au-l)}
+.lost-go{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--au-l)}
+@media print{.vet-lost,.vet-sources{display:none}}
+@media (max-width:640px){.page-vet .vet-top{flex-wrap:wrap;gap:0 12px}.vet-crumbs{flex-basis:100%;padding:0 0 4px;font-size:.8rem}}

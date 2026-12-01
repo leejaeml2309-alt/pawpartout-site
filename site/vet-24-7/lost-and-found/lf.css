@@ -1,0 +1,48 @@
+/* Lost & found page (2026-12-01 preview) */
+.lf-lede{margin:8px auto 0;max-width:36rem;color:var(--ink)}
+.lf-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;padding-top:10px;padding-bottom:30px}
+.lf-card{background:linear-gradient(180deg,#0e2452,#0a1a3c);border:var(--ok-line);border-radius:16px;padding:0}
+.lf-card summary{list-style:none;cursor:pointer;display:grid;gap:4px;min-height:112px;align-content:center;padding:16px 44px 16px 20px;position:relative}
+.lf-card summary::-webkit-details-marker{display:none}
+.lf-card summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--au-l)}
+.lf-card[open] summary::after{content:"−"}
+.lf-card summary b{font:400 1.3rem/1.2 var(--disp);color:var(--head)}
+.lf-sum{font-size:.92rem;color:var(--mut)}
+.lf-card ol{margin:0;padding:0 20px 4px 40px;display:grid;gap:8px;font-size:.95rem}
+.lf-src{margin:12px 20px 18px;font-size:.82rem;color:var(--mut)}
+.lf-src a{color:var(--au-l)}
+.lf-src-c{max-width:46rem;margin:14px auto 0;text-align:center}
+.lf-sheet-sec{padding-top:6px;padding-bottom:40px}
+.lf-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 18px}
+.lf-photo-btn{position:relative;overflow:hidden}
+.lf-photo-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.lf-sheet{--ink-p:#111;box-sizing:border-box;max-width:680px;margin:0 auto;background:#fff;color:var(--ink-p);border-radius:4px;padding:28px 30px;box-shadow:0 14px 40px #0008;font-family:Arial,Helvetica,sans-serif;display:grid;gap:12px}
+.lf-headline select{width:100%;appearance:none;-webkit-appearance:none;border:0;border-bottom:4px solid #111;background:transparent;color:#b3261e;text-align:center;text-align-last:center;font:900 clamp(2rem,7vw,3.6rem)/1.05 Arial,Helvetica,sans-serif;letter-spacing:.04em;padding:0 0 6px;cursor:pointer}
+.lf-photo{height:250px;border:2px dashed #888;display:flex;align-items:center;justify-content:center;background:#f4f4f4 center/contain no-repeat;color:#666;font-size:.95rem}
+.lf-photo.has{border-style:solid;border-color:#111;background-color:#fff}
+.lf-photo.has span{display:none}
+.lf-sheet label{display:block;font:700 .7rem Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#444;margin:0 0 2px}
+.lf-sheet input,.lf-sheet textarea{box-sizing:border-box;width:100%;border:0;border-bottom:1.5px solid #333;border-radius:0;background:transparent;color:#111;font:400 1rem/1.35 Arial,Helvetica,sans-serif;padding:3px 0;resize:none}
+.lf-sheet textarea{background:repeating-linear-gradient(transparent 0 calc(1.35em + 2px),#bbb calc(1.35em + 2px) calc(1.35em + 3px));border-bottom:0;min-height:calc(2 * (1.35em + 3px) + 6px)}
+.lf-sheet input:focus,.lf-sheet textarea:focus,.lf-headline select:focus{outline:2px solid #d4a13a;outline-offset:2px}
+.lf-name input{font:700 1.6rem/1.2 Arial,Helvetica,sans-serif}
+.lf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px}
+.lf-grid-2{grid-template-columns:1fr 1fr}
+.lf-contact{border:3px solid #111;padding:10px 14px 12px}
+.lf-call{margin:0 0 6px;font:900 1.15rem Arial,Helvetica,sans-serif;text-transform:uppercase;text-align:center;color:#111}
+@media (max-width:860px){.lf-steps{grid-template-columns:1fr}.lf-card summary{min-height:0}}
+@media (max-width:520px){.lf-sheet{padding:18px 16px}.lf-grid{grid-template-columns:1fr 1fr}.lf-grid-2{grid-template-columns:1fr}.lf-photo{height:200px}}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important}
+  body.page-lf>*:not(main),.page-lf main>*:not(.lf-sheet-sec),.lf-sheet-sec>*:not(.lf-sheet),#pp-cookie,.pp-cookie{display:none!important}
+  .page-lf main,.lf-sheet-sec{padding:0!important;margin:0!important;max-width:none!important}
+  .lf-sheet{max-width:none;width:100%;box-shadow:none;padding:0;gap:4mm;page-break-inside:avoid;break-inside:avoid}
+  .lf-headline select{font-size:44pt;color:#b3261e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .lf-photo{height:88mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .lf-sheet input::placeholder,.lf-sheet textarea::placeholder{color:transparent}
+  .lf-sheet input,.lf-sheet textarea{font-size:13pt}
+  .lf-name input{font-size:22pt}
+  .lf-grid{grid-template-columns:repeat(3,1fr)}
+  .lf-grid-2{grid-template-columns:1fr 1fr}
+}
