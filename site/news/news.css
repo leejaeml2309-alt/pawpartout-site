@@ -54,9 +54,9 @@
 }
 
 /* Masthead */
-.masthead{text-align:center;margin:0 0 28px}
+.masthead{text-align:center;margin:0 0 0}
 .mast-seal{
-  width:96px;height:96px;margin:2px auto 10px;
+  width:96px;height:96px;margin:2px auto 4px;
 }
 .mast-seal svg{display:block;width:100%;height:100%}
 .mast-title{
