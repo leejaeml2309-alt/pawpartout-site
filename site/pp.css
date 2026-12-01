@@ -336,3 +336,34 @@ img{max-width:100%;height:auto}
   z-index:1;
   pointer-events:none;
 }
+
+
+
+/* Hidden SVG filter defs must not leave a line-box gap above the header. */
+.newsprint-defs{
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden;
+  display:block;
+  pointer-events:none;
+}
+
+/* WDDE-46 · first-screen 1280×800 calibration for Paw Shop hub only (desktop; mobile unchanged) */
+@media (min-width: 1100px){
+  main:has(.pp-doors) .pp-crumbs{margin-top:8px}
+  main:has(.pp-doors) .pp-hero{padding:6px 0 0;gap:18px}
+  main:has(.pp-doors) .pp-hero h1{font-size:clamp(2.15rem,3.1vw,2.65rem);margin:.06em 0 .06em}
+  main:has(.pp-doors) .pp-sub{margin:0 0 6px;font-size:1.06rem;line-height:1.3}
+  main:has(.pp-doors) .pp-intro{font-size:.96rem;line-height:1.4}
+  main:has(.pp-doors) .pp-medal{max-width:136px}
+  main:has(.pp-doors) .pp-rule{margin:8px 0}
+  main:has(.pp-doors) .pp-rule svg{width:120px;height:24px}
+  main:has(.pp-doors) .pp-disc{margin-top:8px;padding-top:8px;padding-bottom:8px}
+  .pp-gifts-invite{margin:0 auto 8px}
+  .pp-gifts-invite .orn-v{height:56px}
+  .pp-gifts-invite-pair{gap:8px}
+  .pp-door .hx{width:min(128px,100%)}
+  .pp-door h3{margin:8px 0 2px}
+  .pp-door .go{padding-top:6px}
+}

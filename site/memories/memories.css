@@ -166,3 +166,20 @@
   cursor:pointer;
 }
 .tm-lb-close:hover{filter:brightness(1.08)}
+
+
+/* WDDE-46 · first-screen 1280×800 calibration (desktop only; mobile unchanged) */
+@media (min-width: 1100px){
+  .pp-crumbs{margin-top:8px}
+  .pp-hero{padding:6px 0 0;gap:18px}
+  .pp-hero h1{font-size:clamp(2.15rem,3.1vw,2.65rem);margin:.06em 0 .06em}
+  .pp-sub{margin:0 0 6px;font-size:1.06rem;line-height:1.3}
+  .pp-intro{font-size:.96rem;line-height:1.4}
+  .pp-medal{max-width:136px}
+  .pp-rule{margin:4px 0}
+  .pp-rule svg{width:120px;height:24px}
+  .tm-grid{margin-top:0;gap:22px}
+  .tm-photo{aspect-ratio:1/1;width:308px;height:308px;max-width:100%;margin:0 auto}
+  .tm-card{padding:10px 10px 0}
+  .tm-band{min-height:4.85rem;height:4.85rem;padding:8px 8px 10px}
+}
