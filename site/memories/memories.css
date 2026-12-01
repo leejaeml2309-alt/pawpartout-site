@@ -179,7 +179,8 @@
   .pp-rule{margin:4px 0}
   .pp-rule svg{width:120px;height:24px}
   .tm-grid{margin-top:0;gap:22px}
-  .tm-photo{aspect-ratio:1/1;width:308px;height:308px;max-width:100%;margin:0 auto}
+  .tm-photo{aspect-ratio:1/1;width:297px;height:297px;max-width:100%;margin:0 auto}
   .tm-card{padding:10px 10px 0}
-  .tm-band{min-height:4.85rem;height:4.85rem;padding:8px 8px 10px}
+  .tm-band{min-height:5.55rem;height:5.55rem;padding:8px 8px 10px}
+  .tm-name,.tm-cap{flex-shrink:0}
 }
