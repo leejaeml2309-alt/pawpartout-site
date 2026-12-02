@@ -25,6 +25,10 @@
     if (!total) return;
     root.setAttribute('data-pp-ready', '1');
 
+    function isShelf() {
+      return window.matchMedia(SHELF_MQ).matches || root.hasAttribute('data-pp-shelf');
+    }
+
     var prev = nav && qs(nav, '[data-pp-prev]');
     var next = nav && qs(nav, '[data-pp-next]');
     var dotsWrap = nav && qs(nav, '[data-pp-dots]');
@@ -83,7 +87,7 @@
     }, { passive: true });
 
     track.addEventListener('keydown', function (e) {
-      if (!window.matchMedia(SHELF_MQ).matches) return;
+      if (!isShelf()) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(indexFromScroll() + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(indexFromScroll() - 1); }
       else if (e.key === 'Home') { e.preventDefault(); go(0); }
@@ -91,7 +95,7 @@
     });
 
     track.addEventListener('wheel', function (e) {
-      if (!window.matchMedia(SHELF_MQ).matches) return;
+      if (!isShelf()) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       var atStart = track.scrollLeft <= 1;
       var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;

@@ -1,7 +1,7 @@
 /* Pawpartout luxury catalog — reusable card grid + detail modal
    Palette: midnight navy #071124, gold #d9b775, copper #c17a3a
    Markup contract:
-     [data-pp-catalog][data-pp-cols="4"|"3-2"|"3"|"2"]
+     [data-pp-catalog][data-pp-cols="4"|"3-2"|"3"|"2"][data-pp-shelf?]
        [data-pp-track] > [data-pp-card] .pp-card-face + .pp-card-detail[hidden]
        [data-pp-nav] (prev / dots / counter / next)
      Shared <dialog id="pp-catalog-modal"> with [data-pp-modal-body] and [data-pp-close]
@@ -116,6 +116,36 @@
 }
 
 .pp-catalog-nav{display:none}
+
+
+/* ===== Shelf (desktop, when a catalog has more cards than columns) =====
+   Keeps the live 4-across card width at 1280×800 and lets extra titles
+   scroll horizontally. Nav uses the section's existing bottom padding
+   so the first-screen card framing stays put. */
+@media (min-width:1024px){
+  .pp-catalog[data-pp-shelf] .pp-catalog-track{
+    display:flex;align-items:stretch;gap:18px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;padding:0 0 8px;
+    scrollbar-width:thin;scrollbar-color:rgba(217,183,117,.7) transparent;
+  }
+  .pp-catalog[data-pp-shelf] .pp-catalog-track::-webkit-scrollbar{height:6px}
+  .pp-catalog[data-pp-shelf] .pp-catalog-track::-webkit-scrollbar-thumb{background:rgba(217,183,117,.7);border-radius:99px}
+  .pp-catalog[data-pp-shelf][data-pp-cols="4"] .pp-card{
+    flex:0 0 calc((100% - 54px) / 4);
+    width:calc((100% - 54px) / 4);
+    max-width:calc((100% - 54px) / 4);
+    height:auto;
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .pp-catalog[data-pp-shelf] .pp-catalog-nav{
+    display:flex;align-items:center;justify-content:center;gap:12px 14px;flex-wrap:wrap;
+    margin:10px 0 0;min-height:44px;
+  }
+  /* Trade the generous section footer padding for the nav row. */
+  .pp-sec:has(.pp-catalog[data-pp-shelf]){padding-bottom:20px}
+}
 
 /* ===== Shelf (Fold / mobile) ===== */
 @media (max-width:1023px){
