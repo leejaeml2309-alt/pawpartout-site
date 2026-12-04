@@ -1,0 +1,112 @@
+/* Pawpartout Camping & Road trip lot — 4 Dec 2026 (local preview only) */
+/* Door and subpage styles only. Does not change first-screen metrics on /camping/. */
+
+#also.cm-section{margin-top:8px}
+.cm-doors{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.cm-doors a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:92px;
+  padding:16px 12px;
+  text-align:center;
+  text-decoration:none;
+  color:#f7f0de;
+  border:1px solid rgba(201,140,123,0.4);
+  background:linear-gradient(180deg,#0d1a3c,#091228);
+  font-family:var(--cm-serif);
+  font-weight:700;
+  font-size:1.15rem;
+  line-height:1.25;
+}
+.cm-doors a:hover{border-color:#e8c05a;color:#fff}
+.cm-doors a:focus-visible{outline:2px solid #f3d98f;outline-offset:3px}
+.cm-doors .cm-door-k{
+  display:block;
+  margin-bottom:6px;
+  font:500 0.62rem/1 var(--cm-mono);
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#efbfb0;
+}
+.cm-source-note{
+  margin:8px auto 20px;
+  max-width:46rem;
+  text-align:center;
+  color:#c5cedc;
+  font-size:0.95rem;
+  line-height:1.5;
+}
+.cm-missing{
+  margin:0 auto 28px;
+  max-width:46rem;
+  text-align:center;
+  color:#c5cedc;
+  font-size:0.95rem;
+  line-height:1.5;
+}
+.cm-card.type-itinerary{--cm-accent:#e8c05a}
+.cm-card.type-rest{--cm-accent:#c9713f}
+.cm-card.gear-family{--cm-accent:#e8c05a}
+.cm-card.gear-pet{--cm-accent:#c5d0dc}
+.cm-rating{
+  margin:0 0 8px;
+  height:18px;
+  flex:0 0 18px;
+  overflow:hidden;
+  font:500 0.72rem/18px var(--cm-mono);
+  letter-spacing:0.04em;
+  color:#f3d98f;
+  text-align:center;
+}
+.cm-mat{
+  margin:0 0 8px;
+  height:18px;
+  flex:0 0 18px;
+  overflow:hidden;
+  font:500 0.68rem/18px var(--cm-mono);
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#c5cedc;
+  text-align:center;
+}
+.cm-disclose{
+  margin:0 auto 28px;
+  max-width:46rem;
+  text-align:center;
+  color:#c5cedc;
+  font-size:0.9rem;
+  line-height:1.5;
+}
+.cm-disclose a{color:#f3d98f}
+
+@media (max-width:720px){
+  .cm-doors{grid-template-columns:1fr}
+}
+
+/* First-screen 1280×800 for the new subpages only */
+@media (min-width:1100px){
+  body.cm-lot main .pp-hero{padding:6px 0 0;gap:14px}
+  body.cm-lot main .pp-hero h1{font-size:clamp(2.05rem,3.1vw,2.55rem);margin:.04em 0 .04em}
+  body.cm-lot main .pp-intro{font-size:.92rem;line-height:1.35}
+  body.cm-lot main .pp-medal{max-width:120px}
+  body.cm-lot .cm-source-note{margin:2px auto 8px;font-size:.84rem;line-height:1.35}
+  body.cm-lot .cm-section{margin:0 0 24px}
+  body.cm-lot .cm-lot-grid .cm-photo{aspect-ratio:16/10}
+}
+
+@media (max-width:720px){
+  body.cm-lot main .pp-hero{padding:4px 0 0;gap:10px}
+  body.cm-lot main .pp-medal{max-width:96px;margin-inline:auto}
+  body.cm-lot main .pp-intro{font-size:.95rem;line-height:1.4}
+  body.cm-lot .cm-source-note{margin:4px auto 10px;font-size:.82rem;line-height:1.35}
+  body.cm-lot .cm-section{margin:0 0 22px}
+}
