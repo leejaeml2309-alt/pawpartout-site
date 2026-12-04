@@ -1,0 +1,60 @@
+/* Pawpartout Camping & Road trip — mandatory text centering, 4 Dec 2026 (local preview only)
+   Loaded only on /camping/, /camping/campgrounds/, and /camping/road-trip/.
+   Not linked from /camping/products/ (already approved).
+   Text alignment only; first-screen 1280×800 metrics and framing stay unchanged. */
+
+/* Section titles, subtitles, and editorial leads */
+.cm-kicker,
+.cm-h2,
+.cm-lead,
+.cm-source-note,
+.cm-missing,
+.cm-disclose {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Card titles, descriptions, credits, and other editorial card text */
+.cm-title,
+.cm-region,
+.cm-sum,
+.cm-rule,
+.cm-note-body,
+.cm-credit,
+.cm-card p {
+  text-align: center;
+}
+
+/* Compact-face title buttons are injected by shelf-modal.js and set
+   text-align:left in shelf-compact.css; override after that sheet. */
+.cm-grid.cm-spots .cm-title,
+.cm-grid.cm-spots .cm-title .pp-shelf-open,
+.cm-grid.cm-gear .cm-title,
+.cm-grid.cm-gear .cm-title .pp-shelf-open,
+.cm-grid.cm-notes .cm-title,
+.cm-grid.cm-notes .cm-title .pp-shelf-open {
+  text-align: center;
+}
+
+.cm-grid.cm-spots .cm-credit,
+.cm-grid.cm-spots .cm-region {
+  text-align: center;
+}
+
+/* Detail dialog for spots / field notes / index gear (this sheet is not on products) */
+.pp-shelf-modal .cm-title,
+.pp-shelf-modal .cm-region,
+.pp-shelf-modal .cm-sum,
+.pp-shelf-modal .cm-rule,
+.pp-shelf-modal .cm-credit,
+.pp-shelf-modal .cm-why,
+.pp-shelf-modal .cm-note-body,
+.pp-shelf-modal p,
+.pp-shelf-modal h1,
+.pp-shelf-modal h2,
+.pp-shelf-modal h3 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
