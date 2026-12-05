@@ -2,25 +2,25 @@
   "generated_at": "2026-11-27T22:20:02+09:00",
   "scope": "USA and Canada only. Festivals, fairs, shows, and competitions for dogs and cats, compiled for the Events & Festivals section of pawpartout.com. All dates, rules, and URLs were verified from official sources on 27 November 2026. Nothing was invented.",
   "state_or_province_format": "Two-letter codes for US states and Canadian provinces (e.g., NY, CA, ON, QC, AB).",
-  "total_events": 21,
+  "total_events": 20,
   "counts": {
     "by_category": {
       "Dog & Cat Shows & Salon Competitions": 5,
       "Pet Expos & Fairs": 6,
-      "Outdoor Pet Festivals & Community Events": 5,
+      "Outdoor Pet Festivals & Community Events": 4,
       "Canine Sports & Agility Competitions": 5
     },
     "by_country": {
-      "USA": 16,
+      "USA": 15,
       "Canada": 5
     },
     "by_species": {
-      "Dogs": 13,
+      "Dogs": 12,
       "Cats": 2,
       "Dogs & Cats": 6
     },
     "by_audience": {
-      "Public": 19,
+      "Public": 18,
       "Trade / Industry": 2
     }
   },
@@ -249,21 +249,6 @@
       "official_url": "https://humanesocietytampabay.org/bark-in-the-parks-2027/",
       "end_date": "2027-04-17",
       "expires": "2027-04-17"
-    },
-    {
-      "name": "So Cal Corgi Nation Christmas Parade",
-      "category": "Outdoor Pet Festivals & Community Events",
-      "country": "USA",
-      "city": "Long Beach",
-      "state_or_province": "CA",
-      "dates_or_season": "December 5, 2026",
-      "species": "Dogs",
-      "audience": "Public",
-      "visitor_pets_allowed": "Marching with the Corgi Nation contingent requires a participant flag and a corgi; the parade is free to watch.",
-      "summary": "So Cal Corgi Nation’s festive corgi contingent returns to Long Beach’s Belmont Shore Christmas Parade, with costumed corgis marching the route and free public viewing along Second Street.",
-      "official_url": "https://socalcorgibeachday.com/events",
-      "end_date": "2026-12-05",
-      "expires": "2026-12-05"
     },
     {
       "name": "AKC National Agility Championship",
