@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-12T12:00:00+09:00",
+  "scope": "Past events of the Events & Festivals section of pawpartout.com, kept for reference (Marc's rule of 12 December 2026: a past event is moved here, never deleted). Data restored from the git history of events-us-ca.json.",
+  "total_events": 3,
+  "events": [
+    {
+      "name": "So Cal Corgi Nation Christmas Parade",
+      "category": "Outdoor Pet Festivals & Community Events",
+      "country": "USA",
+      "city": "Long Beach",
+      "state_or_province": "CA",
+      "dates_or_season": "December 5, 2026",
+      "species": "Dogs",
+      "audience": "Public",
+      "visitor_pets_allowed": "Marching with the Corgi Nation contingent requires a participant flag and a corgi; the parade is free to watch.",
+      "summary": "So Cal Corgi Nation’s festive corgi contingent returns to Long Beach’s Belmont Shore Christmas Parade, with costumed corgis marching the route and free public viewing along Second Street.",
+      "official_url": "https://socalcorgibeachday.com/events",
+      "end_date": "2026-12-05"
+    },
+    {
+      "name": "Club Félin de Montréal Cat Show",
+      "category": "Dog & Cat Shows & Salon Competitions",
+      "country": "Canada",
+      "city": "Laval",
+      "state_or_province": "QC",
+      "dates_or_season": "November 28–29, 2026",
+      "species": "Cats",
+      "audience": "Public",
+      "visitor_pets_allowed": "Check official site before attending",
+      "summary": "This Canadian Cat Association championship show, hosted by Club Félin de Montréal at College Letendre in Laval, is one of Quebec’s upcoming pedigreed and household-pet cat shows.",
+      "official_url": "https://www.cca-afc.com/Shows/ShowSchedule",
+      "end_date": "2026-11-29"
+    },
+    {
+      "name": "Tompkins Square Halloween Dog Parade",
+      "category": "Outdoor Pet Festivals & Community Events",
+      "country": "USA",
+      "city": "New York",
+      "state_or_province": "NY",
+      "dates_or_season": "Typically mid-October (2027 date TBD). Most recent official date: October 17, 2026.",
+      "species": "Dogs",
+      "audience": "Public",
+      "visitor_pets_allowed": "Parade marching requires advance registration. No registration is required to watch. Unregistered dogs may join the Festival Block.",
+      "summary": "Organized by New York Dog Parade, this long-running East Village Halloween costume parade and festival block welcomes spectators along Avenue B near Tompkins Square Park.",
+      "official_url": "https://www.nydogparade.org/halloween-faqs",
+      "end_date": "2026-10-17"
+    }
+  ]
+}

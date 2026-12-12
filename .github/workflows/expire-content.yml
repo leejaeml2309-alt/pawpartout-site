@@ -1,6 +1,8 @@
-name: Expire past news and events
-# Marc's standing rule (29/11/2026): expired news items and events are removed from every
-# language. Runs every night at 00:05 KST (15:05 UTC). Scheduled runs only fire from the
+name: Expire past news and archive past events
+# Marc's standing rules: expired news items are removed from every language (29/11/2026);
+# a past EVENT is never deleted (12/12/2026): on pawpartout.com its card moves from /events/ to
+# /events/archives/ (Past events) and its data moves to site/events/events-archive.json.
+# Runs every night at 00:05 KST (15:05 UTC). Scheduled runs only fire from the
 # default branch, so this file does nothing until it is merged into main.
 on:
   schedule:
@@ -34,7 +36,7 @@ jobs:
       - name: Dry run (diff only)
         if: ${{ inputs.dry_run }}
         run: python3 tools/expire_items.py --dry-run
-      - name: Remove expired items
+      - name: Remove expired news and archive past events
         if: ${{ !inputs.dry_run }}
         run: python3 tools/expire_items.py
       - name: Commit and push only if something changed
@@ -49,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Remove expired news and events ($(TZ=Asia/Seoul date +%F) KST)"
+          git commit -m "Expire news and archive past events ($(TZ=Asia/Seoul date +%F) KST)"
           # Normal push only (never --force). If another commit landed meanwhile, rebase once and retry.
           git push origin "HEAD:${GITHUB_REF_NAME}" || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }
           echo "changed=true" >> "$GITHUB_OUTPUT"

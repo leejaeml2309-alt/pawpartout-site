@@ -1,0 +1,16 @@
+/* Permanent event pages (/events/<event>/): reuse the Paw News article sheet; only the elements that sheet does not style yet. */
+.an-article h2{margin:1.7em 0 .45em;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.25;color:var(--charcoal);text-wrap:balance}
+.an-article .an-sources h2{margin:0 0 10px;font-family:var(--typewriter);font-weight:600;font-size:11px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase}
+.an-article ul{margin:0 0 1.05em;padding:0 0 0 1.25em}
+.an-article li{margin:0 0 .45em;font-family:var(--newsbody);font-size:1.125rem;line-height:1.7;color:var(--charcoal)}
+.an-article .an-sources li{margin:0 0 8px;font-family:var(--typewriter);font-size:12px;line-height:1.55}
+.an-article p a{color:var(--rc);text-decoration:underline;text-underline-offset:2px}
+.an-article p a:hover{filter:brightness(.86)}
+.an-article p a:focus-visible,.ev-video-play:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+.ev-video{margin:1.4em 0 1.6em}
+.ev-video-facade,.ev-video iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--rc);background:#071330}
+.ev-video-facade{display:grid;place-items:center}
+.ev-video-play{appearance:none;cursor:pointer;padding:12px 22px;border:1px solid var(--rc);background:transparent;color:#f7f0de;font-family:var(--typewriter);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ev-video-play:hover{background:rgba(247,240,222,.1)}
+.ev-video figcaption{margin:8px 0 0;font-family:var(--typewriter);font-size:12px;line-height:1.5;color:rgba(24,26,32,.78)}
+.ev-video noscript a{color:var(--rc);font-family:var(--typewriter);font-size:12px}

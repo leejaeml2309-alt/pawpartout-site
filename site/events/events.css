@@ -330,3 +330,8 @@
 .ev-filters,
 .ev-fg{text-align:center;}
 .ev-pills{justify-content:center;}
+
+/* Card title linking to a permanent event page (same look as the plain title) */
+.ev-title a{color:inherit;text-decoration:none}
+.ev-title a:hover,.ev-title a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.ev-title a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
