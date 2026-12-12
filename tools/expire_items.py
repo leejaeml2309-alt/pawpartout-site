@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Remove expired news items and events (Marc's standing rule of 29 November 2026).
+"""Remove expired news items and ARCHIVE past events (Marc's rules of 29 November and 12 December 2026).
+
+12/12/2026 change: a past EVENT is never deleted any more. On pawpartout.com its card moves from
+  /events/ to /events/archives/ (Past events, same card markup, newest first) and its JSON entry moves from
+  events-us-ca.json to events-archive.json. News items and every other expired element are still removed.
 
 Rule
   Every news item / event carries an ``expires`` date (YYYY-MM-DD): the LAST day it may
@@ -11,6 +15,7 @@ What this removes (idempotent, standard library only, no new dependency)
      ``recent_changes`` and ``data/updates.json``; Pawpartout ``events-us-ca.json``, where
      ``expires`` falls back to ``end_date``), and PCC news posts whose front matter says
      ``expires: YYYY-MM-DD``.
+  1b. Pawpartout events are ARCHIVED, not deleted (see above): "events_archive" in the profile.
   2. HTML, every language and every mirror tree: any element carrying
      ``data-expires="YYYY-MM-DD"`` that has passed is cut out of the page (with its
      closing tag). A whole page carrying ``<meta name="content-expires" content="...">``
@@ -18,8 +23,9 @@ What this removes (idempotent, standard library only, no new dependency)
   3. Search indexes: the removed text is cut from the page's ``b`` snippet (and orphan
      keywords from ``k``); deleted pages are dropped.
   4. Sitemaps and RSS feeds: deleted pages are dropped.
-  5. Pawpartout events: the filter counters and the JSON ``total_events``/``counts`` are
-     recomputed.
+  5. Pawpartout events: the filter counters and the JSON total_events/counts are
+     recomputed (upcoming list) and the archive page / archive JSON are updated; the sitemap
+     lastmod of /events/ and /events/archives/ is set to the run date.
 
 Usage
   python3 scripts/expire_items.py                    # today in KST, writes files
@@ -62,13 +68,18 @@ PROFILES = {
         "html_roots": ["site"],
         "json_sources": [
             {"glob": "site/events/events-us-ca.json", "key": "events", "fallback": "end_date",
-             "recount": True},
+             "recount": True, "archive": True},
         ],
         "md_posts": [],
         "search_index": "assets/search-index.*.json",
         "sitemaps": ["site/sitemap.xml"],
         "feeds": ["site/news/feed.xml"],
         "events_page": "site/events/index.html",
+        "events_archive": {
+            "page": "site/events/archives/index.html",
+            "json": "site/events/events-archive.json",
+            "url": "https://pawpartout.com/events/archives/",
+        },
     },
 }
 
@@ -194,6 +205,8 @@ class Pass:
         self.today = today
         self.new: dict[Path, str | None] = {}   # path -> new text (None = delete)
         self.log: list[str] = []
+        self.archived_json: list[dict] = []     # events moved to the archive JSON
+        self.archived_cards: list[str] = []     # <li> cards moved to the archive page
 
     def read(self, path: Path) -> str:
         if path in self.new:
@@ -221,7 +234,11 @@ class Pass:
                         exp = item.get(src["fallback"])
                     if isinstance(item, dict) and is_expired(exp, self.today):
                         label = item.get("name") or item.get("title") or item.get("summary", "")[:70]
-                        self.log.append(f"data  {path.relative_to(ROOT)}: removed «{label}» (expires {exp})")
+                        if src.get("archive") and isinstance(item, dict):
+                            self.archived_json.append(item)
+                            self.log.append(f"data  {path.relative_to(ROOT)}: archived «{label}» (expires {exp})")
+                        else:
+                            self.log.append(f"data  {path.relative_to(ROOT)}: removed «{label}» (expires {exp})")
                     else:
                         keep.append(item)
                 if len(keep) == len(lst):
@@ -263,7 +280,10 @@ class Pass:
                     self.log.append(f"page  {root}/{rel}: deleted (content-expires {mm.group(1)})")
                     self.write(path, None)
                     continue
-                new, removed = cut_expired_elements(txt, self.today)
+                if self.p.get("events_page") and root + "/" + rel.replace(os.sep, "/") == self.p["events_page"]:
+                    new, removed = self.archive_event_cards(txt)
+                else:
+                    new, removed = cut_expired_elements(txt, self.today)
                 if removed:
                     for r in removed:
                         self.log.append(f"html  {root}/{rel}: removed «{r[:90]}»")
@@ -291,6 +311,86 @@ class Pass:
                 new = re.sub(r"\s*<item>.*?<link>([^<]*)</link>.*?</item>",
                              lambda m: "" if m.group(1).strip() in all_gone else m.group(0), txt, flags=re.S)
                 self.write(path, new)
+
+    def archive_event_cards(self, text: str):
+        """Like cut_expired_elements, but every expired <li> card is kept for the archive page."""
+        removed = []
+        pos = 0
+        while True:
+            m = OPEN_EXP_RE.search(text, pos)
+            if not m:
+                break
+            if not is_expired(m.group(2), self.today):
+                pos = m.end()
+                continue
+            start, tag = m.start(), m.group(1)
+            end = matching_close(text, tag, m.end())
+            block = text[start:end]
+            removed.append(plain_text(block))
+            if tag == "li":
+                self.archived_cards.append(re.sub(r'^<li\b[^>]*>', "<li>", block))
+                self.log.append("event card archived: " + plain_text(block)[:80])
+            ls = text.rfind("\n", 0, start) + 1
+            le = text.find("\n", end)
+            le = len(text) if le < 0 else le
+            if not text[ls:start].strip() and not text[end:le].strip():
+                start, end = ls, min(le + 1, len(text))
+            text = text[:start] + text[end:]
+            pos = start
+        return text, removed
+
+    def archive_pages(self):
+        """Write the archive page and archive JSON for the events archived in this run."""
+        cfg = self.p.get("events_archive")
+        if not cfg or not (self.archived_cards or self.archived_json):
+            return
+        if self.archived_cards:
+            path = ROOT / cfg["page"]
+            txt = self.read(path)
+            m = re.search(r'(<ul class="ev-grid"[^>]*>\n)(.*?)(\n</ul>)', txt, re.S)
+            if not m:
+                raise ExpiryError(f"{cfg['page']}: archive grid not found")
+            cards = re.findall(r"<li>.*?</li>", m.group(2), re.S)
+            have = {re.search(r'title="([^"]*)"', c).group(1) for c in cards if re.search(r'title="([^"]*)"', c)}
+            for c in self.archived_cards:
+                tm = re.search(r'title="([^"]*)"', c)
+                if tm and tm.group(1) in have:
+                    continue  # idempotent: already archived
+                cards.append(c)
+
+            def end_of(c):
+                e = re.search(r'data-end-date="([^"]*)"', c)
+                return e.group(1) if e else ""
+            cards.sort(key=end_of, reverse=True)   # newest first (stable)
+            self.write(path, txt[:m.start(2)] + "\n".join(cards) + txt[m.end(2):])
+        if self.archived_json:
+            path = ROOT / cfg["json"]
+            orig = path.read_text(encoding="utf-8") if path.exists() else "{}\n"
+            doc = json.loads(orig)
+            evs = doc.get("events") or []
+            have = {(e.get("name"), e.get("end_date")) for e in evs}
+            for e in self.archived_json:
+                e = dict(e)
+                e.pop("expires", None)       # archived entries never expire again
+                if (e.get("name"), e.get("end_date")) not in have:
+                    evs.append(e)
+            evs.sort(key=lambda e: e.get("end_date") or "", reverse=True)
+            doc["events"] = evs
+            doc["total_events"] = len(evs)
+            if path.exists():
+                self.write(path, dump_like(orig, doc))
+            else:
+                self.write(path, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+        # sitemap lastmod for the two pages that changed
+        for sm in self.p["sitemaps"]:
+            sp = ROOT / sm
+            if not sp.exists():
+                continue
+            st = self.read(sp)
+            for loc in (self.p["origin"] + "/events/", cfg["url"]):
+                st = re.sub(r"(<loc>%s</loc>\s*<lastmod>)[^<]*(</lastmod>)" % re.escape(loc),
+                            lambda mm: mm.group(1) + self.today.isoformat() + mm.group(2), st)
+            self.write(sp, st)
 
     def search_indexes(self, gone_pages, cut_text):
         for root in self.p["html_roots"]:
@@ -344,6 +444,7 @@ class Pass:
     def run(self):
         self.data_sources()
         self.html()
+        self.archive_pages()
         self.events_counters()
 
 
