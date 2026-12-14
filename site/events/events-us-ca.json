@@ -2,25 +2,25 @@
   "generated_at": "2026-11-27T22:20:02+09:00",
   "scope": "USA and Canada only. Festivals, fairs, shows, and competitions for dogs and cats, compiled for the Events & Festivals section of pawpartout.com. All dates, rules, and URLs were verified from official sources on 27 November 2026. Nothing was invented.",
   "state_or_province_format": "Two-letter codes for US states and Canadian provinces (e.g., NY, CA, ON, QC, AB).",
-  "total_events": 20,
+  "total_events": 18,
   "counts": {
     "by_category": {
-      "Dog & Cat Shows & Salon Competitions": 5,
+      "Dog & Cat Shows & Salon Competitions": 4,
       "Pet Expos & Fairs": 6,
       "Outdoor Pet Festivals & Community Events": 4,
-      "Canine Sports & Agility Competitions": 5
+      "Canine Sports & Agility Competitions": 4
     },
     "by_country": {
-      "USA": 15,
+      "USA": 13,
       "Canada": 5
     },
     "by_species": {
-      "Dogs": 12,
+      "Dogs": 10,
       "Cats": 2,
       "Dogs & Cats": 6
     },
     "by_audience": {
-      "Public": 18,
+      "Public": 16,
       "Trade / Industry": 2
     }
   },
@@ -39,21 +39,6 @@
       "official_url": "https://www.westminsterkennelclub.org/westminster-week/",
       "end_date": "2027-02-02",
       "expires": "2027-02-02"
-    },
-    {
-      "name": "AKC National Championship presented by Royal Canin",
-      "category": "Dog & Cat Shows & Salon Competitions",
-      "country": "USA",
-      "city": "Orlando",
-      "state_or_province": "FL",
-      "dates_or_season": "December 12–13, 2026",
-      "species": "Dogs",
-      "audience": "Public",
-      "visitor_pets_allowed": "Only dogs being exhibited or participating in special attractions are allowed; service animals are permitted.",
-      "summary": "This major American conformation championship brings thousands of top dogs to Orlando’s Orange County Convention Center, alongside owner-handled finals and other Championship Week events.",
-      "official_url": "https://www.akc.org/sports/conformation/national-championship/",
-      "end_date": "2026-12-13",
-      "expires": "2026-12-13"
     },
     {
       "name": "National Dog Show presented by Purina",
@@ -279,21 +264,6 @@
       "official_url": "https://www.usdaa.com/news/2027-cynosport-offered-in-the-east-and-west.cfm",
       "end_date": "2027-11-14",
       "expires": "2027-11-14"
-    },
-    {
-      "name": "AKC Agility Invitational",
-      "category": "Canine Sports & Agility Competitions",
-      "country": "USA",
-      "city": "Orlando",
-      "state_or_province": "FL",
-      "dates_or_season": "December 11–13, 2026",
-      "species": "Dogs",
-      "audience": "Public",
-      "visitor_pets_allowed": "Check official site before attending",
-      "summary": "Held during AKC National Championship week in Orlando, this invitational agility competition welcomes top dogs by breed to the Orange County Convention Center.",
-      "official_url": "https://www.akc.org/sports/agility/events/akc-agility-invitational",
-      "end_date": "2026-12-13",
-      "expires": "2026-12-13"
     },
     {
       "name": "Westminster Masters Agility Championship",

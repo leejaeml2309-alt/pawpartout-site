@@ -1,8 +1,36 @@
 {
   "generated_at": "2026-12-12T12:00:00+09:00",
   "scope": "Past events of the Events & Festivals section of pawpartout.com, kept for reference (Marc's rule of 12 December 2026: a past event is moved here, never deleted). Data restored from the git history of events-us-ca.json.",
-  "total_events": 3,
+  "total_events": 5,
   "events": [
+    {
+      "name": "AKC National Championship presented by Royal Canin",
+      "category": "Dog & Cat Shows & Salon Competitions",
+      "country": "USA",
+      "city": "Orlando",
+      "state_or_province": "FL",
+      "dates_or_season": "December 12–13, 2026",
+      "species": "Dogs",
+      "audience": "Public",
+      "visitor_pets_allowed": "Only dogs being exhibited or participating in special attractions are allowed; service animals are permitted.",
+      "summary": "This major American conformation championship brings thousands of top dogs to Orlando’s Orange County Convention Center, alongside owner-handled finals and other Championship Week events.",
+      "official_url": "https://www.akc.org/sports/conformation/national-championship/",
+      "end_date": "2026-12-13"
+    },
+    {
+      "name": "AKC Agility Invitational",
+      "category": "Canine Sports & Agility Competitions",
+      "country": "USA",
+      "city": "Orlando",
+      "state_or_province": "FL",
+      "dates_or_season": "December 11–13, 2026",
+      "species": "Dogs",
+      "audience": "Public",
+      "visitor_pets_allowed": "Check official site before attending",
+      "summary": "Held during AKC National Championship week in Orlando, this invitational agility competition welcomes top dogs by breed to the Orange County Convention Center.",
+      "official_url": "https://www.akc.org/sports/agility/events/akc-agility-invitational",
+      "end_date": "2026-12-13"
+    },
     {
       "name": "So Cal Corgi Nation Christmas Parade",
       "category": "Outdoor Pet Festivals & Community Events",
