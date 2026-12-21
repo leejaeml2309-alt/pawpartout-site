@@ -2,25 +2,25 @@
   "generated_at": "2026-11-27T22:20:02+09:00",
   "scope": "USA and Canada only. Festivals, fairs, shows, and competitions for dogs and cats, compiled for the Events & Festivals section of pawpartout.com. All dates, rules, and URLs were verified from official sources on 27 November 2026. Nothing was invented.",
   "state_or_province_format": "Two-letter codes for US states and Canadian provinces (e.g., NY, CA, ON, QC, AB).",
-  "total_events": 18,
+  "total_events": 21,
   "counts": {
     "by_category": {
-      "Dog & Cat Shows & Salon Competitions": 4,
-      "Pet Expos & Fairs": 6,
+      "Dog & Cat Shows & Salon Competitions": 6,
+      "Pet Expos & Fairs": 7,
       "Outdoor Pet Festivals & Community Events": 4,
       "Canine Sports & Agility Competitions": 4
     },
     "by_country": {
-      "USA": 13,
+      "USA": 16,
       "Canada": 5
     },
     "by_species": {
-      "Dogs": 10,
-      "Cats": 2,
-      "Dogs & Cats": 6
+      "Dogs": 11,
+      "Cats": 3,
+      "Dogs & Cats": 7
     },
     "by_audience": {
-      "Public": 16,
+      "Public": 19,
       "Trade / Industry": 2
     }
   },
@@ -294,6 +294,51 @@
       "official_url": "https://www.flyball.org/",
       "end_date": "2027-10-10",
       "expires": "2027-10-10"
+    },
+    {
+      "name": "Great American Dog & Cat Show",
+      "category": "Dog & Cat Shows & Salon Competitions",
+      "country": "USA",
+      "city": "Tinley Park",
+      "state_or_province": "IL",
+      "dates_or_season": "January 8–10, 2027",
+      "species": "Dogs & Cats",
+      "audience": "Public",
+      "visitor_pets_allowed": "Only dogs entered in the show are allowed to come.",
+      "summary": "Hosted by the International Kennel Club of Chicago, this AKC-licensed dog show and TICA cat show share the Tinley Park Convention Center, with Greet the Breeds and dog performance demos.",
+      "official_url": "https://greatamericandogshow.com/spectators/winter/",
+      "end_date": "2027-01-10",
+      "expires": "2027-01-10"
+    },
+    {
+      "name": "AKC Meet the Breeds",
+      "category": "Pet Expos & Fairs",
+      "country": "USA",
+      "city": "New York",
+      "state_or_province": "NY",
+      "dates_or_season": "January 23–24, 2027",
+      "species": "Dogs",
+      "audience": "Public",
+      "visitor_pets_allowed": "Pet dogs (or any other pet animals) are not allowed; only dogs exhibited in a breed booth or participating in demonstrations may attend. Service dogs are permitted.",
+      "summary": "The American Kennel Club’s family-friendly educational event returns to New York’s Javits Center, where visitors can meet more than 100 dog breeds and watch demonstrations.",
+      "official_url": "https://www.akc.org/sports/akc-meet-the-breeds/",
+      "end_date": "2027-01-24",
+      "expires": "2027-01-24"
+    },
+    {
+      "name": "CFA’s San Diego Cat Show",
+      "category": "Dog & Cat Shows & Salon Competitions",
+      "country": "USA",
+      "city": "San Diego",
+      "state_or_province": "CA",
+      "dates_or_season": "January 23–24, 2027",
+      "species": "Cats",
+      "audience": "Public",
+      "visitor_pets_allowed": "Check official site before attending",
+      "summary": "San Diego Cat Fanciers’ CFA show at the Del Mar Fairgrounds features up to 350 pedigree and household-pet cats, feline agility and rescue-cat adoptions.",
+      "official_url": "https://sandiegocat.org/",
+      "end_date": "2027-01-24",
+      "expires": "2027-01-24"
     }
   ]
 }
