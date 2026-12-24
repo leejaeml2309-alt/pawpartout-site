@@ -191,3 +191,31 @@ body.page-books .pp-spine-mark{
   body.page-books .pp-theme-tab{padding:0 12px;gap:7px}
   body.page-books .pp-theme-tab::before{width:8px;height:8px}
 }
+
+/* ======================================================================
+   v4 (24 Dec 2026, Marc ask-xth75r): desktop shelf symmetry.
+   >= 1024px (desktop grid mode): shelves become a centered wrapping flex row
+   with uniform card width = the existing 4-across width, so 2-, 3- and 4-card
+   shelves are centred on the page centreline and 4 cards stay on one row.
+   < 1024px keeps the existing horizontal carousel, counters and arrows.
+   Shelf headers (dot + title + lede) and the accent rule are centred at all widths.
+   ====================================================================== */
+body.page-books .pp-theme-head{
+  justify-content:center;text-align:center;
+}
+body.page-books .pp-theme-lede{flex:0 1 auto;text-align:center}
+body.page-books .pp-theme-head::after{left:50%;transform:translateX(-50%)}
+
+@media (min-width:1024px){
+  body.page-books .pp-theme .pp-catalog .pp-catalog-track{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
+    gap:18px;overflow:visible;padding:0;
+  }
+  body.page-books .pp-theme .pp-catalog .pp-catalog-track > .pp-card,
+  body.page-books .pp-theme .pp-catalog[data-pp-shelf][data-pp-cols="4"] .pp-catalog-track > .pp-card{
+    flex:0 0 calc((100% - 54px) / 4);
+    width:calc((100% - 54px) / 4);
+    max-width:calc((100% - 54px) / 4);
+    grid-column:auto;
+  }
+}
