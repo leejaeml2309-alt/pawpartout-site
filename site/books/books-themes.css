@@ -72,3 +72,109 @@
 @media (prefers-reduced-motion:reduce){
   .pp-theme-tab{transition:none}
 }
+
+/* ======================================================================
+   v2 (24 Dec 2026, Marc's feedback via Manager ask-24wiou):
+   one distinct accent colour per theme + toned-down blue on /books/.
+   Travel & Relocation #e5b869 · Working Dogs & K9 #d48c58 · Fiction & Stories #b38ef5
+   Everyday Life #e07a6a · Health #5cc89a · Nutrition #a8c96b · Sports & Activities #5bc0eb
+   All = neutral cream #f4efe4. Surfaces: charcoal-slate #141923 / #171c26.
+   ====================================================================== */
+body.page-books{
+  --bk-surface:#141923; --bk-surface-2:#171c26; --bk-surface-3:#1b212c;
+  --bk-cream:#f4efe4; --bk-ink-dark:#0b162a;
+  background:radial-gradient(ellipse 80% 55% at 50% 22%,#1a202b 0%,#14181f 45%,#0e1116 100%) fixed,#0e1116;
+}
+body.page-books [data-theme-filter="all"]{--theme-accent:#f4efe4;--theme-accent-rgb:244,239,228}
+body.page-books [data-theme-filter="travel"],body.page-books [data-theme-shelf="travel"],body.page-books [data-theme="travel"]{--theme-accent:#e5b869;--theme-accent-rgb:229,184,105}
+body.page-books [data-theme-filter="k9"],body.page-books [data-theme-shelf="k9"],body.page-books [data-theme="k9"]{--theme-accent:#d48c58;--theme-accent-rgb:212,140,88}
+body.page-books [data-theme-filter="fiction"],body.page-books [data-theme-shelf="fiction"],body.page-books [data-theme="fiction"]{--theme-accent:#b38ef5;--theme-accent-rgb:179,142,245}
+body.page-books [data-theme-filter="everyday"],body.page-books [data-theme-shelf="everyday"],body.page-books [data-theme="everyday"]{--theme-accent:#e07a6a;--theme-accent-rgb:224,122,106}
+body.page-books [data-theme-filter="health"],body.page-books [data-theme-shelf="health"],body.page-books [data-theme="health"]{--theme-accent:#5cc89a;--theme-accent-rgb:92,200,154}
+body.page-books [data-theme-filter="nutrition"],body.page-books [data-theme-shelf="nutrition"],body.page-books [data-theme="nutrition"]{--theme-accent:#a8c96b;--theme-accent-rgb:168,201,107}
+body.page-books [data-theme-filter="sport"],body.page-books [data-theme-shelf="sport"],body.page-books [data-theme="sport"]{--theme-accent:#5bc0eb;--theme-accent-rgb:91,192,235}
+
+/* Filter pills: inactive = dark charcoal pill, theme-coloured border + dot + label */
+body.page-books .pp-theme-tab{
+  gap:8px;padding:0 16px;
+  background:rgba(var(--theme-accent-rgb),.09);
+  border-color:rgba(var(--theme-accent-rgb),.7);
+  color:var(--theme-accent);
+}
+body.page-books .pp-theme-tab::before{
+  content:"";flex:none;width:9px;height:9px;border-radius:50%;
+  background:var(--theme-accent);box-shadow:0 0 0 1px rgba(var(--theme-accent-rgb),.35);
+}
+body.page-books .pp-theme-tab:hover{border-color:var(--theme-accent);background:rgba(var(--theme-accent-rgb),.18);color:var(--theme-accent)}
+/* Active pill: solid theme fill + bold dark text */
+body.page-books .pp-theme-tab.is-on,
+body.page-books .pp-theme-tab[aria-pressed="true"],
+body.page-books .pp-theme-tab[aria-pressed="true"]:hover{
+  background:var(--theme-accent);border-color:var(--theme-accent);
+  color:var(--bk-ink-dark);font-weight:700;
+}
+body.page-books .pp-theme-tab[aria-pressed="true"]::before{background:var(--bk-ink-dark);box-shadow:none}
+body.page-books .pp-theme-tab:focus-visible{outline-color:var(--theme-accent)}
+body.page-books .pp-theme-status{color:#c9ced8}
+
+/* Shelf headers: theme dot, theme title, theme rule with a stronger left segment */
+body.page-books .pp-theme-head{
+  position:relative;border-bottom:1px solid rgba(var(--theme-accent-rgb),.42);
+}
+body.page-books .pp-theme-head::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:2px;
+  background:var(--theme-accent);
+}
+body.page-books .pp-theme-title{color:var(--theme-accent)}
+body.page-books .pp-theme-title::before{background:var(--theme-accent);box-shadow:0 0 0 3px rgba(var(--theme-accent-rgb),.18)}
+body.page-books .pp-theme-lede{color:#c9ced8}
+
+/* Cards: charcoal-slate surfaces, theme left spine + theme top hairline */
+body.page-books .pp-card{
+  background:linear-gradient(180deg,var(--bk-surface-2) 0%,var(--bk-surface) 100%);
+  border-color:rgba(236,230,216,.14);
+  border-left:4px solid var(--theme-accent);
+  box-shadow:0 10px 28px #0007, inset 0 2px 0 rgba(var(--theme-accent-rgb),.62);
+}
+@media (hover:hover) and (pointer:fine){
+  body.page-books .pp-card:hover{border-color:rgba(var(--theme-accent-rgb),.75);border-left-color:var(--theme-accent);box-shadow:0 12px 32px #0009, inset 0 2px 0 var(--theme-accent)}
+}
+body.page-books .pp-card:focus-within{border-color:var(--theme-accent);box-shadow:0 0 0 2px var(--bk-surface),0 0 0 4px var(--theme-accent)}
+body.page-books .pp-cover{background:var(--bk-surface);box-shadow:0 8px 20px #0007, inset 0 0 0 1px rgba(236,230,216,.14)}
+body.page-books .pp-card-by{color:#aab2c2}
+
+/* Category badges (recommended tag + published format badge): tinted theme pill */
+body.page-books .pp-card-tag{
+  align-self:flex-start;display:inline-flex;align-items:center;max-width:100%;
+  margin:8px 0 0;padding:3px 10px;border-radius:99px;box-sizing:border-box;
+  background:rgba(var(--theme-accent-rgb),.16);
+  border:1px solid rgba(var(--theme-accent-rgb),.6);
+  color:var(--theme-accent);font-weight:600;letter-spacing:.02em;
+  min-height:1.7em;
+}
+body.page-books .pp-badge{
+  background:rgba(var(--theme-accent-rgb),.16);
+  border-color:rgba(var(--theme-accent-rgb),.65);
+  color:var(--theme-accent);
+}
+
+/* Typographic spines (recommended reads): neutral slate + theme spine bar */
+body.page-books .pp-spine{
+  background:linear-gradient(180deg,var(--bk-surface-3),var(--bk-surface));
+  box-shadow:inset 0 0 0 1px rgba(236,230,216,.12);
+}
+body.page-books .pp-spine::before{width:6px;background:var(--theme-accent)}
+body.page-books .pp-spine-year{color:#d6d0c2}
+body.page-books .pp-spine-mark{
+  color:var(--theme-accent);
+  border-color:rgba(var(--theme-accent-rgb),.6);
+  box-shadow:inset 0 0 0 1px rgba(var(--theme-accent-rgb),.22);
+  background:radial-gradient(circle at 40% 32%,#232a36,var(--bk-surface));
+}
+
+@media (max-width:639px){
+  body.page-books .pp-theme-tab{padding:0 12px;gap:7px}
+  body.page-books .pp-theme-tab::before{width:8px;height:8px}
+}
+/* Footer on /books/: match the charcoal page background instead of deep navy */
+body.page-books .vfoot{background:#0b0e13}
