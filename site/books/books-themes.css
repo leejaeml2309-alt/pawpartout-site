@@ -1,0 +1,74 @@
+/* Pawpartout /books/ — thematic shelves + filter tabs (navy + champagne gold)
+   Markup:
+     nav.pp-theme-filters[data-theme-filters][hidden]  > ul.pp-theme-tabs > li > button.pp-theme-tab[data-theme-filter]
+     .pp-theme[data-theme-shelf="<theme>"] (+ [data-theme-slot="pending"][hidden] while a slot is empty)
+   The filter bar is revealed by books-themes.js only when JS runs, so no-JS visitors see every shelf in static HTML. */
+
+.pp-theme-filters{
+  --pp-navy:#071124; --pp-navy-2:#0b1830; --pp-gold:#d9b775; --pp-gold-l:#f0e0b0;
+  --pp-ink:#ebe5d6; --pp-text:"Inter",system-ui,sans-serif;
+  padding:18px 24px 0;text-align:center;
+}
+.pp-theme-filters[hidden]{display:none !important}
+.pp-theme-tabs{
+  list-style:none;margin:0 auto;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  max-width:1100px;
+}
+.pp-theme-tabs li{margin:0;padding:0}
+.pp-theme-tab{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 18px;border-radius:99px;
+  border:1px solid rgba(217,183,117,.62);
+  background:var(--pp-navy-2);color:var(--pp-gold-l);
+  font:600 .86rem/1.1 var(--pp-text);letter-spacing:.03em;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.pp-theme-tab:hover{border-color:var(--pp-gold-l);color:#fff6cf}
+.pp-theme-tab.is-on,
+.pp-theme-tab[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f0e0b0,#d9b775);
+  border-color:#f0e0b0;color:#071124;
+}
+.pp-theme-tab:focus-visible{outline:3px solid #f0e0b0;outline-offset:2px}
+.pp-theme-status{
+  margin:10px 0 0;min-height:1.3em;
+  font:500 .82rem/1.3 var(--pp-text);color:#c6ccd9;
+}
+.pp-theme-status:empty{display:none}
+
+/* Shelves */
+.pp-theme{min-width:0}
+.pp-theme[hidden]{display:none !important}
+.pp-theme + .pp-theme{margin-top:34px}
+.pp-theme-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;
+  margin:0 0 16px;padding:0 0 10px;
+  border-bottom:1px solid rgba(217,183,117,.28);
+}
+.pp-theme-title{
+  margin:0;font:400 clamp(1.15rem,1.7vw,1.45rem)/1.2 "Marcellus",Georgia,serif;
+  color:#f0e0b0;letter-spacing:.02em;
+}
+.pp-theme-title::before{
+  content:"";display:inline-block;width:9px;height:9px;margin:0 10px 2px 0;
+  border-radius:50%;background:linear-gradient(180deg,#f0e0b0,#d9b775 60%,#a68448);
+  vertical-align:middle;
+}
+.pp-theme-lede{margin:0;flex:1 1 320px;color:#c6ccd9;font-size:.95rem;line-height:1.5}
+#recommended .pp-sec-head{margin-bottom:22px}
+
+/* Inside a thematic shelf, a 2-title shelf keeps the 4-across card width on desktop
+   (the base grid already does); on desktop the published shelves use data-pp-shelf,
+   whose cards are sized to 4 across as well. */
+
+@media (max-width:639px){
+  .pp-theme-filters{padding:14px 16px 0}
+  .pp-theme-tabs{gap:8px}
+  .pp-theme-tab{padding:0 14px;font-size:.82rem}
+  .pp-theme + .pp-theme{margin-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pp-theme-tab{transition:none}
+}
