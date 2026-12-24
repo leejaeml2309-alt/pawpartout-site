@@ -832,3 +832,11 @@ html[data-style="mandala"] .wheel .core{
 .pp-sec-lede{text-align:center;}
 .lede,
 .pp-sec-lede{margin-left:auto;margin-right:auto;}
+
+/* Footer social icons: Facebook, X, Instagram, YouTube (4 SNS, 24 Dec 2026) */
+.pp-soc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:14px 0 0}
+.pp-soc a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #d4a13a99;color:#e8c05a;text-decoration:none;transition:color .15s,box-shadow .15s}
+.pp-soc a:hover,.pp-soc a:focus-visible{color:#fff3c0;box-shadow:inset 0 0 0 1.5px #f3d98f}
+.pp-soc svg{display:block}
+.pp-soc svg{width:20px;height:20px;flex:none}
+.vfoot nav.pp-soc a:not(:last-child)::after,.vfoot nav.pp-soc a::before{content:none}
