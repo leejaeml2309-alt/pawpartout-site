@@ -1,0 +1,221 @@
+/* Pawpartout /books/ — thematic shelves + filter tabs (navy + champagne gold)
+   Markup:
+     nav.pp-theme-filters[data-theme-filters][hidden]  > ul.pp-theme-tabs > li > button.pp-theme-tab[data-theme-filter]
+     .pp-theme[data-theme-shelf="<theme>"] (+ [data-theme-slot="pending"][hidden] while a slot is empty)
+   The filter bar is revealed by books-themes.js only when JS runs, so no-JS visitors see every shelf in static HTML. */
+
+.pp-theme-filters{
+  --pp-navy:#071124; --pp-navy-2:#0b1830; --pp-gold:#d9b775; --pp-gold-l:#f0e0b0;
+  --pp-ink:#ebe5d6; --pp-text:"Inter",system-ui,sans-serif;
+  padding:18px 24px 0;text-align:center;
+}
+.pp-theme-filters[hidden]{display:none !important}
+.pp-theme-tabs{
+  list-style:none;margin:0 auto;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  max-width:1100px;
+}
+.pp-theme-tabs li{margin:0;padding:0}
+.pp-theme-tab{
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 18px;border-radius:99px;
+  border:1px solid rgba(217,183,117,.62);
+  background:var(--pp-navy-2);color:var(--pp-gold-l);
+  font:600 .86rem/1.1 var(--pp-text);letter-spacing:.03em;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.pp-theme-tab:hover{border-color:var(--pp-gold-l);color:#fff6cf}
+.pp-theme-tab.is-on,
+.pp-theme-tab[aria-pressed="true"]{
+  background:linear-gradient(180deg,#f0e0b0,#d9b775);
+  border-color:#f0e0b0;color:#071124;
+}
+.pp-theme-tab:focus-visible{outline:3px solid #f0e0b0;outline-offset:2px}
+.pp-theme-status{
+  margin:10px 0 0;min-height:1.3em;
+  font:500 .82rem/1.3 var(--pp-text);color:#c6ccd9;
+}
+.pp-theme-status:empty{display:none}
+
+/* Shelves */
+.pp-theme{min-width:0}
+.pp-theme[hidden]{display:none !important}
+.pp-theme + .pp-theme{margin-top:34px}
+.pp-theme-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;
+  margin:0 0 16px;padding:0 0 10px;
+  border-bottom:1px solid rgba(217,183,117,.28);
+}
+.pp-theme-title{
+  margin:0;font:400 clamp(1.15rem,1.7vw,1.45rem)/1.2 "Marcellus",Georgia,serif;
+  color:#f0e0b0;letter-spacing:.02em;
+}
+.pp-theme-title::before{
+  content:"";display:inline-block;width:9px;height:9px;margin:0 10px 2px 0;
+  border-radius:50%;background:linear-gradient(180deg,#f0e0b0,#d9b775 60%,#a68448);
+  vertical-align:middle;
+}
+.pp-theme-lede{margin:0;flex:1 1 320px;color:#c6ccd9;font-size:.95rem;line-height:1.5}
+#recommended .pp-sec-head{margin-bottom:22px}
+
+/* Inside a thematic shelf, a 2-title shelf keeps the 4-across card width on desktop
+   (the base grid already does); on desktop the published shelves use data-pp-shelf,
+   whose cards are sized to 4 across as well. */
+
+@media (max-width:639px){
+  .pp-theme-filters{padding:14px 16px 0}
+  .pp-theme-tabs{gap:8px}
+  .pp-theme-tab{padding:0 14px;font-size:.82rem}
+  .pp-theme + .pp-theme{margin-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pp-theme-tab{transition:none}
+}
+
+/* ======================================================================
+   v2 (24 Dec 2026, ask-24wiou): one distinct accent colour per theme.
+   v3 (24 Dec 2026, Marc ask-lhzpit): original midnight-navy page + footer restored;
+   rich cloth-bound hardcover colours per theme on cards, cover panels and pills.
+   Travel  #3d2d16→#5c431f · K9 #422618→#633a24 · Fiction #2f1f4d→#493175
+   Everyday #4d2320→#733530 · Health #163d30→#215e49 · Nutrition #2f3e19→#485e26
+   Sports #133b4d→#1e5a75. Accents unchanged from v2. All = neutral cream #f4efe4.
+   ====================================================================== */
+body.page-books{
+  --bk-cream:#f4efe4; --bk-ink-dark:#0b162a;
+  --theme-accent:#f4efe4; --theme-accent-rgb:244,239,228;
+  --theme-pill-bg:#0b1830;
+}
+body.page-books [data-theme-filter="all"]{--theme-accent:#f4efe4;--theme-accent-rgb:244,239,228;--theme-pill-bg:#0b1830}
+body.page-books [data-theme-filter="travel"],body.page-books [data-theme-shelf="travel"],body.page-books [data-theme="travel"]{--theme-accent:#e5b869;--theme-accent-rgb:229,184,105;--theme-panel-start:#3d2d16;--theme-panel-end:#5c431f}
+body.page-books [data-theme-filter="k9"],body.page-books [data-theme-shelf="k9"],body.page-books [data-theme="k9"]{--theme-accent:#d48c58;--theme-accent-rgb:212,140,88;--theme-panel-start:#422618;--theme-panel-end:#633a24}
+body.page-books [data-theme-filter="fiction"],body.page-books [data-theme-shelf="fiction"],body.page-books [data-theme="fiction"]{--theme-accent:#b38ef5;--theme-accent-rgb:179,142,245;--theme-panel-start:#2f1f4d;--theme-panel-end:#493175}
+body.page-books [data-theme-filter="everyday"],body.page-books [data-theme-shelf="everyday"],body.page-books [data-theme="everyday"]{--theme-accent:#e07a6a;--theme-accent-rgb:224,122,106;--theme-panel-start:#4d2320;--theme-panel-end:#733530}
+body.page-books [data-theme-filter="health"],body.page-books [data-theme-shelf="health"],body.page-books [data-theme="health"]{--theme-accent:#5cc89a;--theme-accent-rgb:92,200,154;--theme-panel-start:#163d30;--theme-panel-end:#215e49}
+body.page-books [data-theme-filter="nutrition"],body.page-books [data-theme-shelf="nutrition"],body.page-books [data-theme="nutrition"]{--theme-accent:#a8c96b;--theme-accent-rgb:168,201,107;--theme-panel-start:#2f3e19;--theme-panel-end:#485e26}
+body.page-books [data-theme-filter="sport"],body.page-books [data-theme-shelf="sport"],body.page-books [data-theme="sport"]{--theme-accent:#5bc0eb;--theme-accent-rgb:91,192,235;--theme-panel-start:#133b4d;--theme-panel-end:#1e5a75}
+body.page-books [data-theme-shelf],body.page-books .pp-card[data-theme]{
+  --theme-card-bg:linear-gradient(180deg,var(--theme-panel-start) 0%,color-mix(in srgb,var(--theme-panel-start) 85%,#071124) 100%);
+  --theme-cover-bg:linear-gradient(155deg,var(--theme-panel-end) 0%,var(--theme-panel-start) 100%);
+}
+body.page-books [data-theme-filter]:not([data-theme-filter="all"]){
+  --theme-pill-bg:linear-gradient(180deg,var(--theme-panel-end) 0%,var(--theme-panel-start) 100%);
+}
+
+/* Filter pills: inactive = rich deep theme fill + cream label + accent dot */
+body.page-books .pp-theme-tab{
+  gap:8px;padding:0 16px;
+  background:var(--theme-pill-bg);
+  border-color:rgba(var(--theme-accent-rgb),.75);
+  color:var(--bk-cream);
+}
+body.page-books .pp-theme-tab::before{
+  content:"";flex:none;width:9px;height:9px;border-radius:50%;
+  background:var(--theme-accent);box-shadow:0 0 0 1px rgba(var(--theme-accent-rgb),.35);
+}
+body.page-books .pp-theme-tab:hover{border-color:var(--theme-accent);color:#fff;filter:brightness(1.12)}
+/* Active pill: solid bright accent fill + bold dark text */
+body.page-books .pp-theme-tab.is-on,
+body.page-books .pp-theme-tab[aria-pressed="true"],
+body.page-books .pp-theme-tab[aria-pressed="true"]:hover{
+  background:var(--theme-accent);border-color:var(--theme-accent);
+  color:var(--bk-ink-dark);font-weight:700;filter:none;
+}
+body.page-books .pp-theme-tab[aria-pressed="true"]::before{background:var(--bk-ink-dark);box-shadow:none}
+body.page-books .pp-theme-tab:focus-visible{outline-color:var(--theme-accent)}
+
+/* Shelf headers: theme dot, theme title, theme rule with a stronger left segment */
+body.page-books .pp-theme-head{
+  position:relative;border-bottom:1px solid rgba(var(--theme-accent-rgb),.42);
+}
+body.page-books .pp-theme-head::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:2px;
+  background:var(--theme-accent);
+}
+body.page-books .pp-theme-title{color:var(--theme-accent)}
+body.page-books .pp-theme-title::before{background:var(--theme-accent);box-shadow:0 0 0 3px rgba(var(--theme-accent-rgb),.18)}
+
+/* Cards (Our books + recommended reads): rich theme-tinted body, theme spine + top hairline */
+body.page-books .pp-card{
+  background:var(--theme-card-bg);
+  border-color:rgba(var(--theme-accent-rgb),.42);
+  border-left:4px solid var(--theme-accent);
+  box-shadow:0 10px 28px #0008, inset 0 2px 0 rgba(var(--theme-accent-rgb),.7);
+}
+@media (hover:hover) and (pointer:fine){
+  body.page-books .pp-card:hover{border-color:rgba(var(--theme-accent-rgb),.85);border-left-color:var(--theme-accent);box-shadow:0 12px 32px #000a, inset 0 2px 0 var(--theme-accent)}
+}
+body.page-books .pp-card:focus-within{border-color:var(--theme-accent);box-shadow:0 0 0 2px #071124,0 0 0 4px var(--theme-accent)}
+body.page-books .pp-cover{background:var(--theme-panel-start);box-shadow:0 8px 20px #0007, inset 0 0 0 1px rgba(240,224,176,.22)}
+body.page-books .pp-card-by{color:#d3d8e2}
+
+/* Category badges: dark tinted pill, cream text, theme border */
+body.page-books .pp-card-tag{
+  align-self:flex-start;display:inline-flex;align-items:center;max-width:100%;
+  margin:8px 0 0;padding:3px 10px;border-radius:99px;box-sizing:border-box;
+  background:rgba(0,0,0,.24);
+  border:1px solid rgba(var(--theme-accent-rgb),.7);
+  color:var(--bk-cream);font-weight:600;letter-spacing:.02em;
+  min-height:1.7em;
+}
+body.page-books .pp-badge{
+  background:rgba(0,0,0,.24);
+  border-color:rgba(var(--theme-accent-rgb),.75);
+  color:var(--bk-cream);
+}
+
+/* Recommended reads: cloth-bound hardcover cover panel in the theme colour */
+body.page-books .pp-spine{
+  position:relative;
+  background:var(--theme-cover-bg);
+  box-shadow:inset 0 0 0 1px rgba(240,224,176,.28), 0 6px 16px #0006;
+}
+body.page-books .pp-spine::before{
+  width:9px;
+  background:linear-gradient(180deg,var(--theme-panel-start),rgba(0,0,0,.35));
+  box-shadow:inset -1px 0 0 rgba(240,224,176,.45), inset 2px 0 0 rgba(0,0,0,.25);
+}
+body.page-books .pp-spine::after{
+  content:"";position:absolute;inset:6px 6px 6px 15px;border-radius:4px;pointer-events:none;
+  border:1px solid rgba(240,224,176,.42);
+}
+body.page-books .pp-spine-year{color:var(--bk-cream)}
+body.page-books .pp-spine-mark{
+  color:#f0e0b0;
+  border-color:rgba(240,224,176,.75);
+  box-shadow:inset 0 0 0 1px rgba(240,224,176,.25),0 0 12px rgba(0,0,0,.25);
+  background:radial-gradient(circle at 40% 32%,rgba(255,255,255,.08),rgba(0,0,0,.28));
+}
+
+@media (max-width:639px){
+  body.page-books .pp-theme-tab{padding:0 12px;gap:7px}
+  body.page-books .pp-theme-tab::before{width:8px;height:8px}
+}
+
+/* ======================================================================
+   v4 (24 Dec 2026, Marc ask-xth75r): desktop shelf symmetry.
+   >= 1024px (desktop grid mode): shelves become a centered wrapping flex row
+   with uniform card width = the existing 4-across width, so 2-, 3- and 4-card
+   shelves are centred on the page centreline and 4 cards stay on one row.
+   < 1024px keeps the existing horizontal carousel, counters and arrows.
+   Shelf headers (dot + title + lede) and the accent rule are centred at all widths.
+   ====================================================================== */
+body.page-books .pp-theme-head{
+  justify-content:center;text-align:center;
+}
+body.page-books .pp-theme-lede{flex:0 1 auto;text-align:center}
+body.page-books .pp-theme-head::after{left:50%;transform:translateX(-50%)}
+
+@media (min-width:1024px){
+  body.page-books .pp-theme .pp-catalog .pp-catalog-track{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
+    gap:18px;overflow:visible;padding:0;
+  }
+  body.page-books .pp-theme .pp-catalog .pp-catalog-track > .pp-card,
+  body.page-books .pp-theme .pp-catalog[data-pp-shelf][data-pp-cols="4"] .pp-catalog-track > .pp-card{
+    flex:0 0 calc((100% - 54px) / 4);
+    width:calc((100% - 54px) / 4);
+    max-width:calc((100% - 54px) / 4);
+    grid-column:auto;
+  }
+}
