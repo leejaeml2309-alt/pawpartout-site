@@ -219,3 +219,172 @@ body.page-books .pp-theme-head::after{left:50%;transform:translateX(-50%)}
     grid-column:auto;
   }
 }
+
+/* ======================================================================
+   v5 (24 Dec 2026, Marc via Manager ask-gjo3na): native Pawpartout header
+   (pp-head + pp-rail, copied verbatim from pp.css as used on /shop/) and
+   native Pawpartout panel structure (jewel-case metallic hairline frame,
+   18px radii, deep shadow, metallic pill buttons) applied to /books/ while
+   keeping the v3 per-theme cloth-bound fill colours, the midnight-navy
+   background/footer and the v4 desktop shelf symmetry.
+   pp.css itself is not loaded: its .pp-card / .pp-sec rules would override
+   the /books/ catalog cards.
+   ====================================================================== */
+body.page-books{
+ --gold:#fff3c0,#e8c05a 32%,#d4a13a 62%,#a06a18 85%,#e8c05a;
+ --silver:#ffffff,#e8eef4 30%,#c5d0dc 55%,#8a9aa8 72%,#e8eef4 90%;
+ --platinum:#fbfdff,#e4ebf3 30%,#c6d0dc 55%,#8d99ab 72%,#e4ebf3 90%;
+ --copper:#ffe0c6,#f0a978 30%,#c9713f 55%,#87401c 72%,#f0a978 90%;
+ --rose:#fff0ea,#efbfb0 30%,#c98c7b 55%,#8c5448 72%,#efbfb0 90%;
+ --m:var(--gold);--mt:#e8c05a;--mbtn:#fff3c0,#e8c05a 45%,#d4a13a;
+}
+body.page-books .metal-gold{--m:var(--gold);--mt:#e8c05a;--mbtn:#fff3c0,#e8c05a 45%,#d4a13a}
+body.page-books .metal-silver{--m:var(--silver);--mt:#dfe4ec;--mbtn:#ffffff,#e6eaf0 45%,#b3bbc8}
+body.page-books .metal-platinum{--m:var(--platinum);--mt:#dce4ee;--mbtn:#fbfdff,#e4ebf3 45%,#c6d0dc}
+body.page-books .metal-copper{--m:var(--copper);--mt:#f3b48a;--mbtn:#ffe0c6,#f0a978 45%,#d98758}
+body.page-books .metal-rose{--m:var(--rose);--mt:#f0c4b6;--mbtn:#fff0ea,#efbfb0 45%,#d39d8d}
+
+/* ---------- header (pp.css, verbatim) ---------- */
+body.page-books .pp-wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body.page-books .mo{display:block;width:100%;height:100%;overflow:visible}
+body.page-books .mtext{background:linear-gradient(170deg,var(--m));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.page-books .pp-head{position:relative;z-index:5;background:linear-gradient(180deg,#04091cf2,#071330e6);border-bottom:1px solid transparent;
+ border-image:linear-gradient(90deg,transparent,#d6b25e88 20%,#f3d98f 50%,#d6b25e88 80%,transparent) 1}
+body.page-books .pp-head-in{display:flex;align-items:center;gap:18px;min-height:72px}
+body.page-books .pp-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--head);min-height:48px}
+body.page-books .pp-brand .medal{width:42px;height:42px;flex:none;border-radius:50%;padding:0;overflow:hidden;background:transparent;box-shadow:none}
+body.page-books .pp-brand .medal picture,body.page-books .pp-brand .medal img{display:block;width:100%;height:100%;border-radius:50%}
+body.page-books .pp-brand b{font:400 1.45rem/1 var(--disp);letter-spacing:.04em}
+body.page-books .pp-back{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;color:var(--head);text-decoration:none;font-size:.84rem;
+ border:1px solid #d6b25e66;background:#050e2699}
+body.page-books .pp-back svg{width:22px;height:22px}
+body.page-books .pp-back:hover{border-color:#f3d98f}
+body.page-books .pp-back .sm{display:none}
+body.page-books .pp-rail{border-top:1px solid #d6b25e22}
+body.page-books .pp-rail ul{list-style:none;margin:0 auto;padding:6px 20px 8px;max-width:1240px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+body.page-books .pp-rail li{min-width:0}
+body.page-books .pp-rail a,body.page-books .pp-rail span.soon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 5px;border-radius:12px;text-decoration:none;color:var(--ink);text-align:center;min-height:62px}
+body.page-books .pp-rail .ic{width:30px;height:30px;flex:none}
+body.page-books .pp-rail .t{font:500 .7rem/1.15 var(--text);letter-spacing:.01em}
+body.page-books .pp-rail a:hover{background:#ffffff0a}
+body.page-books .pp-rail a[aria-current]{background:linear-gradient(180deg,#ffffff10,#ffffff04);box-shadow:inset 0 -2px 0 var(--mt)}
+body.page-books .pp-rail a[aria-current] .t{color:var(--mt)}
+@media (max-width:900px){
+ body.page-books .pp-rail ul{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 12px 8px;gap:2px;scroll-snap-type:x proximity}
+ body.page-books .pp-rail ul::-webkit-scrollbar{display:none}
+ body.page-books .pp-rail li{flex:none;width:92px;scroll-snap-align:start}
+ body.page-books .pp-rail .t{font-size:.68rem}
+}
+@media (max-width:720px){
+ body.page-books .pp-wrap{padding:0 18px}
+ body.page-books .pp-head-in{min-height:62px}
+ body.page-books .pp-brand b{font-size:1.22rem}
+ body.page-books .pp-brand .medal{width:36px;height:36px}
+ body.page-books .pp-back{padding:0 12px 0 8px;font-size:.78rem}
+ body.page-books .pp-back .lg{display:none}
+ body.page-books .pp-back .sm{display:inline}
+}
+
+/* ---------- hero / intro panel: native jewel-case frame (metallic hairline, 18px radius, deep shadow) ---------- */
+body.page-books .hero{
+ --hero-metal:linear-gradient(160deg,#fff3c0,#e8c05a 32%,#d4a13a 62%,#a06a18 85%,#e8c05a);
+ max-width:1032px;margin:30px auto 6px;padding:30px 40px 28px;
+ border:1.5px solid transparent;border-radius:18px;
+ background:linear-gradient(180deg,#0c1f45,#08173a 40%,#071330) padding-box,var(--hero-metal) border-box;
+ box-shadow:0 18px 40px #0008, inset 0 1px 0 rgba(255,243,192,.08);
+}
+body.page-books .aff-hero{
+ display:block;max-width:760px;margin:18px auto 0;padding:11px 18px;border-radius:12px;
+ background:#050e2699;border:1px solid #ffffff14;color:#d3d8e2;
+}
+
+/* ---------- filter pills: native pill shape, balanced rows (4+4 desktop/tablet, 2+2+2+2 mobile) ---------- */
+body.page-books .pp-theme-tabs{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;
+ max-width:1032px;margin:0 auto;
+}
+body.page-books .pp-theme-tabs > li{display:flex;min-width:0}
+body.page-books .pp-theme-tabs > li[hidden]{display:none}
+body.page-books .pp-theme-tab{
+ width:100%;min-height:44px;padding:6px 14px;border-radius:99px;text-align:center;
+ border:1.5px solid rgba(var(--theme-accent-rgb),.7);
+ box-shadow:inset 0 1px 0 rgba(255,243,192,.14),0 4px 12px #0005;
+}
+body.page-books .pp-theme-tab.is-on,
+body.page-books .pp-theme-tab[aria-pressed="true"]{
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 6px 16px #0006;
+}
+@media (max-width:639px){
+ body.page-books .pp-theme-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.page-books .pp-theme-tab{padding:6px 10px}
+}
+@media (max-width:1023px){
+ body.page-books .hero{margin-top:22px}
+}
+@media (max-width:639px){
+ body.page-books .hero{margin:16px 16px 4px;padding:20px 16px 18px;border-radius:16px}
+}
+
+/* ---------- book cards: native jewel-case arch top + 1.5px metallic (theme-metal) frame, theme fill kept ---------- */
+body.page-books .pp-card{
+ --card-metal:linear-gradient(160deg,
+   color-mix(in srgb,var(--theme-accent) 55%,#ffffff) 0%,
+   var(--theme-accent) 32%,
+   color-mix(in srgb,var(--theme-accent) 72%,#000000) 60%,
+   color-mix(in srgb,var(--theme-accent) 42%,#000000) 78%,
+   var(--theme-accent) 100%);
+ padding:1.5px;border:0;
+ border-radius:64px 64px 18px 18px / 44px 44px 18px 18px;
+ background:var(--card-metal);
+ box-shadow:0 18px 40px #0008;
+}
+body.page-books .pp-card-face{
+ border-radius:62.5px 62.5px 16.5px 16.5px / 42.5px 42.5px 16.5px 16.5px;
+ background:var(--theme-card-bg);
+ padding:26px 14px 14px;
+ box-shadow:inset 3px 0 0 var(--theme-accent), inset 0 1px 0 rgba(var(--theme-accent-rgb),.45);
+}
+@media (hover:hover) and (pointer:fine){
+ body.page-books .pp-card:hover{
+  border-color:transparent;
+  box-shadow:0 20px 44px #000a,0 0 0 1px rgba(var(--theme-accent-rgb),.45);
+ }
+}
+body.page-books .pp-card:focus-within{border-color:transparent;box-shadow:0 0 0 2px #071124,0 0 0 4px var(--theme-accent)}
+body.page-books .pp-cover{border-radius:6px}
+body.page-books .pp-spine{border-radius:6px}
+
+/* Card CTA + modal buy buttons: native metallic pill button (.pp-btn), theme metal */
+body.page-books .pp-card-cta{
+ align-self:stretch;justify-content:center;width:100%;
+ margin-top:auto;min-height:44px;padding:6px 12px;border-radius:99px;
+ color:#071330;background:linear-gradient(170deg,
+   color-mix(in srgb,var(--theme-accent) 45%,#ffffff),var(--theme-accent) 45%,color-mix(in srgb,var(--theme-accent) 80%,#000000));
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 6px 16px #0006;
+ font:700 .78rem/1.2 var(--pp-text,"Inter",system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;text-align:center;
+}
+body.page-books .pp-card-cta::after{content:"→";font-weight:700;color:#071330}
+@media (hover:hover) and (pointer:fine){
+ body.page-books .pp-card:hover .pp-card-cta{color:#071330;filter:brightness(1.06)}
+}
+body.page-books .pp-card-cta{margin-top:auto}
+.pp-modal .pp-buy{
+ border:0;border-radius:99px;color:#071330;
+ background:linear-gradient(170deg,#fff3c0,#e8c05a 45%,#d4a13a);
+ box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 6px 16px #0006;
+ font-weight:700;letter-spacing:.04em;
+}
+.pp-modal .pp-buy:hover{color:#071330;filter:brightness(1.06)}
+
+/* ---------- shelf headers: centered theme title over a fine metallic rule ---------- */
+body.page-books .pp-theme-head{
+ border-bottom:0;padding-bottom:12px;
+}
+body.page-books .pp-theme-head::before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(var(--theme-accent-rgb),.75) 18%,rgba(var(--theme-accent-rgb),.75) 82%,transparent);
+}
+
+/* v5: hero H1 keeps the gold gradient but its darkest stop is lifted #a06a18 -> #c8902a
+   so the large title stays >= 4.5:1 on the native navy hero panel. */
+body.page-books .hero h1{background-image:linear-gradient(180deg,#fff3c0,#e8c05a 60%,#c8902a)}
