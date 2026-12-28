@@ -1,0 +1,254 @@
+/* Pawpartout — Official Option 1 Art Nouveau Discrete Luxury Theme + Flower of Life (2026-12-29)
+   Shared across 100% of pawpartout.com pages (including incoming Forum & Adoption pages). */
+
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --nv:#041226;
+  --nv2:#071934;
+  --nv3:#020b18;
+  --au:#c9a65b;
+  --au-l:#e6c982;
+  --au-d:#9a7531;
+  --ink:#e8e0cf;
+  --head:#f3ead6;
+  --mut:#b5bece;
+  --an-gold:#c9a65b;
+  --an-gold-hi:#e8cf90;
+  --an-gold-line:rgba(201,166,91,0.72);
+  --an-gold-inner:rgba(201,166,91,0.34);
+  --an-panel:linear-gradient(180deg,rgba(7,25,52,0.94) 0%,rgba(4,18,38,0.97) 100%);
+  --an-btn-gold:linear-gradient(135deg,#f0d797 0%,#c9a252 52%,#a88236 100%);
+  --an-frame-shadow:inset 0 0 0 4px rgba(4,18,38,0.88),inset 0 0 0 5px rgba(201,166,91,0.30),0 16px 38px rgba(0,0,0,0.46);
+  --disp:"Marcellus","Playfair Display",Georgia,serif;
+}
+
+/* ---------- Seamless Flower of Life background across 100% of pages ---------- */
+html{background-color:var(--nv)}
+body{
+  background-color:var(--nv);
+  color:var(--ink);
+  position:relative;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-color:var(--nv);
+  background-image:
+    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
+    url(/assets/flower-of-life.svg);
+  background-repeat:no-repeat,repeat;
+  background-position:center top,center top;
+  background-size:100% 100%,64px 110.85px;
+}
+#fol-seamless-bg{display:none !important}
+header,main,footer,.pp-head,.pp-foot,.vfoot,.vbar,.vet-top{
+  position:relative;
+  z-index:1;
+}
+
+/* ---------- Refined Art Nouveau Header & Footer ---------- */
+.pp-head{
+  background:linear-gradient(180deg,rgba(2,11,24,0.96),rgba(4,18,38,0.92));
+  border-bottom:1px solid transparent;
+  border-image:linear-gradient(90deg,transparent,rgba(201,166,91,0.45) 16%,#e8cf90 50%,rgba(201,166,91,0.45) 84%,transparent) 1;
+}
+.pp-back,
+.vet-back{
+  border:1px solid var(--an-gold-line);
+  background:rgba(4,18,38,0.88);
+  color:var(--head);
+  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.85),inset 0 0 0 4px rgba(201,166,91,0.28);
+  transition:border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.pp-back:hover,
+.pp-back:focus-visible,
+.vet-back:hover,
+.vet-back:focus-visible{
+  border-color:var(--an-gold-hi);
+  color:#fff7de;
+  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.85),inset 0 0 0 4px rgba(232,207,144,0.48),0 0 18px rgba(201,166,91,0.22);
+}
+
+.pp-foot,
+.vfoot{
+  background:linear-gradient(180deg,rgba(4,18,38,0.72),rgba(2,10,22,0.94));
+  border-top:1px solid rgba(201,166,91,0.26);
+}
+
+/* ---------- Option 1 Art Nouveau Discrete Luxury Panels ---------- */
+.pp-hero,
+.pp-panel,
+.vet-banner,
+.cmd-find,
+.cmd-calls,
+.vet-lost,
+.lf-step,
+.st-card,
+.ev-card,
+.cm-card,
+.sh-door,
+.pp-shelf-nav a{
+  border-color:var(--an-gold-line);
+}
+.pp-hero,
+.pp-panel,
+.vet-banner,
+.vet-lost{
+  background:var(--an-panel);
+  border:1px solid var(--an-gold-line);
+  box-shadow:var(--an-frame-shadow);
+}
+
+/* ---------- Signature Art Nouveau Cartouche Buttons ---------- */
+.pp-theme-tab,
+.pp-shelf-nav a{
+  border:1px solid var(--an-gold-line);
+  background:rgba(6,24,48,0.92);
+  color:var(--head);
+  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.82),inset 0 0 0 4px rgba(201,166,91,0.26),0 4px 14px rgba(0,0,0,0.34);
+}
+.pp-theme-tab:hover,
+.pp-shelf-nav a:hover{
+  border-color:var(--an-gold-hi);
+  color:#fff8e0;
+}
+.pp-theme-tab.is-on,
+.pp-theme-tab[aria-pressed="true"]{
+  background:var(--an-btn-gold) !important;
+  border-color:#f4dfa4 !important;
+  color:#041226 !important;
+  font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,250,230,0.75),inset 0 0 0 3px rgba(138,98,32,0.22),0 6px 20px rgba(0,0,0,0.45) !important;
+}
+
+/* ---------- Homepage breathing room after removing duplicate 12-card grid ---------- */
+body:not([class]) .wheel-sec{
+  padding-bottom:44px;
+}
+
+/* ---------- /books/ Hero Banner with Grand Art Nouveau Library Photo ---------- */
+body.page-books .hero.books-hero-banner{
+  position:relative;
+  overflow:hidden;
+  max-width:1032px;
+  margin:28px auto 10px;
+  padding:42px 44px 36px;
+  border:1.5px solid var(--an-gold-line);
+  border-radius:18px;
+  background:#041226;
+  box-shadow:
+    inset 0 0 0 5px rgba(4,18,38,0.75),
+    inset 0 0 0 6px rgba(232,207,144,0.38),
+    0 22px 48px rgba(0,0,0,0.55);
+}
+body.page-books .hero.books-hero-banner .books-hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+body.page-books .hero.books-hero-banner .books-hero-bg img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 62%;
+  filter:brightness(0.94) saturate(1.08);
+}
+body.page-books .hero.books-hero-banner::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,18,38,0.56) 0%,rgba(4,18,38,0.22) 45%,rgba(4,18,38,0.64) 100%);
+}
+body.page-books .hero.books-hero-banner > *:not(.books-hero-bg){
+  position:relative;
+  z-index:2;
+}
+body.page-books .hero.books-hero-banner .eyebrow{
+  color:#f0d797;
+  text-shadow:0 2px 10px rgba(0,0,0,0.85);
+}
+body.page-books .hero.books-hero-banner h1{
+  text-shadow:0 4px 20px rgba(0,0,0,0.72);
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,0.65));
+}
+body.page-books .hero.books-hero-banner .lede{
+  color:#f4eee0;
+  text-shadow:0 2px 12px rgba(0,0,0,0.9);
+  background:rgba(4,18,38,0.68);
+  backdrop-filter:blur(3px);
+  padding:12px 18px;
+  border-radius:12px;
+  border:1px solid rgba(201,166,91,0.24);
+}
+body.page-books .hero.books-hero-banner .aff-hero{
+  background:rgba(4,18,38,0.82);
+  border:1px solid rgba(201,166,91,0.34);
+  color:#ece5d6;
+  backdrop-filter:blur(4px);
+}
+@media (max-width:900px){
+  body.page-books .hero.books-hero-banner{
+    padding:32px 26px 28px;
+  }
+}
+@media (max-width:639px){
+  body.page-books .hero.books-hero-banner{
+    margin:16px 14px 6px;
+    padding:24px 16px 20px;
+    border-radius:14px;
+  }
+  body.page-books .hero.books-hero-banner .lede{
+    padding:10px 12px;
+    font-size:0.94rem;
+  }
+}
+
+/* ---------- 24/7 Vet Emergencies: Enlarged Prominent USA & CANADA Badge ---------- */
+.page-vet .vet-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  margin:14px auto 8px;
+  padding:10px 28px;
+  border-radius:999px;
+  border:2px solid #e6c982;
+  background:linear-gradient(135deg,rgba(14,38,78,0.96) 0%,rgba(4,18,38,0.98) 100%);
+  color:#fff7de;
+  font:700 clamp(1.04rem,1.9vw,1.26rem)/1.1 var(--disp);
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  box-shadow:
+    inset 0 0 0 3px rgba(4,18,38,0.92),
+    inset 0 0 0 4px rgba(201,166,91,0.48),
+    0 8px 24px rgba(0,0,0,0.46),
+    0 0 18px rgba(201,166,91,0.18);
+}
+.page-vet .vet-badge::before,
+.page-vet .vet-badge::after{
+  content:"◆";
+  color:#e6c982;
+  font-size:0.72em;
+  line-height:1;
+}
+@media (max-width:639px){
+  .page-vet .vet-badge{
+    min-height:44px;
+    padding:9px 20px;
+    font-size:1.02rem;
+    letter-spacing:0.14em;
+  }
+}

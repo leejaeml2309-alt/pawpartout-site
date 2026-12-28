@@ -695,3 +695,80 @@
 .mast-title,
 .edition,
 .edition-bar{text-align:center;}
+
+
+/* ======================================================================
+   2026-12-29 · Option 1 Art Nouveau + High-Contrast 6 Paw News Cards (WCAG AAA)
+   ====================================================================== */
+.r-stories{--rc:#8a3b10;--rt:#fff9f2;--card:#fffdf8}
+.r-rescues{--rc:#134c38;--rt:#f2faf6;--card:#fffdf8}
+.r-science{--rc:#0f455c;--rt:#f1f8fb;--card:#fffdf8}
+.r-seasons{--rc:#781b26;--rt:#fdf3f4;--card:#fffdf8}
+.r-design {--rc:#6b4a07;--rt:#fcf8ec;--card:#fffdf8}
+.r-sports {--rc:#1b3163;--rt:#f2f5fb;--card:#fffdf8}
+
+.gazette{
+  border:2px solid rgba(201,166,91,0.78);
+  box-shadow:
+    inset 0 0 0 4px var(--paper-hi),
+    inset 0 0 0 5px rgba(24,26,32,0.16),
+    0 24px 60px rgba(0,0,0,0.52);
+}
+
+.an-card{
+  background-color:#fffdf8;
+  border:1.5px solid rgba(12,23,48,0.34);
+  border-top:5px solid var(--rc);
+  box-shadow:
+    inset 0 0 0 3px #fffdf8,
+    inset 0 0 0 4px rgba(12,23,48,0.09),
+    0 6px 20px rgba(12,23,48,0.16);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+}
+.an-card:hover,
+.an-card:focus-visible{
+  background-color:var(--rt);
+  border-color:var(--rc);
+  border-top-color:var(--rc);
+  transform:translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px var(--rt),
+    inset 0 0 0 4px color-mix(in srgb,var(--rc) 24%,transparent),
+    0 10px 26px rgba(12,23,48,0.22);
+}
+
+.an-door-num{
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:0.16em;
+  color:var(--rc);
+}
+.an-door-title,
+.an-title{
+  color:#0a0e18 !important;
+  font-weight:700;
+}
+.an-door-desc,
+.an-dek{
+  color:#1c212d !important;
+  font-weight:500;
+}
+.an-door-count,
+.an-date{
+  color:#2b3140 !important;
+  font-weight:600;
+}
+.an-door .an-go{
+  background:#041226;
+  color:#fff7de;
+  border:1.5px solid #c9a65b;
+  font-weight:700;
+  letter-spacing:0.09em;
+  box-shadow:inset 0 0 0 2px #041226,inset 0 0 0 3px rgba(201,166,91,0.34),0 3px 10px rgba(4,18,38,0.22);
+}
+.an-door:hover .an-go,
+.an-door:focus-visible .an-go{
+  background:var(--rc);
+  border-color:#e8cf90;
+  color:#ffffff;
+}
