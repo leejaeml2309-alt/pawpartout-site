@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="83.1384387633" viewBox="0 0 48 83.1384387633">
+  <g fill="none" stroke="#c9a65b" stroke-opacity="0.105" stroke-width="0.72" shape-rendering="geometricPrecision">
+    <circle cx="-24" cy="-41.5692193817" r="48"/>
+    <circle cx="24" cy="-41.5692193817" r="48"/>
+    <circle cx="72" cy="-41.5692193817" r="48"/>
+    <circle cx="-48" cy="0" r="48"/>
+    <circle cx="0" cy="0" r="48"/>
+    <circle cx="48" cy="0" r="48"/>
+    <circle cx="96" cy="0" r="48"/>
+    <circle cx="-24" cy="41.5692193817" r="48"/>
+    <circle cx="24" cy="41.5692193817" r="48"/>
+    <circle cx="72" cy="41.5692193817" r="48"/>
+    <circle cx="-48" cy="83.1384387633" r="48"/>
+    <circle cx="0" cy="83.1384387633" r="48"/>
+    <circle cx="48" cy="83.1384387633" r="48"/>
+    <circle cx="96" cy="83.1384387633" r="48"/>
+    <circle cx="-24" cy="124.707658145" r="48"/>
+    <circle cx="24" cy="124.707658145" r="48"/>
+    <circle cx="72" cy="124.707658145" r="48"/>
+  </g>
+</svg>
