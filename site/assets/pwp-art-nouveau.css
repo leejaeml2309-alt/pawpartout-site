@@ -1045,30 +1045,32 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
       FLOWER OF LIFE (2026-12-29, WDDE-248)
    ============================================================================ */
 
-/* ---- Original pre-PR #12 Flower of Life: finer arcs (#c9a65b @ .105, 0.72px),
-   64px tile, scrolling with the page so it repeats to the bottom of long pages. ---- */
+/* ---- Flower of Life = the pattern live on pawpartout.com today (main, PR #12/#13):
+   muted-gold arcs #d4af63 @ .17, 0.92px, 92px x 159.35px tile, PR #12 navy wash.
+   Layer covers the whole document (absolute) and scrolls with the page, so the
+   pattern continues to the bottom of long pages. ---- */
 body::before,
 body.pwp-an-page::before{
   position:absolute !important;
   inset:0 !important;
-  background-color:var(--nv) !important;
+  background-color:#051428 !important;
   background-image:
-    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
-    url(/assets/flower-of-life.svg?v=20261229an4) !important;
+    radial-gradient(1200px 680px at 50% 0%,rgba(20,52,102,0.28) 0%,rgba(5,20,40,0.04) 62%,rgba(2,10,22,0.34) 100%),
+    url(/assets/flower-of-life.svg?v=20261229an5) !important;
   background-repeat:no-repeat,repeat !important;
   background-position:center top,center top !important;
-  background-size:100% 100%,64px 110.85px !important;
+  background-size:100% 100%,92px 159.35px !important;
   background-attachment:scroll,scroll !important;
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum{
-  background-color:var(--nv) !important;
+  background-color:#051428 !important;
   background-image:
-    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
-    url(/assets/flower-of-life.svg?v=20261229an4) !important;
-  background-size:100% 100%,64px 110.85px !important;
+    radial-gradient(1200px 680px at 50% 0%,rgba(20,52,102,0.28) 0%,rgba(5,20,40,0.04) 62%,rgba(2,10,22,0.34) 100%),
+    url(/assets/flower-of-life.svg?v=20261229an5) !important;
+  background-repeat:no-repeat,repeat !important;
+  background-size:100% 100%,92px 159.35px !important;
   background-attachment:scroll,scroll !important;
 }
-
 /* ---- Homepage: 12 rosace rubric labels → compact Art Nouveau concave jewel frames ---- */
 :root{
   --pwp-label-ruby:url(/assets/pwp-label-concave-ruby.svg?v=20261229an4);
@@ -1083,29 +1085,29 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
   border-radius:0 !important;
   background:transparent !important;
   box-shadow:none !important;
-  border-style:solid !important;
-  border-color:transparent !important;
-  border-width:9px !important;
-  border-image-slice:16 fill !important;
-  border-image-width:9px !important;
-  border-image-repeat:stretch !important;
+  border:0 !important;
+  border-image:none !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  background-size:100% 100% !important;
+  padding:4px 14px !important;
   color:#F8F4EA !important;
   filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45));
   transition:filter .18s ease;
 }
 .wheel .node .lbl b{color:#F8F4EA !important;text-shadow:0 1px 2px rgba(0,0,0,0.45)}
-.wheel .node.n-12 .lbl{border-image-source:var(--pwp-label-sapphire) !important}  /* PetPolicyCheck */
-.wheel .node.n-1  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Paw News */
-.wheel .node.n-2  .lbl{border-image-source:var(--pwp-label-amethyst) !important}  /* Living & Legacy */
-.wheel .node.n-3  .lbl{border-image-source:var(--pwp-label-amber) !important}     /* Books */
-.wheel .node.n-4  .lbl{border-image-source:var(--pwp-label-teal) !important}      /* Paw Shop */
-.wheel .node.n-5  .lbl{border-image-source:var(--pwp-label-sapphire) !important}  /* Forum */
-.wheel .node.n-6  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Adoption */
-.wheel .node.n-7  .lbl{border-image-source:var(--pwp-label-emerald) !important}   /* Camping & Road trip */
-.wheel .node.n-8  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Pet-friendly stays */
-.wheel .node.n-9  .lbl{border-image-source:var(--pwp-label-amethyst) !important}  /* Events & festivals */
-.wheel .node.n-10 .lbl{border-image-source:var(--pwp-label-teal) !important}      /* Travel memories */
-.wheel .node.n-11 .lbl{border-image-source:var(--pwp-label-emerald) !important}   /* 24/7 vet emergencies */
+.wheel .node.n-12 .lbl{background-image:var(--pwp-label-sapphire) !important}  /* PetPolicyCheck */
+.wheel .node.n-1  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Paw News */
+.wheel .node.n-2  .lbl{background-image:var(--pwp-label-amethyst) !important}  /* Living & Legacy */
+.wheel .node.n-3  .lbl{background-image:var(--pwp-label-amber) !important}     /* Books */
+.wheel .node.n-4  .lbl{background-image:var(--pwp-label-teal) !important}      /* Paw Shop */
+.wheel .node.n-5  .lbl{background-image:var(--pwp-label-sapphire) !important}  /* Forum */
+.wheel .node.n-6  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Adoption */
+.wheel .node.n-7  .lbl{background-image:var(--pwp-label-emerald) !important}   /* Camping & Road trip */
+.wheel .node.n-8  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Pet-friendly stays */
+.wheel .node.n-9  .lbl{background-image:var(--pwp-label-amethyst) !important}  /* Events & festivals */
+.wheel .node.n-10 .lbl{background-image:var(--pwp-label-teal) !important}      /* Travel memories */
+.wheel .node.n-11 .lbl{background-image:var(--pwp-label-emerald) !important}   /* 24/7 vet emergencies */
 a.node:hover .lbl,
 a.node:focus-visible .lbl{
   filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45)) drop-shadow(0 0 7px rgba(245,223,152,0.55)) brightness(1.14);
@@ -1113,9 +1115,11 @@ a.node:focus-visible .lbl{
 a.node:focus-visible .lbl{outline:2px solid #fff3b0;outline-offset:2px}
 @media (max-width:640px){
   .wheel .node .lbl{
-    border-width:7px !important;
-    border-image-width:7px !important;
+    padding:2px 6px !important;
   }
+  /* PetPolicyCheck is one long word: keep it centred with even side padding */
+  .wheel .node.n-12 .lbl{padding-left:5px !important;padding-right:5px !important}
+  .wheel .node .lbl b{overflow-wrap:normal;white-space:nowrap}
 }
 
 /* ---- Homepage: 12 photo tiles flanking the rosace → concave double-gold gallery bezel ---- */
@@ -1380,3 +1384,56 @@ body:has(.cm-filters) .cm-doors a{
   color:#F8F4EA !important;
 }
 body:has(.cm-filters) .cm-doors a .cm-door-k{color:#FFF3B0 !important}
+
+/* ---- Review fixes (2026-12-29) ---- */
+/* /vet-24-7/: "Find an open…" band becomes its own emerald concave panel above the two inner panels */
+body.page-vet .vet-box{
+  border:0 !important;
+  border-image:none !important;
+  background:transparent !important;
+  filter:none !important;
+}
+body.page-vet .vet-box-h{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  margin:0 0 16px !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body.page-vet .vet-box-grid{gap:14px}
+/* /vet-24-7/: globe search caption → gold ogival cartouche */
+body.page-vet .globe-caption{
+  border-radius:0 !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 14 34 fill / 11px 24px stretch !important;
+  box-shadow:none !important;
+  padding:6px 30px !important;
+  color:#07162e !important;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,0.42));
+}
+/* /stays/: keep tags and text clear of the concave frame edges and corners */
+body:has(.st-filters) .st-card{
+  padding:18px 26px 18px !important;
+}
+@media (max-width:640px){
+  body:has(.st-filters) .st-card{padding:16px 20px 16px !important}
+}
+/* /stays/: photo strip framed on the subject (dog, cat, porch) instead of the paving stones */
+body:has(.st-filters) .st-banner img{object-position:50% 58% !important}
+/* /forum/ (all languages): title + intro in a Sapphire concave frame */
+body.page-forum .pj3-hero{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-sapphire) 28 fill / 22px stretch !important;
+  padding:26px 40px 24px !important;
+  margin:14px auto 18px !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body.page-forum .pj3-hero h1{color:#FFF3B0 !important}
+body.page-forum .pj3-hero :is(.pj3-sub,.lead){color:#F8F4EA !important}
+@media (max-width:640px){
+  body.page-forum .pj3-hero{padding:20px 22px 18px !important;border-image-width:16px !important}
+}
