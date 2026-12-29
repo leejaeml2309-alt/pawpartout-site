@@ -2155,4 +2155,51 @@ html body main#main :is(.story-card__illu,.story-card__illu img,.cm-photo){borde
 @media(max-width:360px){
  html body.page-adoption main#main .growth-hero h1{font-size:clamp(1.5rem,8.5vw,2rem) !important}
 }
+
+/* Review fixes: readability, legal-page alignment and shop disclaimer */
+html body main#main .tm-invite a.tm-mail,
+html body main#main .tm-invite a.tm-mail:hover,
+html body main#main .tm-invite a.tm-mail:focus-visible{
+ color:#07162e !important;-webkit-text-fill-color:#07162e !important;
+}
+
+html body main#main article.an-article :is(li,figcaption,time,cite,.an-stamp,strong,b,em,span,small,blockquote,figcaption *,.an-sources *):not(a):not(button):not(a *):not(button *),
+html body main#main article.an-article figcaption,
+html body main#main article.an-article figcaption *{
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body main#main article.an-article :is(li,figcaption,ul,ol)::marker{color:#F8F4EA !important}
+html body main#main article.an-article strong{
+ color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;
+}
+
+html body main#main > .pp-prose{
+ width:100% !important;max-width:none !important;
+ margin-left:0 !important;margin-right:0 !important;
+}
+html body main#main > .pp-prose > *{
+ width:100% !important;max-width:540px !important;margin-left:auto !important;margin-right:auto !important;
+ box-sizing:border-box;
+}
+
+html body.pwp-shop-home main#main > .pp-disc{
+ border-image-source:var(--pwp-jewel-teal) !important;
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body.pwp-shop-home main#main > .pp-disc strong{
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body.pwp-shop-home main#main > .pp-disc a{
+ color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;
+}
+
+html body dialog#pp-shelf-modal .pp-shelf-modal-panel .cm-credit,
+html body dialog#pp-shelf-modal .pp-shelf-modal-panel .cm-credit a{
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body.pwp-an-page main#main .pwp-lang-bar .pwp-lang-bar__crumb,
+html body.pwp-an-page main#main .pwp-lang-bar .pwp-lang-bar__crumb span{
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body main#main .gazette .edition-bar .sep{opacity:1 !important}
 }
