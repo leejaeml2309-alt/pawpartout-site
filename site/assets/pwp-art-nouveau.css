@@ -1877,14 +1877,6 @@ body:has(.cm-card > .cm-credit) .cm-card{
  :root body.page-lf header.sec-h > p.eyebrow,
  :root body p.pp-nav-count > span,
  :root body p.slink > a{color:#f0d99e !important;}
- /* Keep section colours for theme titles and category counts. */
- :root body h3#theme-everyday-h.pp-theme-title{color:#f1c1b9 !important;}
- :root body h3#theme-fiction-h.pp-theme-title{color:#e2d4fb !important;}
- :root body h3#theme-health-h.pp-theme-title{color:#8dd9b8 !important;}
- :root body h3#theme-k9-h.pp-theme-title{color:#f7e9de !important;}
- :root body h3#theme-nutrition-h.pp-theme-title{color:#c0d893 !important;}
- :root body h3#theme-sport-h.pp-theme-title{color:#99d8f3 !important;}
- :root body h3#theme-travel-pub-h.pp-theme-title{color:#f0d6a7 !important;}
- :root body h3#theme-travel-rec-h.pp-theme-title{color:#eac686 !important;}
+ /* Keep section colour for category counts. */
  :root body section.pp-sec.metal-copper .pp-band p.k{color:#f8d1b6 !important;}
 }
