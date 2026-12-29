@@ -1,152 +1,208 @@
-/* Pawpartout — Official Option 1 Art Nouveau Discrete Luxury Theme + Flower of Life (2026-12-29)
-   Shared across 100% of pawpartout.com pages (including incoming Forum & Adoption pages). */
+/* Pawpartout — Official Option 1 Art Nouveau Discrete Luxury Theme (True SVG Geometry, 2026-12-29)
+   100% faithful to approved blueprint:
+   - Clearly perceptible warm-gold Flower of Life sacred geometry background across every page
+   - True inward-curved concave-corner double brushed-gold SVG 9-slice frames with 4 gold corner dots
+   - True pointed ogival cartouche SVG 9-slice buttons (active champagne gold + diamond filigree,
+     inactive velvet navy + double gold border, category filters with round gold-rimmed jewel medallions)
+   - Luminous thicker metallic brushed-gold logos, emblems, navbar icons & section crests */
 
 @font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 :root{
-  --nv:#041226;
-  --nv2:#071934;
-  --nv3:#020b18;
-  --au:#c9a65b;
-  --au-l:#e6c982;
-  --au-d:#9a7531;
-  --ink:#e8e0cf;
-  --head:#f3ead6;
-  --mut:#b5bece;
-  --an-gold:#c9a65b;
-  --an-gold-hi:#e8cf90;
-  --an-gold-line:rgba(201,166,91,0.72);
-  --an-gold-inner:rgba(201,166,91,0.34);
-  --an-panel:linear-gradient(180deg,rgba(7,25,52,0.94) 0%,rgba(4,18,38,0.97) 100%);
-  --an-btn-gold:linear-gradient(135deg,#f0d797 0%,#c9a252 52%,#a88236 100%);
-  --an-frame-shadow:inset 0 0 0 4px rgba(4,18,38,0.88),inset 0 0 0 5px rgba(201,166,91,0.30),0 16px 38px rgba(0,0,0,0.46);
+  --nv:#051428;
+  --nv2:#081c38;
+  --nv3:#030c1a;
+  --au:#e6be58;
+  --au-l:#fff3b0;
+  --au-d:#b68329;
+  --ink:#e9e2d2;
+  --head:#f5ecd9;
+  --mut:#b8c2d2;
+  --an-gold:#d8b05c;
+  --an-gold-hi:#fff3b0;
+  --an-gold-line:rgba(230,190,88,0.82);
+  --an-gold-inner:rgba(212,175,99,0.48);
+  --an-panel:#061830;
+  --an-btn-gold:linear-gradient(180deg,#faeaad 0%,#e5c16c 34%,#c99c46 70%,#a87a28 100%);
   --disp:"Marcellus","Playfair Display",Georgia,serif;
 }
 
-/* ---------- Seamless Flower of Life background across 100% of pages ---------- */
-html{background-color:var(--nv)}
-body{
-  background-color:var(--nv);
+/* ============================================================================
+   1. CLEARLY PERCEPTIBLE FLOWER OF LIFE SACRED GEOMETRY BACKGROUND (ALL PAGES)
+   ============================================================================ */
+html{background-color:var(--nv) !important}
+body,
+body.pwp-an-page{
+  background-color:var(--nv) !important;
+  background-image:none !important;
   color:var(--ink);
   position:relative;
   min-height:100vh;
 }
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background-color:var(--nv);
+body::before,
+body.pwp-an-page::before{
+  content:"" !important;
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  background-color:#051428 !important;
   background-image:
-    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
-    url(/assets/flower-of-life.svg);
-  background-repeat:no-repeat,repeat;
-  background-position:center top,center top;
-  background-size:100% 100%,64px 110.85px;
+    radial-gradient(1200px 680px at 50% 0%,rgba(20,52,102,0.28) 0%,rgba(5,20,40,0.04) 62%,rgba(2,10,22,0.34) 100%),
+    url(/assets/flower-of-life.svg?v=20261229an2) !important;
+  background-repeat:no-repeat,repeat !important;
+  background-position:center top,center top !important;
+  background-size:100% 100%,92px 159.35px !important;
 }
 #fol-seamless-bg{display:none !important}
-header,main,footer,.pp-head,.pp-foot,.vfoot,.vbar,.vet-top{
+header,main,footer,.pp-head,.pp-foot,.vfoot,.vbar,.vet-top,.pwp-an-main{
   position:relative;
   z-index:1;
 }
 
-/* ---------- Refined Art Nouveau Header & Footer ---------- */
+/* ============================================================================
+   2. LUMINOUS THICKER METALLIC BRUSHED-GOLD LOGOS, EMBLEMS & NAVBAR ICONS
+   ============================================================================ */
+.pp-brand .medal{
+  filter:drop-shadow(0 0 6px rgba(230,190,88,0.38));
+}
+.pp-rail .ic{
+  width:32px;
+  height:32px;
+}
+.pp-rail .ic svg,
+.pp-back svg,
+.pp-eyebrow svg,
+.pp-medal svg,
+.section-icon svg,
+.pp-rule svg,
+.wheel .node svg,
+.core-mark svg{
+  filter:drop-shadow(0 0 6px rgba(230,190,88,0.32));
+}
+.pp-rail a:hover .ic svg,
+.pp-rail a[aria-current] .ic svg{
+  filter:drop-shadow(0 0 9px rgba(255,243,176,0.52));
+}
 .pp-head{
-  background:linear-gradient(180deg,rgba(2,11,24,0.96),rgba(4,18,38,0.92));
+  background:linear-gradient(180deg,rgba(3,12,26,0.95),rgba(5,20,40,0.90));
   border-bottom:1px solid transparent;
-  border-image:linear-gradient(90deg,transparent,rgba(201,166,91,0.45) 16%,#e8cf90 50%,rgba(201,166,91,0.45) 84%,transparent) 1;
+  border-image:linear-gradient(90deg,transparent,rgba(230,190,88,0.48) 16%,#fff3b0 50%,rgba(230,190,88,0.48) 84%,transparent) 1;
 }
-.pp-back,
-.vet-back{
-  border:1px solid var(--an-gold-line);
-  background:rgba(4,18,38,0.88);
-  color:var(--head);
-  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.85),inset 0 0 0 4px rgba(201,166,91,0.28);
-  transition:border-color .18s ease,color .18s ease,box-shadow .18s ease;
-}
-.pp-back:hover,
-.pp-back:focus-visible,
-.vet-back:hover,
-.vet-back:focus-visible{
-  border-color:var(--an-gold-hi);
-  color:#fff7de;
-  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.85),inset 0 0 0 4px rgba(232,207,144,0.48),0 0 18px rgba(201,166,91,0.22);
-}
-
 .pp-foot,
 .vfoot{
-  background:linear-gradient(180deg,rgba(4,18,38,0.72),rgba(2,10,22,0.94));
-  border-top:1px solid rgba(201,166,91,0.26);
+  background:linear-gradient(180deg,rgba(5,20,40,0.72),rgba(3,11,24,0.94));
+  border-top:1px solid rgba(230,190,88,0.30);
 }
 
-/* ---------- Option 1 Art Nouveau Discrete Luxury Panels ---------- */
+/* ============================================================================
+   3. TRUE CONCAVE-CORNER DOUBLE-GOLD ART NOUVEAU PANELS & CARDS (9-SLICE SVG)
+      Zero plain border-radius! True inward quarter-circle corners + 4 gold dots
+   ============================================================================ */
 .pp-hero,
 .pp-panel,
+.pp-disc,
+.pp-gifts-invite,
+.pp-door,
+.pp-card,
+.pp-feature,
+.cm-filters,
+.cm-card,
+.gazette,
+.an-card,
 .vet-banner,
+.vet-lost,
 .cmd-find,
 .cmd-calls,
-.vet-lost,
 .lf-step,
 .st-card,
 .ev-card,
-.cm-card,
-.sh-door,
-.pp-shelf-nav a{
-  border-color:var(--an-gold-line);
-}
-.pp-hero,
-.pp-panel,
-.vet-banner,
-.vet-lost{
-  background:var(--an-panel);
-  border:1px solid var(--an-gold-line);
-  box-shadow:var(--an-frame-shadow);
-}
-
-/* ---------- Signature Art Nouveau Cartouche Buttons ---------- */
-.pp-theme-tab,
-.pp-shelf-nav a{
-  border:1px solid var(--an-gold-line);
-  background:rgba(6,24,48,0.92);
-  color:var(--head);
-  box-shadow:inset 0 0 0 3px rgba(4,18,38,0.82),inset 0 0 0 4px rgba(201,166,91,0.26),0 4px 14px rgba(0,0,0,0.34);
-}
-.pp-theme-tab:hover,
-.pp-shelf-nav a:hover{
-  border-color:var(--an-gold-hi);
-  color:#fff8e0;
-}
-.pp-theme-tab.is-on,
-.pp-theme-tab[aria-pressed="true"]{
-  background:var(--an-btn-gold) !important;
-  border-color:#f4dfa4 !important;
-  color:#041226 !important;
-  font-weight:700;
-  box-shadow:inset 0 1px 0 rgba(255,250,230,0.75),inset 0 0 0 3px rgba(138,98,32,0.22),0 6px 20px rgba(0,0,0,0.45) !important;
+.mem-card,
+.pwp-lang-bar,
+.pwp-an-panel,
+.pwp-an-main .card,
+.pwp-an-main .fcard,
+.pwp-an-main .gcard,
+.pwp-an-main .adopt-card,
+.pwp-an-main .story-card,
+.pwp-an-main .adopt-section,
+.pwp-an-main .adopt-step,
+.pwp-an-main .adopt-note,
+.pwp-an-main .ffilters,
+.pwp-an-main .pj3-card,
+dialog#pp-catalog-modal{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image-source:url(/assets/pwp-frame-concave.svg?v=20261229an2) !important;
+  border-image-slice:28 fill !important;
+  border-image-width:22px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,0.46));
 }
 
-/* ---------- Homepage breathing room after removing duplicate 12-card grid ---------- */
-body:not([class]) .wheel-sec{
-  padding-bottom:44px;
+/* Ensure generous inner padding so content sits cleanly inside the concave double-gold border */
+.pp-hero{
+  padding:32px 34px 28px !important;
+  margin-top:16px;
+}
+.pp-panel{
+  padding:26px 28px !important;
+}
+.pp-disc{
+  padding:16px 22px 16px 50px !important;
+  border-image-width:16px !important;
+}
+.pp-disc svg{left:18px;top:16px}
+
+/* /shop/ category door cards */
+.pp-door{
+  padding:28px 20px 24px !important;
+  transition:transform .18s ease,filter .18s ease;
+}
+.pp-door:hover{
+  transform:translateY(-3px);
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,0.56)) drop-shadow(0 0 10px rgba(230,190,88,0.22));
+}
+.pp-gifts-invite{
+  padding:26px 28px !important;
 }
 
-/* ---------- /books/ Hero Banner with Grand Art Nouveau Library Photo ---------- */
+/* /books/ & /shop/ catalog cards — preserve strictly identical card sizes on horizontal shelf */
+.pp-card{
+  padding:18px 18px 20px !important;
+  overflow:visible !important;
+}
+.pp-card-face,
+.pp-card-in{
+  background:transparent !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+body.page-books .pp-card{
+  padding:16px 16px 18px !important;
+  border-image-width:18px !important;
+}
+body.page-books .pp-card-face{
+  padding:4px 4px 2px !important;
+}
+
+/* /books/ Hero Banner with Grand Art Nouveau Library Photo + Concave Double-Gold Frame Overlay */
 body.page-books .hero.books-hero-banner{
   position:relative;
   overflow:hidden;
   max-width:1032px;
-  margin:28px auto 10px;
-  padding:42px 44px 36px;
-  border:1.5px solid var(--an-gold-line);
-  border-radius:18px;
-  background:#041226;
-  box-shadow:
-    inset 0 0 0 5px rgba(4,18,38,0.75),
-    inset 0 0 0 6px rgba(232,207,144,0.38),
-    0 22px 48px rgba(0,0,0,0.55);
+  margin:28px auto 12px;
+  padding:46px 48px 40px;
+  background:#051428 !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:0 22px 48px rgba(0,0,0,0.55) !important;
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px);
 }
 body.page-books .hero.books-hero-banner .books-hero-bg{
   position:absolute;
@@ -160,7 +216,19 @@ body.page-books .hero.books-hero-banner .books-hero-bg img{
   height:100%;
   object-fit:cover;
   object-position:center 62%;
-  filter:brightness(0.94) saturate(1.08);
+  filter:brightness(0.88) saturate(1.06);
+}
+body.page-books .hero.books-hero-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  border:1px solid transparent;
+  border-image-source:url(/assets/pwp-frame-concave.svg?v=20261229an2);
+  border-image-slice:28;
+  border-image-width:24px;
+  border-image-repeat:stretch;
 }
 body.page-books .hero.books-hero-banner::after{
   content:"";
@@ -168,87 +236,648 @@ body.page-books .hero.books-hero-banner::after{
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(4,18,38,0.56) 0%,rgba(4,18,38,0.22) 45%,rgba(4,18,38,0.64) 100%);
+  background:linear-gradient(180deg,rgba(4,16,34,0.60) 0%,rgba(4,16,34,0.28) 46%,rgba(4,16,34,0.68) 100%);
 }
 body.page-books .hero.books-hero-banner > *:not(.books-hero-bg){
   position:relative;
   z-index:2;
 }
 body.page-books .hero.books-hero-banner .eyebrow{
-  color:#f0d797;
+  color:#fff3b0;
   text-shadow:0 2px 10px rgba(0,0,0,0.85);
 }
 body.page-books .hero.books-hero-banner h1{
-  text-shadow:0 4px 20px rgba(0,0,0,0.72);
-  filter:drop-shadow(0 2px 10px rgba(0,0,0,0.65));
+  text-shadow:0 4px 20px rgba(0,0,0,0.75);
 }
 body.page-books .hero.books-hero-banner .lede{
-  color:#f4eee0;
+  color:#f5ecd9;
   text-shadow:0 2px 12px rgba(0,0,0,0.9);
-  background:rgba(4,18,38,0.68);
+  background:rgba(5,20,40,0.76);
   backdrop-filter:blur(3px);
   padding:12px 18px;
-  border-radius:12px;
-  border:1px solid rgba(201,166,91,0.24);
+  border-radius:0;
+  border:1px solid rgba(230,190,88,0.38);
 }
 body.page-books .hero.books-hero-banner .aff-hero{
-  background:rgba(4,18,38,0.82);
-  border:1px solid rgba(201,166,91,0.34);
-  color:#ece5d6;
-  backdrop-filter:blur(4px);
+  background:rgba(5,20,40,0.84);
+  border:1px solid rgba(230,190,88,0.42);
+  color:#efe7d6;
+  border-radius:0;
 }
+
+/* /camping/ cards & filters */
+.cm-filters{
+  padding:22px 26px 20px !important;
+}
+.cm-card{
+  padding:18px 18px 20px !important;
+  overflow:visible !important;
+}
+.cm-card .cm-photo{
+  border-radius:4px;
+  overflow:hidden;
+  border:1px solid rgba(230,190,88,0.35);
+}
+
+/* /news/ Paw News Gazette — harmonized to true Option 1 Art Nouveau Velvet Navy + Concave Gold Frames */
+.gazette{
+  padding:34px 36px 38px !important;
+  color:var(--ink) !important;
+}
+.gazette .gazette-fiber,
+.gazette .gazette-vignette,
+.gazette .gazette-print{
+  display:none !important;
+}
+.gazette a{color:var(--au-l) !important}
+.gazette h1,
+.gazette h2,
+.gazette h3,
+.gazette .mast-title,
+.gazette .an-door-title{
+  color:var(--head) !important;
+}
+.gazette p,
+.gazette .an-door-desc,
+.gazette .edition,
+.gazette .edition-bar{
+  color:var(--ink) !important;
+}
+.gazette .an-door-num,
+.gazette .an-door-count,
+.gazette .an-go{
+  color:var(--au) !important;
+}
+.gazette .rule-times-top,
+.gazette .rule-times-bottom,
+.gazette .edition-bar{
+  border-color:rgba(230,190,88,0.42) !important;
+}
+.gazette .an-card{
+  padding:24px 24px 22px !important;
+  border-image-width:18px !important;
+  transition:transform .16s ease,filter .16s ease;
+}
+.gazette .an-card:hover,
+.gazette .an-card:focus-visible{
+  transform:translateY(-2px);
+  filter:drop-shadow(0 14px 26px rgba(0,0,0,0.55)) drop-shadow(0 0 10px rgba(230,190,88,0.22));
+}
+
+/* /forum/ & /adoptions/ panels */
+.pwp-lang-bar{
+  padding:12px 20px !important;
+  border-image-width:14px !important;
+}
+.pwp-an-panel,
+.pwp-an-main .card,
+.pwp-an-main .fcard,
+.pwp-an-main .gcard,
+.pwp-an-main .adopt-card,
+.pwp-an-main .story-card,
+.pwp-an-main .adopt-section,
+.pwp-an-main .adopt-step,
+.pwp-an-main .adopt-note,
+.pwp-an-main .ffilters{
+  padding:24px 26px !important;
+}
+.pwp-an-main .pj3-card{
+  padding:22px 20px 20px !important;
+  border-image-width:18px !important;
+}
+
+/* ============================================================================
+   4. TRUE POINTED OGIVAL CARTOUCHE BUTTONS & FILTERS (ZERO 999px PILLS!)
+      - Inactive: velvet navy + double brushed-gold ogival cartouche
+      - Active / Primary: champagne gold gradient + dark navy serif + diamond filigree
+      - Category Filters: pointed ogival cartouche + round gold-rimmed jewel icon medallion
+   ============================================================================ */
+.pp-back,
+.vet-back,
+.pp-theme-tab,
+.pp-shelf-nav a,
+.pp-gifts-invite-btn,
+.pp-buy,
+.pp-card-cta,
+.cm-pill,
+.cm-btn,
+.cm-reset,
+.page-vet .vet-badge,
+.pwp-lang-bar__pills a,
+.pwp-an-main .btn,
+.pwp-an-main button.btn,
+.pwp-an-main a.btn,
+.pwp-an-main .fbtn,
+.pwp-an-main .ppc-btn,
+.pwp-an-main .plink,
+.pwp-an-main .fnav a,
+.pwp-an-main .ftopic,
+.pwp-an-main .fchip,
+.pwp-an-main button[type="submit"]{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+  padding:6px 26px !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image-source:url(/assets/pwp-btn-navy.svg?v=20261229an2) !important;
+  border-image-slice:14 34 14 34 fill !important;
+  border-image-width:11px 24px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+  color:var(--head) !important;
+  font-family:var(--disp);
+  font-weight:500;
+  letter-spacing:0.02em;
+  text-decoration:none;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,0.42));
+  transition:transform .14s ease,filter .16s ease,color .16s ease;
+}
+
+.pp-back:hover,
+.pp-back:focus-visible,
+.vet-back:hover,
+.pp-theme-tab:hover,
+.pp-shelf-nav a:hover,
+.pp-gifts-invite-btn:hover,
+.pp-card-cta:hover,
+.cm-pill:hover,
+.cm-btn:hover,
+.cm-reset:hover,
+.pwp-lang-bar__pills a:hover,
+.pwp-an-main .btn:hover,
+.pwp-an-main .fbtn:hover,
+.pwp-an-main .fnav a:hover,
+.pwp-an-main .ftopic:hover,
+.pwp-an-main .fchip:hover{
+  border-image-source:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2) !important;
+  color:#fff8e0 !important;
+  transform:translateY(-1px);
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,0.48)) drop-shadow(0 0 8px rgba(230,190,88,0.34));
+}
+
+/* Compact sizing for language bar pills & small secondary chips */
+.pwp-lang-bar__pills a{
+  min-height:34px;
+  padding:4px 18px !important;
+  border-image-width:9px 18px !important;
+  font-size:0.78rem;
+}
+.pp-back,
+.vet-back{
+  min-height:42px;
+  padding:4px 22px 4px 18px !important;
+  border-image-width:10px 22px !important;
+}
+.cm-pill{
+  min-height:38px;
+  padding:4px 22px !important;
+  border-image-width:10px 20px !important;
+  font-size:0.84rem;
+}
+.pp-buy{
+  min-height:40px;
+  padding:5px 22px !important;
+  border-image-width:10px 20px !important;
+}
+
+/* ACTIVE / PRIMARY CHAMPAGNE-GOLD OGIVAL CARTOUCHE + CENTERED DIAMOND FILIGREE */
+.pp-theme-tab.is-on,
+.pp-theme-tab[aria-pressed="true"],
+.cm-pill[aria-pressed="true"],
+.pwp-lang-bar__pills a[aria-current="page"],
+.pwp-lang-bar__pills a.is-on,
+.pwp-an-main .btn.pri,
+.pwp-an-main .fbtn.pri,
+.pwp-an-main .fnav a.is-on,
+.pwp-an-main .fnav a[aria-current="page"],
+.pwp-an-main .ftopic.is-on,
+.pwp-an-main .ftopic[aria-pressed="true"],
+.pwp-an-main button[type="submit"],
+.pp-gifts-invite-btn{
+  border-image-source:url(/assets/pwp-btn-gold.svg?v=20261229an2) !important;
+  color:#07162e !important;
+  font-weight:700 !important;
+  padding-bottom:11px !important;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,0.48)) drop-shadow(0 0 10px rgba(230,190,88,0.28));
+}
+.pp-theme-tab.is-on::after,
+.pp-theme-tab[aria-pressed="true"]::after,
+.cm-pill[aria-pressed="true"]::after,
+.pwp-an-main .btn.pri::after,
+.pwp-an-main .fbtn.pri::after,
+.pwp-an-main .ftopic.is-on::after,
+.pwp-an-main .ftopic[aria-pressed="true"]::after,
+.pp-gifts-invite-btn::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:5px;
+  transform:translateX(-50%);
+  width:44px;
+  height:7px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='8' viewBox='0 0 56 8'%3E%3Cline x1='2' y1='4' x2='22' y2='4' stroke='%2307162e' stroke-opacity='0.78' stroke-width='0.9'/%3E%3Cpolygon points='28,0.8 31.6,4 28,7.2 24.4,4' fill='none' stroke='%2307162e' stroke-width='1.15'/%3E%3Ccircle cx='28' cy='4' r='1.15' fill='%2307162e'/%3E%3Cline x1='34' y1='4' x2='54' y2='4' stroke='%2307162e' stroke-opacity='0.78' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  pointer-events:none;
+}
+.pwp-lang-bar__pills a[aria-current="page"],
+.pwp-lang-bar__pills a.is-on{
+  padding-bottom:4px !important;
+}
+
+/* CATEGORY / FILTER PILLS WITH ROUND GOLD-RIMMED JEWEL ICON MEDALLIONS ON THE LEFT */
+.pp-theme-tabs li:nth-child(n+2) .pp-theme-tab,
+.pwp-an-main .ftopics .ftopic:nth-of-type(n+2){
+  padding-left:18px !important;
+  padding-right:26px !important;
+}
+.pp-theme-tabs li:nth-child(n+2) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(n+2)::before{
+  content:"";
+  display:inline-block;
+  flex:0 0 26px;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  border:1.3px solid #e6be58;
+  background-color:#132b50;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:15px 15px;
+  box-shadow:inset 0 0 0 1.5px rgba(4,16,34,0.65),0 0 6px rgba(230,190,88,0.22);
+}
+/* Cycle authentic jewel-tone medallion backgrounds + gold icons matching the approved blueprint */
+.pp-theme-tabs li:nth-child(6n+2) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+2)::before{
+  background-color:#142d52;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6' fill='%23e6be58' fill-opacity='0.28'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23fff3b0'/%3E%3C/svg%3E");
+}
+.pp-theme-tabs li:nth-child(6n+3) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+3)::before{
+  background-color:#133627;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M12 7v10'/%3E%3C/svg%3E");
+}
+.pp-theme-tabs li:nth-child(6n+4) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+4)::before{
+  background-color:#4c2429;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 22V6.5z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5A2.5 2.5 0 0 1 20 22V6.5z' fill='%23e6be58' fill-opacity='0.22'/%3E%3C/svg%3E");
+}
+.pp-theme-tabs li:nth-child(6n+5) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+5)::before{
+  background-color:#263421;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5'/%3E%3Cpath d='M12 9c-3.5-1-5.5-3-6-6 3 .5 5 2.5 6 6z' fill='%23e6be58' fill-opacity='0.28'/%3E%3Cpath d='M12 9c3.5-1 5.5-3 6-6-3 .5-5 2.5-6 6z' fill='%23e6be58' fill-opacity='0.28'/%3E%3Cpath d='M12 15c-3.5-1-5.5-3-6-6 3 .5 5 2.5 6 6z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M12 15c3.5-1 5.5-3 6-6-3 .5-5 2.5-6 6z' fill='%23e6be58' fill-opacity='0.22'/%3E%3C/svg%3E");
+}
+.pp-theme-tabs li:nth-child(6n+6) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+6)::before{
+  background-color:#341f3f;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5df98'%3E%3Ccircle cx='7.5' cy='9' r='2'/%3E%3Ccircle cx='12' cy='7' r='2'/%3E%3Ccircle cx='16.5' cy='9' r='2'/%3E%3Cpath d='M12 11.5c-3 0-5.2 2.2-5.2 4.6 0 1.6 1.2 2.7 2.8 2.7 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.6 0 2.8-1.1 2.8-2.7 0-2.4-2.2-4.6-5.2-4.6z'/%3E%3C/svg%3E");
+}
+.pp-theme-tabs li:nth-child(6n+7) .pp-theme-tab::before,
+.pwp-an-main .ftopics .ftopic:nth-of-type(6n+7)::before{
+  background-color:#14353d;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z' fill='%23e6be58' fill-opacity='0.25'/%3E%3C/svg%3E");
+}
+
+/* Homepage breathing room */
+body:not([class]) .wheel-sec{
+  padding-bottom:44px;
+}
+
+/* 24/7 Vet Emergencies USA & CANADA Ogival Badge */
+.page-vet .vet-badge{
+  min-height:48px;
+  margin:14px auto 8px;
+  padding:10px 32px !important;
+  font:700 clamp(1.04rem,1.9vw,1.24rem)/1.1 var(--disp);
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
+.page-vet .vet-badge::before,
+.page-vet .vet-badge::after{
+  content:"◆";
+  color:#fff3b0;
+  font-size:0.72em;
+  line-height:1;
+}
+
+/* ============================================================================
+   5. RESPONSIVE POLISH (TABLET & MOBILE — ZERO OVERFLOW)
+   ============================================================================ */
 @media (max-width:900px){
-  body.page-books .hero.books-hero-banner{
-    padding:32px 26px 28px;
-  }
+  .pp-hero{padding:24px 22px 22px !important}
+  .gazette{padding:24px 20px 26px !important}
+  body.page-books .hero.books-hero-banner{padding:32px 26px 28px}
 }
 @media (max-width:639px){
+  .pp-hero,
+  .pp-panel,
+  .cm-filters,
+  .pwp-an-panel,
+  .pwp-an-main .card,
+  .pwp-an-main .fcard,
+  .pwp-an-main .ffilters{
+    padding:20px 18px !important;
+    border-image-width:16px !important;
+  }
+  .gazette{
+    padding:20px 16px 24px !important;
+    border-image-width:16px !important;
+  }
   body.page-books .hero.books-hero-banner{
-    margin:16px 14px 6px;
-    padding:24px 16px 20px;
-    border-radius:14px;
+    margin:16px 14px 8px;
+    padding:26px 18px 22px;
   }
   body.page-books .hero.books-hero-banner .lede{
     padding:10px 12px;
     font-size:0.94rem;
   }
-}
-
-/* ---------- 24/7 Vet Emergencies: Enlarged Prominent USA & CANADA Badge ---------- */
-.page-vet .vet-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:48px;
-  margin:14px auto 8px;
-  padding:10px 28px;
-  border-radius:999px;
-  border:2px solid #e6c982;
-  background:linear-gradient(135deg,rgba(14,38,78,0.96) 0%,rgba(4,18,38,0.98) 100%);
-  color:#fff7de;
-  font:700 clamp(1.04rem,1.9vw,1.26rem)/1.1 var(--disp);
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  box-shadow:
-    inset 0 0 0 3px rgba(4,18,38,0.92),
-    inset 0 0 0 4px rgba(201,166,91,0.48),
-    0 8px 24px rgba(0,0,0,0.46),
-    0 0 18px rgba(201,166,91,0.18);
-}
-.page-vet .vet-badge::before,
-.page-vet .vet-badge::after{
-  content:"◆";
-  color:#e6c982;
-  font-size:0.72em;
-  line-height:1;
-}
-@media (max-width:639px){
-  .page-vet .vet-badge{
-    min-height:44px;
-    padding:9px 20px;
-    font-size:1.02rem;
-    letter-spacing:0.14em;
+  .pp-theme-tab,
+  .pwp-an-main .ftopic,
+  .pwp-an-main .btn,
+  .pwp-an-main .fbtn{
+    padding:5px 20px !important;
+    border-image-width:10px 18px !important;
+    font-size:0.84rem;
   }
 }
+
+/* ============================================================================
+   6. SURGICAL MICRO-POLISH (QA PASS)
+   ============================================================================ */
+/* /books/: remove legacy bullet dot from "All" tab so it matches blueprint pure gold + diamond filigree */
+.pp-theme-tabs li:first-child .pp-theme-tab::before,
+.pp-theme-tab.is-on::before,
+.pp-theme-tab[aria-pressed="true"]::before{
+  display:none !important;
+  content:none !important;
+}
+/* /books/: clean concave frame around hero library photo without clipping corner dots */
+body.page-books .hero.books-hero-banner{
+  clip-path:none !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-image-source:url(/assets/pwp-frame-concave.svg?v=20261229an2) !important;
+  border-image-slice:28 fill !important;
+  border-image-width:22px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 16px 32px rgba(0,0,0,0.52));
+}
+body.page-books .hero.books-hero-banner::before{display:none !important}
+body.page-books .hero.books-hero-banner .books-hero-bg,
+body.page-books .hero.books-hero-banner::after{
+  inset:8px !important;
+}
+
+/* /camping/: stack card action buttons cleanly so "Google Maps" & "Official" never squeeze/wrap */
+.cm-card .cm-actions{
+  flex-direction:column !important;
+  gap:6px !important;
+  margin-top:auto;
+}
+.cm-card .cm-btn{
+  width:100% !important;
+  min-height:32px !important;
+  padding:4px 14px !important;
+  border-image-width:8px 14px !important;
+  font-size:0.74rem !important;
+  letter-spacing:0.03em;
+  white-space:nowrap;
+}
+
+/* /news/: turn "OPEN SECTION ->" into true pointed ogival cartouche + clean velvet navy masthead */
+.gazette .an-go{
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:6px 24px !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image-source:url(/assets/pwp-btn-navy.svg?v=20261229an2) !important;
+  border-image-slice:14 34 14 34 fill !important;
+  border-image-width:10px 22px !important;
+  border-image-repeat:stretch !important;
+  color:var(--au-l) !important;
+  font-family:var(--disp) !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,0.42));
+}
+.gazette .an-card:hover .an-go{
+  border-image-source:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2) !important;
+  color:#fff8e0 !important;
+}
+.gazette .masthead,
+.gazette .mast-title,
+.gazette .edition-bar{
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.gazette .masthead::before,
+.gazette .masthead::after,
+.gazette .mast-title::before,
+.gazette .mast-title::after{
+  display:none !important;
+}
+
+/* /forum/: ensure inner .pj3-card tiles and details accordion have true concave-corner double-gold frames */
+body.pwp-an-page .pwp-an-main .pj3-tiles .pj3-card,
+body.pwp-an-page .pwp-an-main details.fintro{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image-source:url(/assets/pwp-frame-concave.svg?v=20261229an2) !important;
+  border-image-slice:28 fill !important;
+  border-image-width:16px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+}
+body.pwp-an-page .pwp-an-main details.fintro{
+  padding:14px 22px !important;
+}
+
+/* Apply the approved sitewide Art Nouveau assets to the Dogs & Cats forum,
+   retaining that forum's layout, functionality and scrolling background. */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-card::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-more::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-pcc-bridge::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ffilters::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fpost::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fform::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fclist > li::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fmine > li::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li > a::before {
+ content:"" !important; display:block !important; position:absolute !important; inset:0 !important;
+ box-sizing:border-box !important; pointer-events:none !important; z-index:-1;
+ background:none !important; border-radius:0 !important; box-shadow:none !important;
+ border-style:solid !important; border-color:transparent !important;
+ width:auto !important; height:auto !important; flex:none !important;
+ border-width:20px !important; border-image:url(/assets/pwp-frame-concave.svg?v=20261229an2) 28 fill / 20px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum .f-pro-modal.f-pro-modal::before {
+ content:"" !important; display:block !important; position:absolute !important; inset:0 !important;
+ box-sizing:border-box !important; pointer-events:none !important; z-index:-1;
+ background:none !important; border-radius:0 !important; box-shadow:none !important;
+ border-style:solid !important; border-color:transparent !important;
+ width:auto !important; height:auto !important; flex:none !important;
+ border-width:20px !important; border-image:url(/assets/pwp-frame-concave.svg?v=20261229an2) 28 fill / 20px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopic::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-pcc-bridge__link::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .f-pro-req-btn::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .flang button::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button:not(.linkbtn)::before {
+ content:"" !important; display:block !important; position:absolute !important; inset:0 !important;
+ box-sizing:border-box !important; pointer-events:none !important; z-index:-1;
+ background:none !important; border-radius:0 !important; box-shadow:none !important;
+ border-style:solid !important; border-color:transparent !important;
+ width:auto !important; height:auto !important; flex:none !important;
+ border-width:10px 24px !important; border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a[aria-current]::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current]::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a.is-on::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:not(.alt)::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth button[type=submit]::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main form button[type=submit]::before {
+ border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopic:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-pcc-bridge__link:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .f-pro-req-btn:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .flang button:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button:not(.linkbtn):hover::before {
+ border-image:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopic:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-pcc-bridge__link:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .f-pro-req-btn:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .flang button:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button:not(.linkbtn):hover {
+ color:#f4ebd9 !important; -webkit-text-fill-color:#f4ebd9 !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a[aria-current]:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current]:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a.is-on:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:not(.alt):hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth button[type=submit]:hover::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main form button[type=submit]:hover::before {border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a[aria-current],
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current],
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a.is-on,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:not(.alt),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth button[type=submit],
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main form button[type=submit] ,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fnav > a[aria-current]:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current]:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a.is-on:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fbtn:not(.alt):hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth button[type=submit]:hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main form button[type=submit]:hover {color:#07162e !important;-webkit-text-fill-color:#07162e !important;}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on::after,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current]::after {
+ content:"" !important; display:block !important; position:absolute !important;
+ left:calc(50% - 22px) !important; bottom:4px !important; width:44px !important; height:6px !important;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='8' viewBox='0 0 56 8'%3E%3Cpath d='M2 4h20m12 0h20M28 .8l3.6 3.2L28 7.2 24.4 4z' fill='none' stroke='%2307162e' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic.is-on,html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main a.ftopic[aria-current] {padding-bottom:11px !important;}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+2)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#142d52 !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6' fill='%23e6be58' fill-opacity='0.28'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23fff3b0'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+3)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#133627 !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M12 7v10'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+4)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#4c2429 !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 22V6.5z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5A2.5 2.5 0 0 1 20 22V6.5z' fill='%23e6be58' fill-opacity='0.22'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+5)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#263421 !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V5'/%3E%3Cpath d='M12 9c-3.5-1-5.5-3-6-6 3 .5 5 2.5 6 6z' fill='%23e6be58' fill-opacity='0.28'/%3E%3Cpath d='M12 9c3.5-1 5.5-3 6-6-3 .5-5 2.5-6 6z' fill='%23e6be58' fill-opacity='0.28'/%3E%3Cpath d='M12 15c-3.5-1-5.5-3-6-6 3 .5 5 2.5 6 6z' fill='%23e6be58' fill-opacity='0.22'/%3E%3Cpath d='M12 15c3.5-1 5.5-3 6-6-3 .5-5 2.5-6 6z' fill='%23e6be58' fill-opacity='0.22'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+6)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#341f3f !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5df98'%3E%3Ccircle cx='7.5' cy='9' r='2'/%3E%3Ccircle cx='12' cy='7' r='2'/%3E%3Ccircle cx='16.5' cy='9' r='2'/%3E%3Cpath d='M12 11.5c-3 0-5.2 2.2-5.2 4.6 0 1.6 1.2 2.7 2.8 2.7 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.6 0 2.8-1.1 2.8-2.7 0-2.4-2.2-4.6-5.2-4.6z'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ftopics .ftopic:not(.is-on):not([aria-current]):nth-of-type(6n+7)::after {
+ content:"" !important; display:block !important; position:static !important;
+ order:-1; flex:0 0 26px !important; width:26px !important; height:26px !important;
+ margin-right:7px !important; border:1.3px solid #e6be58 !important; border-radius:50% !important;
+ box-sizing:border-box; background-color:#14353d !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z' fill='%23e6be58' fill-opacity='0.25'/%3E%3C/svg%3E") !important;
+ background-repeat:no-repeat !important; background-position:center !important; background-size:15px 15px !important;
+ pointer-events:none !important;
+}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum .f-pro-modal.f-pro-modal.f-pro-modal.f-pro-modal :is(.f-pro-actions button,.f-pro-cats label)::before {
+ content:"" !important; display:block !important; position:absolute !important; inset:0 !important;
+ box-sizing:border-box !important; pointer-events:none !important; z-index:-1;
+ background:none !important; border-radius:0 !important; box-shadow:none !important;
+ border-style:solid !important; border-color:transparent !important;
+ width:auto !important; height:auto !important; flex:none !important;
+ border-width:10px 22px !important;border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum .f-pro-modal.f-pro-modal.f-pro-modal.f-pro-modal .f-pro-actions button.f-pro-submit::before {border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 fill / 10px 24px stretch !important;}
+@media(max-width:600px) {
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar__pills a::before {
+   border-width:8px 12px !important; border-image-width:8px 12px !important;
+ }
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum {
+ background-color:#051428 !important;
+ background-image:
+   radial-gradient(1200px 680px at 50% 0%,rgba(20,52,102,0.28) 0%,rgba(5,20,40,0.04) 62%,rgba(2,10,22,0.34) 100%),
+   url(/assets/flower-of-life.svg?v=20261229an2) !important;
+ background-repeat:no-repeat,repeat !important;
+ background-position:center top,center top !important;
+ background-size:100% 100%,92px 159.35px !important;
+ background-attachment:scroll,scroll !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main [hidden] {display:none !important;}
