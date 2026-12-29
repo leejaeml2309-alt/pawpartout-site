@@ -1489,3 +1489,6 @@ body.page-lf textarea{
 blockquote.squote, p.why-not{border-radius:0 !important}
 /* Adoption story illustration: 10px rounded corners → square */
 .story-card__illu img, img.story-card__illu, .story-card__illu{border-radius:2px !important}
+
+/* Adoption guide progress track: pill ends -> square ends */
+.adopt-progress__track{border-radius:0 !important}
