@@ -1,21 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="83.1384387633" viewBox="0 0 48 83.1384387633">
-  <g fill="none" stroke="#d4af63" stroke-opacity="0.17" stroke-width="0.92" shape-rendering="geometricPrecision">
-    <circle cx="-24" cy="-41.5692193817" r="48"/>
-    <circle cx="24" cy="-41.5692193817" r="48"/>
-    <circle cx="72" cy="-41.5692193817" r="48"/>
-    <circle cx="-48" cy="0" r="48"/>
-    <circle cx="0" cy="0" r="48"/>
-    <circle cx="48" cy="0" r="48"/>
-    <circle cx="96" cy="0" r="48"/>
-    <circle cx="-24" cy="41.5692193817" r="48"/>
-    <circle cx="24" cy="41.5692193817" r="48"/>
-    <circle cx="72" cy="41.5692193817" r="48"/>
-    <circle cx="-48" cy="83.1384387633" r="48"/>
-    <circle cx="0" cy="83.1384387633" r="48"/>
-    <circle cx="48" cy="83.1384387633" r="48"/>
-    <circle cx="96" cy="83.1384387633" r="48"/>
-    <circle cx="-24" cy="124.707658145" r="48"/>
-    <circle cx="24" cy="124.707658145" r="48"/>
-    <circle cx="72" cy="124.707658145" r="48"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="58.889727457342" viewBox="0 0 34 58.889727457342"><g fill="none" stroke="#B4C0D2" stroke-opacity="0.17" stroke-width="0.8" shape-rendering="geometricPrecision">
+      <circle cx="-17" cy="-29.444863728671" r="34"/>
+      <circle cx="17" cy="-29.444863728671" r="34"/>
+      <circle cx="51" cy="-29.444863728671" r="34"/>
+      <circle cx="-34" cy="0" r="34"/>
+      <circle cx="0" cy="0" r="34"/>
+      <circle cx="34" cy="0" r="34"/>
+      <circle cx="68" cy="0" r="34"/>
+      <circle cx="-17" cy="29.444863728671" r="34"/>
+      <circle cx="17" cy="29.444863728671" r="34"/>
+      <circle cx="51" cy="29.444863728671" r="34"/>
+      <circle cx="-34" cy="58.889727457342" r="34"/>
+      <circle cx="0" cy="58.889727457342" r="34"/>
+      <circle cx="34" cy="58.889727457342" r="34"/>
+      <circle cx="68" cy="58.889727457342" r="34"/>
+      <circle cx="-17" cy="88.334591186013" r="34"/>
+      <circle cx="17" cy="88.334591186013" r="34"/>
+      <circle cx="51" cy="88.334591186013" r="34"/>
+      </g></svg>
