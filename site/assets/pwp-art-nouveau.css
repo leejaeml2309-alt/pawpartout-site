@@ -2203,3 +2203,8 @@ html body.pwp-an-page main#main .pwp-lang-bar .pwp-lang-bar__crumb span{
 }
 html body main#main .gazette .edition-bar .sep{opacity:1 !important}
 }
+
+/* News and event articles: readable gold drop cap on every panel colour */
+@media screen{
+html body main .an-lead::first-letter{color:#f0d99e !important;-webkit-text-fill-color:#f0d99e !important}
+}
