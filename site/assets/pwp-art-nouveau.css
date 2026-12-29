@@ -2422,13 +2422,102 @@ html body main .an-thematic-bar{
 }
 }
 
-/* Preview: night blue adoption content panels; title banners remain raspberry */
+/* Section-colour panels with night blue sub-panels (site background gradient #0a1d48 top to #050d26 bottom), gold frame kept.
+   First-level panels: section colour. Sub-panels nested inside a panel: background night blue. */
 @media screen{
-html body.pwp-an-page.page-adoption .pwp-an-main :is(.gcard,.adopt-card,.story-card,.adopt-empty):not(.growth-hero){
- border-image-source:url(/assets/pwp-frame-concave-adoption-navy.svg?v=20261229adoptnavy1) !important;
+/* Adoption (7 languages): nested sub-panels inside raspberry panels */
+html body.pwp-an-page.page-adoption .pwp-an-main #country-guides .adopt-card,
+html body.pwp-an-page.page-adoption .pwp-an-main #shelters-stories :is(#adopt-partners-empty,#adopt-shelters-empty,#story-jolie){
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
 }
 html body.pwp-an-page.page-adoption .pwp-an-main .story-card .story-card__illu img{
  border:2px solid #E8C878 !important;
  box-sizing:border-box;
+}
+
+/* Forum (7 languages): first-level panels in forum olive */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.pj3-more,.ffilters,.fpost,.fcomments,.fform,.note,.warn,.verified)::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > section:is(#rules-en,#ko,#adm,#acc-in)::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard::before{
+ border-image-source:var(--pwp-jewel-forum-olive) !important;
+}
+
+/* Forum: nested comments and replies -> background night blue, gold frame kept */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(ul,ol) > li[id^="c-"]::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(.freply,.f-reply,.fcomment)::before{
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(ul,ol) > li[id^="c-"],
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(.freply,.f-reply,.fcomment){
+ position:relative !important;isolation:isolate !important;box-sizing:border-box !important;
+ background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+ padding:18px 20px !important;margin:14px 0 8px !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(ul,ol) > li[id^="c-"]::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(.freply,.f-reply,.fcomment)::before{
+ content:"" !important;display:block !important;position:absolute !important;inset:0 !important;
+ box-sizing:border-box !important;pointer-events:none !important;z-index:-1;
+ background:none !important;border-radius:0 !important;box-shadow:none !important;
+ border:18px solid transparent !important;
+ border-image:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) 28 fill / 18px stretch !important;
+}
+
+/* Forum account (signed in): nested display-name form and own posts/comments -> background night blue */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in form#f-name.fform::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine > li::before{
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
+}
+
+/* Forum stories: nested original quotes -> background night blue, gold left edge kept */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard blockquote.squote,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.fpost,.fcomments) blockquote{
+ background:linear-gradient(to bottom,#0a1d48,#050d26) !important;
+}
+}
+
+/* Forum Comments block: remove leftover list indent so comment panels have equal left/right margins,
+   and show the sign-in note as plain text without its clipped thin border */
+@media screen{
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist{
+ padding-left:0 !important;padding-inline-start:0 !important;list-style:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments > p.note{
+ border:0 !important;clip-path:none !important;background:transparent !important;box-shadow:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments > p.note::before{
+ content:none !important;display:none !important;
+}
+}
+
+/* Readability on the lighter forum olive: muted hints and topic/species tags */
+@media screen{
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.fform,.note,.warn,.verified,.ffilters,.fpost,.fcomments,.pj3-more) :is(.fhint,.small):not(.ftag):not(button):not(a){
+ color:#F8F4EA !important;-webkit-text-fill-color:#F8F4EA !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.fpost,.fcomments,.slist > li.scard,.ffilters) .ftag{
+ color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .ffilters label{
+ color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;
+}
+}
+
+/* Forum account: own discussions and comments use the same clean blue sub-panel as thread comments */
+@media screen{
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine{
+ padding-left:0 !important;padding-inline-start:0 !important;list-style:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine > li{
+ padding:20px 22px !important;list-style:none !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine > li::marker{
+ content:"" !important;color:transparent !important;
+}
+}
+@media screen and (max-width:900px){
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine > li{
+ padding:17px 15px !important;
 }
 }

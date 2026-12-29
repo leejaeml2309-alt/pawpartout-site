@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
   <defs>
     <linearGradient id="pwpJewelFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#153665"/>
-      <stop offset="100%" stop-color="#0F294D"/>
+      <stop offset="0%" stop-color="#0a1d48"/>
+      <stop offset="100%" stop-color="#050d26"/>
     </linearGradient>
     <linearGradient id="pwpGoldStroke" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#f5df98"/>
@@ -11,7 +11,7 @@
       <stop offset="100%" stop-color="#b88832"/>
     </linearGradient>
   </defs>
-  <!-- Night blue linear gradient interior + outer double-gold frame with true inward concave corners -->
+  <!-- Site background night blue gradient #0a1d48 to #050d26 interior + outer double-gold frame with true inward concave corners -->
   <path d="M 20,2 L 100,2 A 18,18 0 0 0 118,20 L 118,100 A 18,18 0 0 0 100,118 L 20,118 A 18,18 0 0 0 2,100 L 2,20 A 18,18 0 0 0 20,2 Z"
         fill="url(#pwpJewelFill)" stroke="url(#pwpGoldStroke)" stroke-width="1.65" stroke-linejoin="round"/>
   <!-- Concentric inner brushed-gold hairline (4.5px inside, matching all 4 concave arcs) -->
