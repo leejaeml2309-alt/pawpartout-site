@@ -586,7 +586,7 @@
   /* ---------------------------------------------------------------- index */
   function card(p) {
     var route = [p.route_from, p.route_to].filter(Boolean).join(' → ');
-    return h('li', { 'class': 'fcard', lang: p.lang || 'en' },
+    return h('li', { 'class': 'fcard', lang: p.lang || 'en', 'data-topic': p.topic || '' },
       h('a', { href: postHref(p), text: p.title }), tags(p),
       h('span', { 'class': 'small fmeta' }, author(p), proBadge(p, p.topic), ' · ', h('time', { datetime: (p.created_at || '').slice(0, 10), text: fdate(p.created_at) }),
         p.operator ? ' · ' + p.operator : '', route ? ' · ' + route : ''),
