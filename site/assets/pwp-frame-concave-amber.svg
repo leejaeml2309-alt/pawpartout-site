@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="pwpJewelFill" cx="0.5" cy="0.12" r="0.95">
+      <stop offset="0%" stop-color="#823907"/>
+      <stop offset="55%" stop-color="#682C05"/>
+      <stop offset="100%" stop-color="#451C03"/>
+    </radialGradient>
+    <linearGradient id="pwpGoldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5df98"/>
+      <stop offset="35%" stop-color="#d8b05c"/>
+      <stop offset="70%" stop-color="#e8c878"/>
+      <stop offset="100%" stop-color="#b88832"/>
+    </linearGradient>
+  </defs>
+  <!-- Saturated amber jewel enamel interior + outer double-gold frame with true inward concave corners -->
+  <path d="M 20,2 L 100,2 A 18,18 0 0 0 118,20 L 118,100 A 18,18 0 0 0 100,118 L 20,118 A 18,18 0 0 0 2,100 L 2,20 A 18,18 0 0 0 20,2 Z"
+        fill="url(#pwpJewelFill)" stroke="url(#pwpGoldStroke)" stroke-width="1.65" stroke-linejoin="round"/>
+  <!-- Concentric inner brushed-gold hairline (4.5px inside, matching all 4 concave arcs) -->
+  <path d="M 24.05,6.5 L 95.95,6.5 A 22.5,22.5 0 0 0 113.5,24.05 L 113.5,95.95 A 22.5,22.5 0 0 0 95.95,113.5 L 24.05,113.5 A 22.5,22.5 0 0 0 6.5,95.95 L 6.5,24.05 A 22.5,22.5 0 0 0 24.05,6.5 Z"
+        fill="none" stroke="#d4af63" stroke-opacity="0.72" stroke-width="1.05" stroke-linejoin="round"/>
+  <!-- 4 luminous gold jewel dots nestled in the concave corners -->
+  <circle cx="10.2" cy="10.2" r="2.1" fill="#f5df98"/>
+  <circle cx="109.8" cy="10.2" r="2.1" fill="#f5df98"/>
+  <circle cx="109.8" cy="109.8" r="2.1" fill="#f5df98"/>
+  <circle cx="10.2" cy="109.8" r="2.1" fill="#f5df98"/>
+</svg>

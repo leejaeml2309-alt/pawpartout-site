@@ -881,3 +881,160 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
  background-attachment:scroll,scroll !important;
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main [hidden] {display:none !important;}
+
+/* ============================================================================
+   7. SATURATED JEWEL-TONE TOPIC FILLS (2026-12-29, Marc: « ajouter des couleurs
+      saturées en fonction des sujets abordés dans les panneaux »)
+      Each tone is a dedicated copy of pwp-frame-concave.svg with the exact same
+      inward concave path, double brushed-gold hairlines and 4 gold corner dots,
+      and a rich radial jewel-enamel gradient baked INSIDE the concave path.
+      Because the fill lives in the 9-slice "fill" region, the concave corner
+      cutouts stay transparent: zero square-corner bleed.
+      Lightest gradient stop keeps cream/white text >= 7:1 (WCAG AAA).
+   ============================================================================ */
+:root{
+  --pwp-jewel-ruby:url(/assets/pwp-frame-concave-ruby.svg?v=20261229an3);
+  --pwp-jewel-amber:url(/assets/pwp-frame-concave-amber.svg?v=20261229an3);
+  --pwp-jewel-emerald:url(/assets/pwp-frame-concave-emerald.svg?v=20261229an3);
+  --pwp-jewel-amethyst:url(/assets/pwp-frame-concave-amethyst.svg?v=20261229an3);
+  --pwp-jewel-teal:url(/assets/pwp-frame-concave-teal.svg?v=20261229an3);
+  --pwp-jewel-sapphire:url(/assets/pwp-frame-concave-sapphire.svg?v=20261229an3);
+}
+
+/* ---- /news/ : 6 rubric doors + rubric & article pages ---- */
+.gazette .an-card.an-door.r-stories,
+.gazette.r-stories .an-card{border-image-source:var(--pwp-jewel-ruby) !important}
+.gazette .an-card.an-door.r-rescues,
+.gazette.r-rescues .an-card{border-image-source:var(--pwp-jewel-amber) !important}
+.gazette .an-card.an-door.r-science,
+.gazette.r-science .an-card{border-image-source:var(--pwp-jewel-emerald) !important}
+.gazette .an-card.an-door.r-seasons,
+.gazette.r-seasons .an-card{border-image-source:var(--pwp-jewel-amethyst) !important}
+.gazette .an-card.an-door.r-design,
+.gazette.r-design .an-card{border-image-source:var(--pwp-jewel-teal) !important}
+.gazette .an-card.an-door.r-sports,
+.gazette.r-sports .an-card{border-image-source:var(--pwp-jewel-sapphire) !important}
+
+/* ---- /books/ : unified cards tinted by book cover / theme (sizes untouched) ---- */
+body.page-books .pp-card[data-theme="travel"]{border-image-source:var(--pwp-jewel-teal) !important}
+body.page-books .pp-card[data-theme="k9"]{border-image-source:var(--pwp-jewel-sapphire) !important}
+body.page-books .pp-card[data-theme="fiction"]{border-image-source:var(--pwp-jewel-amethyst) !important}
+body.page-books .pp-card[data-theme="everyday"]{border-image-source:var(--pwp-jewel-amber) !important}
+body.page-books .pp-card[data-theme="health"]{border-image-source:var(--pwp-jewel-emerald) !important}
+body.page-books .pp-card[data-theme="nutrition"]{border-image-source:var(--pwp-jewel-amber) !important}
+body.page-books .pp-card[data-theme="sport"]{border-image-source:var(--pwp-jewel-sapphire) !important}
+body.page-books .pp-card#the-big-move-together{border-image-source:var(--pwp-jewel-sapphire) !important}
+body.page-books .pp-card#fleece-of-fire{border-image-source:var(--pwp-jewel-ruby) !important}
+body.page-books .pp-card#decoding-your-cat{border-image-source:var(--pwp-jewel-amethyst) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-ruby{border-image-source:var(--pwp-jewel-ruby) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-amber{border-image-source:var(--pwp-jewel-amber) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-emerald{border-image-source:var(--pwp-jewel-emerald) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-amethyst{border-image-source:var(--pwp-jewel-amethyst) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-teal{border-image-source:var(--pwp-jewel-teal) !important}
+body.page-books dialog#pp-catalog-modal.pwp-tone-sapphire{border-image-source:var(--pwp-jewel-sapphire) !important}
+
+/* ---- /shop/ : category doors + category shelves ---- */
+a.pp-door[href$="/shop/travel/"]{border-image-source:var(--pwp-jewel-teal) !important}
+a.pp-door[href$="/shop/walk/"]{border-image-source:var(--pwp-jewel-emerald) !important}
+a.pp-door[href$="/shop/toys/"]{border-image-source:var(--pwp-jewel-amethyst) !important}
+a.pp-door[href$="/shop/beds/"]{border-image-source:var(--pwp-jewel-sapphire) !important}
+a.pp-door[href$="/shop/treats/"]{border-image-source:var(--pwp-jewel-amber) !important}
+a.pp-door[href$="/shop/bowls/"]{border-image-source:var(--pwp-jewel-teal) !important}
+a.pp-door[href$="/shop/grooming/"]{border-image-source:var(--pwp-jewel-emerald) !important}
+a.pp-door[href$="/shop/gifts/"]{border-image-source:var(--pwp-jewel-ruby) !important}
+a.pp-door[href$="/shop/cat-trees/"]{border-image-source:var(--pwp-jewel-amber) !important}
+.pp-gifts-invite{border-image-source:var(--pwp-jewel-ruby) !important}
+body.pwp-shop-travel .pp-card{border-image-source:var(--pwp-jewel-teal) !important}
+body.pwp-shop-walk .pp-card{border-image-source:var(--pwp-jewel-emerald) !important}
+body.pwp-shop-toys .pp-card{border-image-source:var(--pwp-jewel-amethyst) !important}
+body.pwp-shop-beds .pp-card{border-image-source:var(--pwp-jewel-sapphire) !important}
+body.pwp-shop-treats .pp-card{border-image-source:var(--pwp-jewel-amber) !important}
+body.pwp-shop-bowls .pp-card{border-image-source:var(--pwp-jewel-teal) !important}
+body.pwp-shop-grooming .pp-card{border-image-source:var(--pwp-jewel-emerald) !important}
+body.pwp-shop-gifts .pp-card{border-image-source:var(--pwp-jewel-ruby) !important}
+body.pwp-shop-cat-trees .pp-card{border-image-source:var(--pwp-jewel-amber) !important}
+
+/* ---- /camping/ : parks emerald, gear teal, field notes amber, road trip sapphire ---- */
+.cm-card.type-national,
+.cm-card.type-state,
+.cm-card.type-campground{border-image-source:var(--pwp-jewel-emerald) !important}
+.cm-card[class*="gear-"]{border-image-source:var(--pwp-jewel-teal) !important}
+.cm-card.note{border-image-source:var(--pwp-jewel-amber) !important}
+.cm-card.type-itinerary,
+.cm-card.type-rest{border-image-source:var(--pwp-jewel-sapphire) !important}
+
+/* ---- /events/ ---- */
+.ev-card.cat-shows{border-image-source:var(--pwp-jewel-sapphire) !important}
+.ev-card.cat-expos{border-image-source:var(--pwp-jewel-amber) !important}
+.ev-card.cat-sports{border-image-source:var(--pwp-jewel-ruby) !important}
+.ev-card.cat-festivals{border-image-source:var(--pwp-jewel-emerald) !important}
+
+/* ---- /stays/ : lodging ruby, stopovers teal, fees amber, checklist sapphire ---- */
+.st-card.type-inn,
+.st-card.type-bnb,
+.st-card.type-cottage{border-image-source:var(--pwp-jewel-ruby) !important}
+.st-card.type-stopover{border-image-source:var(--pwp-jewel-teal) !important}
+.st-card.fee{border-image-source:var(--pwp-jewel-amber) !important}
+.st-card.check{border-image-source:var(--pwp-jewel-sapphire) !important}
+
+/* ---- /adoptions/ (7 langs) : adoption & rescue = ruby enamel ---- */
+body.page-adoption .pwp-an-main .gcard,
+body.page-adoption .pwp-an-main .adopt-card,
+body.page-adoption .pwp-an-main .story-card{border-image-source:var(--pwp-jewel-ruby) !important}
+
+/* ---- explicit utility classes ---- */
+.pwp-tone-ruby{border-image-source:var(--pwp-jewel-ruby) !important}
+.pwp-tone-amber{border-image-source:var(--pwp-jewel-amber) !important}
+.pwp-tone-emerald{border-image-source:var(--pwp-jewel-emerald) !important}
+.pwp-tone-amethyst{border-image-source:var(--pwp-jewel-amethyst) !important}
+.pwp-tone-teal{border-image-source:var(--pwp-jewel-teal) !important}
+.pwp-tone-sapphire{border-image-source:var(--pwp-jewel-sapphire) !important}
+
+/* ---- /forum/ (7 langs) : discussion cards colour-coded by topic ----
+   Forum panels paint their frame on ::before, so the tone overrides ::before. */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic="life_with_pet"]::before{border-image:var(--pwp-jewel-sapphire) 28 fill / 20px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic="health_seniors"]::before{border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic="training_behavior"]::before{border-image:var(--pwp-jewel-amethyst) 28 fill / 20px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic="road_trip_camping"]::before{border-image:var(--pwp-jewel-amber) 28 fill / 20px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic="adoption"]::before{border-image:var(--pwp-jewel-ruby) 28 fill / 20px stretch !important}
+/* Discreet PCC Travel Bridge : deep peacock teal */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main aside.pwp-pcc-bridge::before{border-image:var(--pwp-jewel-teal) 28 fill / 20px stretch !important}
+
+/* ---- Luminous gold accents on jewel panels: lift mid gold #e6be58 text to
+   bright #fff3b0 so small gold labels stay >= 7:1 on the jewel enamel ---- */
+.gazette .an-card.an-door .an-door-num,
+.gazette .an-card.an-door .an-door-count,
+.gazette .an-card.an-door .an-go,
+.gazette[class*="r-"] .an-card .an-go{color:#fff3b0 !important}
+
+/* ---- Text on jewel enamel: body copy in warm cream #F8F4EA, secondary / meta
+   text in soft cream #F1EBDD, gold accents lifted to luminous #FFF3B0, so every
+   text run on a jewel panel keeps >= 7:1 (WCAG AAA) against the lightest stop. ---- */
+.gazette .an-card.an-door .an-door-desc,
+.gazette[class*="r-"] .an-card :is(.an-excerpt,.an-source,.an-source cite),
+body.page-books .pp-card :is(.pp-card-title,.pp-badge,.pp-spine-year,.pp-card-tag),
+a.pp-door > h3,
+.pp-gifts-invite .pp-gifts-invite-line,
+.cm-card :is(.cm-title,h3),
+.st-card :is(.st-title,.st-fee-title,.st-check-title),
+.ev-card .ev-title,
+body.page-adoption .pwp-an-main :is(.gcard,.adopt-card,.story-card) :is(h2,h3,h4){color:#F8F4EA !important}
+
+.gazette[class*="r-"] .an-card .an-date,
+body.page-books .pp-card .pp-card-by,
+a.pp-door > p,
+.cm-card :is(.cm-note-body,.cm-credit,.cm-credit a),
+.ev-card :is(.ev-loc,.ev-dates,.ev-pets,.ev-sum),
+.st-card :is(.st-region,.st-row-copy,.st-sum,.st-fee-sum,.st-check-sum),
+body.page-adoption .pwp-an-main :is(.gcard,.story-card) :is(p,li){color:#F8F4EA !important}
+
+a.pp-door .go,
+.ev-card .ev-k,
+.st-card :is(.st-num,.st-k),
+body.page-adoption .pwp-an-main :is(.adopt-card__k,.story-card__k,.sig){color:#FFF3B0 !important}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic] :is(.fex){color:#F8F4EA !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic] :is(.fmeta,.fmeta time){color:#F8F4EA !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic] :is(a,.ftag){color:#FFF3B0 !important}
+
+.cm-card .cm-mat{color:#F8F4EA !important}
