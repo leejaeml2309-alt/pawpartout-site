@@ -7,7 +7,7 @@ html body.pwp-an-page.page-forum {
  background-size:100% 100%, 96px 166.2768px !important;
  background-repeat:no-repeat,repeat !important;
  background-position:center top,center top !important;
- background-attachment:scroll,fixed !important;
+ background-attachment:scroll,scroll !important;
 }
 html body.pwp-an-page.page-forum::before { display:none !important; }
 
