@@ -2402,3 +2402,22 @@ html body main#main .gazette .edition-bar .sep{opacity:1 !important}
 @media screen{
 html body main .an-lead::first-letter{color:#f0d99e !important;-webkit-text-fill-color:#f0d99e !important}
 }
+
+/* Forum comments: hide only the stray bullet, retaining native list semantics */
+@media screen{
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist > li::marker{
+ color:transparent !important;
+ -webkit-text-fill-color:transparent !important;
+}
+}
+
+/* Paw News and event articles: keep the decorative bar inside the continuous gold frame */
+@media screen{
+html body main .an-thematic-bar{
+ margin-left:0 !important;
+ margin-right:0 !important;
+ width:auto !important;
+ max-width:100% !important;
+ box-sizing:border-box !important;
+}
+}
