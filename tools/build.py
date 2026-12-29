@@ -63,7 +63,7 @@ def head(title,desc,path,extra=''):
 <meta property="og:site_name" content="Pawpartout">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#071330">
+<meta name="theme-color" content="#0a1a40">
 <!-- No ads on Pawpartout. -->
 <!-- ANALYTICS PLACEHOLDER: none yet (Marc to decide). If approved, paste the measurement snippet here on every page and update /privacy/ first. -->
 <link rel="icon" href="/favicon.ico" sizes="any">

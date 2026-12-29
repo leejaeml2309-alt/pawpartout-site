@@ -1,13 +1,7 @@
 /* Pawpartout forum — Official Option 1 Art Nouveau discrete luxury */
 html body.pwp-an-page.page-forum {
- background-color:#041226 !important;
- background-image:
-   radial-gradient(ellipse 90% 60% at 50% 0%,rgba(14,43,86,.35),rgba(4,18,38,0) 75%),
-   url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2283.1384387633%22%20viewBox%3D%220%200%2048%2083.1384387633%22%3E%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a65b%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%220.85%22%20shape-rendering%3D%22geometricPrecision%22%3E%20%20%20%20%3Ccircle%20cx%3D%22-24%22%20cy%3D%22-41.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%22-41.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2272%22%20cy%3D%22-41.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%22-48%22%20cy%3D%220%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%220%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%220%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%22-24%22%20cy%3D%2241.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2241.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2272%22%20cy%3D%2241.5692193817%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%22-48%22%20cy%3D%2283.1384387633%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%220%22%20cy%3D%2283.1384387633%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2248%22%20cy%3D%2283.1384387633%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2296%22%20cy%3D%2283.1384387633%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%22-24%22%20cy%3D%22124.707658145%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2224%22%20cy%3D%22124.707658145%22%20r%3D%2248%22%2F%3E%20%20%20%20%3Ccircle%20cx%3D%2272%22%20cy%3D%22124.707658145%22%20r%3D%2248%22%2F%3E%20%20%3C%2Fg%3E%3C%2Fsvg%3E") !important;
- background-size:100% 100%, 96px 166.2768px !important;
- background-repeat:no-repeat,repeat !important;
- background-position:center top,center top !important;
- background-attachment:scroll,scroll !important;
+ background-color:var(--pwp-page-navy) !important;
+ background-image:none !important;
 }
 html body.pwp-an-page.page-forum::before { display:none !important; }
 

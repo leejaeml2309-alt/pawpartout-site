@@ -11,6 +11,7 @@
 @font-face{font-family:"Playfair Display";src:url(/fonts/playfair-display-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 :root{
+  --pwp-page-navy:#0a1a40;
   --nv:#051428;
   --nv2:#081c38;
   --nv3:#030c1a;
@@ -32,10 +33,10 @@
 /* ============================================================================
    1. CLEARLY PERCEPTIBLE FLOWER OF LIFE SACRED GEOMETRY BACKGROUND (ALL PAGES)
    ============================================================================ */
-html{background-color:var(--nv) !important}
+html{background-color:var(--pwp-page-navy) !important}
 body,
 body.pwp-an-page{
-  background-color:var(--nv) !important;
+  background-color:var(--pwp-page-navy) !important;
   background-image:none !important;
   color:var(--ink);
   position:relative;
@@ -48,14 +49,12 @@ body.pwp-an-page::before{
   inset:0 !important;
   z-index:0 !important;
   pointer-events:none !important;
-  background-color:#050d26 !important;
-  background-image:
-    url(/assets/flower-of-life.svg?v=20261229bga),
-    radial-gradient(ellipse 70% 55% at 50% 34%,#12306a 0%,#0a1d48 35%,#050d26 75%) !important;
-  background-repeat:repeat,no-repeat !important;
-  background-position:center top,center top !important;
-  background-size:34px 58.889727457342px,100% 100% !important;
-  background-attachment:scroll,scroll !important;
+  background-color:var(--pwp-page-navy) !important;
+  background-image:url(/assets/flower-of-life.svg?v=20261229bga) !important;
+  background-repeat:repeat !important;
+  background-position:center top !important;
+  background-size:34px 58.889727457342px !important;
+  background-attachment:scroll !important;
 }
 #fol-seamless-bg{display:none !important}
 header,main,footer,.pp-head,.pp-foot,.vfoot,.vbar,.vet-top,.pwp-an-main{
@@ -88,13 +87,13 @@ header,main,footer,.pp-head,.pp-foot,.vfoot,.vbar,.vet-top,.pwp-an-main{
   filter:drop-shadow(0 0 9px rgba(255,243,176,0.52));
 }
 .pp-head{
-  background:linear-gradient(180deg,rgba(3,12,26,0.95),rgba(5,20,40,0.90));
+  background:var(--pwp-page-navy);
   border-bottom:1px solid transparent;
   border-image:linear-gradient(90deg,transparent,rgba(230,190,88,0.48) 16%,#fff3b0 50%,rgba(230,190,88,0.48) 84%,transparent) 1;
 }
 .pp-foot,
 .vfoot{
-  background:linear-gradient(180deg,rgba(5,20,40,0.72),rgba(3,11,24,0.94));
+  background:var(--pwp-page-navy);
   border-top:1px solid rgba(230,190,88,0.30);
 }
 
@@ -872,14 +871,12 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
  }
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum {
-  background-color:#050d26 !important;
-  background-image:
-    url(/assets/flower-of-life.svg?v=20261229bga),
-    radial-gradient(ellipse 70% 55% at 50% 34%,#12306a 0%,#0a1d48 35%,#050d26 75%) !important;
-  background-repeat:repeat,no-repeat !important;
-  background-position:center top,center top !important;
-  background-size:34px 58.889727457342px,100% 100% !important;
-  background-attachment:scroll,scroll !important;
+  background-color:var(--pwp-page-navy) !important;
+  background-image:url(/assets/flower-of-life.svg?v=20261229bga) !important;
+  background-repeat:repeat !important;
+  background-position:center top !important;
+  background-size:34px 58.889727457342px !important;
+  background-attachment:scroll !important;
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main [hidden] {display:none !important;}
 
@@ -1060,24 +1057,20 @@ body::before,
 body.pwp-an-page::before{
   position:absolute !important;
   inset:0 !important;
-  background-color:#050d26 !important;
-  background-image:
-    url(/assets/flower-of-life.svg?v=20261229bga),
-    radial-gradient(ellipse 70% 55% at 50% 34%,#12306a 0%,#0a1d48 35%,#050d26 75%) !important;
-  background-repeat:repeat,no-repeat !important;
-  background-position:center top,center top !important;
-  background-size:34px 58.889727457342px,100% 100% !important;
-  background-attachment:scroll,scroll !important;
+  background-color:var(--pwp-page-navy) !important;
+  background-image:url(/assets/flower-of-life.svg?v=20261229bga) !important;
+  background-repeat:repeat !important;
+  background-position:center top !important;
+  background-size:34px 58.889727457342px !important;
+  background-attachment:scroll !important;
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum{
-  background-color:#050d26 !important;
-  background-image:
-    url(/assets/flower-of-life.svg?v=20261229bga),
-    radial-gradient(ellipse 70% 55% at 50% 34%,#12306a 0%,#0a1d48 35%,#050d26 75%) !important;
-  background-repeat:repeat,no-repeat !important;
-  background-position:center top,center top !important;
-  background-size:34px 58.889727457342px,100% 100% !important;
-  background-attachment:scroll,scroll !important;
+  background-color:var(--pwp-page-navy) !important;
+  background-image:url(/assets/flower-of-life.svg?v=20261229bga) !important;
+  background-repeat:repeat !important;
+  background-position:center top !important;
+  background-size:34px 58.889727457342px !important;
+  background-attachment:scroll !important;
 }
 /* ---- Homepage: 12 rosace rubric labels → compact Art Nouveau concave jewel frames ---- */
 :root{
@@ -1912,7 +1905,7 @@ body.page-vet .pp-head .metal-platinum{--m:var(--platinum);--mt:#dce4ee;--mbtn:#
 body.page-vet .pp-head .metal-copper{--m:var(--copper);--mt:#f3b48a;--mbtn:#ffe0c6,#f0a978 45%,#d98758}
 body.page-vet .pp-head .metal-rose{--m:var(--rose);--mt:#f0c4b6;--mbtn:#fff0ea,#efbfb0 45%,#d39d8d}
 body.page-vet .pp-head{
-  background:linear-gradient(180deg,rgba(3,12,26,0.95),rgba(5,20,40,0.90));
+  background:var(--pwp-page-navy);
   border-bottom:1px solid transparent;
   border-image:linear-gradient(90deg,transparent,rgba(230,190,88,0.48) 16%,#fff3b0 50%,rgba(230,190,88,0.48) 84%,transparent) 1;
 }
@@ -2422,13 +2415,13 @@ html body main .an-thematic-bar{
 }
 }
 
-/* Section-colour panels with night blue sub-panels (site background gradient #0a1d48 top to #050d26 bottom), gold frame kept.
+/* Section-colour panels with solid navy sub-panels (same solid colour as the site background), gold frame kept.
    First-level panels: section colour. Sub-panels nested inside a panel: background night blue. */
 @media screen{
 /* Adoption (7 languages): nested sub-panels inside raspberry panels */
 html body.pwp-an-page.page-adoption .pwp-an-main #country-guides .adopt-card,
 html body.pwp-an-page.page-adoption .pwp-an-main #shelters-stories :is(#adopt-partners-empty,#adopt-shelters-empty,#story-jolie){
- border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) !important;
 }
 html body.pwp-an-page.page-adoption .pwp-an-main .story-card .story-card__illu img{
  border:2px solid #E8C878 !important;
@@ -2447,7 +2440,7 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li::before,
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(ul,ol) > li[id^="c-"]::before,
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(.freply,.f-reply,.fcomment)::before{
- border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) !important;
 }
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(ul,ol) > li[id^="c-"],
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcomments .fclist li :is(.freply,.f-reply,.fcomment){
@@ -2461,19 +2454,19 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
  box-sizing:border-box !important;pointer-events:none !important;z-index:-1;
  background:none !important;border-radius:0 !important;box-shadow:none !important;
  border:18px solid transparent !important;
- border-image:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) 28 fill / 18px stretch !important;
+ border-image:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) 28 fill / 18px stretch !important;
 }
 
 /* Forum account (signed in): nested display-name form and own posts/comments -> background night blue */
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in form#f-name.fform::before,
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main #acc-in .fmine > li::before{
- border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261229subblue1) !important;
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) !important;
 }
 
 /* Forum stories: nested original quotes -> background night blue, gold left edge kept */
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard blockquote.squote,
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.fpost,.fcomments) blockquote{
- background:linear-gradient(to bottom,#0a1d48,#050d26) !important;
+ background:var(--pwp-page-navy) !important;
 }
 }
 
@@ -2527,4 +2520,31 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
 html body main .gazette .an-card.an-door .an-door-count{
  margin-bottom:12px !important;
 }
+}
+
+/* Solid navy page background: one colour everywhere. Legacy page styles above and in earlier stylesheets use the same variable. */
+@media screen{
+html body .pp-head,
+html body.page-vet .pp-head,
+html body.page-books .pp-head,
+html body .pp-foot,
+html body .vfoot{
+ background-color:var(--pwp-page-navy) !important;
+ background-image:none !important;
+}
+html body::before{
+ -webkit-mask-image:none !important;mask-image:none !important;opacity:1 !important;
+}
+
+/* Forum discussion list: excerpt on its own line below the title, tags and date */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main li.fcard > .fex{
+ display:block !important;
+ margin-top:10px !important;
+}
+}
+
+/* Home at 320px: keep the two side labels of the rosace inside the viewport */
+@media screen and (max-width:320px){
+html body #rosace .wheel .node.n-3 .lbl{translate:-4px 0;}
+html body #rosace .wheel .node.n-9 .lbl{translate:4px 0;}
 }
