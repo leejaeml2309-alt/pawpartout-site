@@ -1545,7 +1545,7 @@ body:has(.st-filters) .st-banner img{
 }
 
 /* /stays/: separate the successive sections */
-body:has(.st-filters) .pp-hero{margin-bottom:18px !important}
+body:has(.st-filters) .pp-hero{margin-bottom:22px !important}
 body:has(.st-filters) .st-filters{margin-top:18px !important;margin-bottom:20px !important}
 body:has(.st-filters) .st-section{margin-top:20px !important}
 body:has(.st-filters) .st-section + .st-section{margin-top:56px !important}
@@ -1692,4 +1692,126 @@ body:has(.st-filters) .st-banner img{
     radial-gradient(circle at 0 100%,transparent 11px,#000 11.7px),
     radial-gradient(circle at 100% 100%,transparent 11px,#000 11.7px);
   mask-composite:intersect;
+}
+
+/* ============================================================================
+   10. HERO SPACING, CONSISTENT SECTION TYPOGRAPHY, CAMPING CARD HIERARCHY
+   ============================================================================ */
+html body main :is(section,header,div).pp-hero{
+  margin-bottom:22px !important;
+}
+html body main .pp-hero h1:has(+ :is(.pp-intro,.pp-sub)){
+  margin-bottom:14px !important;
+}
+html body main .pp-hero h1 + :is(.pp-intro,.pp-sub){
+  margin-top:0 !important;
+}
+
+/* All section hero titles: same Marcellus 400 treatment as /forum/ */
+html body main :is(.pp-hero,.pj3-hero,.books-hero-banner,.growth-hero,.vet-hero) :is(h1,h1 .mtext),
+html body main h1.mast-title{
+  font-family:"Marcellus",Georgia,"Times New Roman",serif !important;
+  font-weight:400 !important;
+  font-style:normal !important;
+}
+
+/* Section headings aligned with the forum headings */
+html body main :is(.cm-h2,.st-h2,.an-door-title),
+html body main.pp-wrap h2:not(.sr),
+html body main :is(.cm-card,.st-card,.ev-card) :is(h2,h3){
+
+  font-family:"Marcellus",Georgia,"Times New Roman",serif !important;
+  font-weight:400 !important;
+  font-style:normal !important;
+}
+
+/* /camping/: park name directly below the photo; attribution at the bottom */
+body:has(.cm-card > .cm-credit) .cm-card{
+  height:auto !important;
+  max-height:none !important;
+}
+.cm-grid > li:has(> .cm-card > .cm-credit){height:auto !important}
+.cm-card:has(> .cm-credit) .cm-body{
+  padding-top:12px !important;
+}
+.cm-card:has(> .cm-credit) .cm-title,
+.cm-card:has(> .cm-credit) .cm-title .pp-shelf-open{
+  font-family:"Marcellus",Georgia,"Times New Roman",serif !important;
+  font-size:18px !important;
+  line-height:1.2 !important;
+  font-weight:400 !important;
+  color:#FFF3B0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  overflow-wrap:break-word;
+  -webkit-line-clamp:unset !important;
+  line-clamp:unset !important;
+  text-overflow:clip !important;
+  text-align:center !important;
+}
+.cm-card > .cm-credit,
+.cm-card > .cm-credit a{
+  font-family:var(--text,"Inter",system-ui,sans-serif) !important;
+  font-size:11px !important;
+  line-height:1.4 !important;
+  font-weight:400 !important;
+  color:#F8F4EA !important;
+  letter-spacing:0 !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:anywhere;
+}
+.cm-card > .cm-credit{
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  margin:8px 0 0 !important;
+  padding:8px 2px 0 !important;
+  border-top:1px solid rgba(240,213,140,.32);
+  text-align:center !important;
+}
+.cm-card > .cm-credit a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* Camping gear and narrow screens: let existing card text wrap fully */
+.cm-card :is(.cm-rating,.cm-mat){
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:break-word;
+}
+.cm-gear .cm-title,
+.cm-gear .cm-title .pp-shelf-open{
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  overflow:visible !important;
+  -webkit-line-clamp:unset !important;
+  line-clamp:unset !important;
+  overflow-wrap:break-word;
+}
+.cm-gear .cm-title .pp-shelf-open{display:block !important}
+@media (max-width:370px){
+  .cm-card .cm-btn{
+    white-space:normal !important;
+    height:auto !important;
+    max-height:none !important;
+    min-height:32px !important;
+    flex:0 0 auto !important;
+    padding:5px 8px !important;
+    line-height:1.25 !important;
+    overflow:visible !important;
+    text-align:center;
+  }
+  .cm-card :is(.cm-title,.cm-credit){overflow-wrap:break-word}
 }
