@@ -1038,3 +1038,345 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fcard[data-topic] :is(a,.ftag){color:#FFF3B0 !important}
 
 .cm-card .cm-mat{color:#F8F4EA !important}
+
+
+/* ============================================================================
+   8. ROSACE FRAMES, SECTION SIGNATURE JEWEL TONES, SITEWIDE SWEEP + ORIGINAL
+      FLOWER OF LIFE (2026-12-29, WDDE-248)
+   ============================================================================ */
+
+/* ---- Original pre-PR #12 Flower of Life: finer arcs (#c9a65b @ .105, 0.72px),
+   64px tile, scrolling with the page so it repeats to the bottom of long pages. ---- */
+body::before,
+body.pwp-an-page::before{
+  position:absolute !important;
+  inset:0 !important;
+  background-color:var(--nv) !important;
+  background-image:
+    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
+    url(/assets/flower-of-life.svg?v=20261229an4) !important;
+  background-repeat:no-repeat,repeat !important;
+  background-position:center top,center top !important;
+  background-size:100% 100%,64px 110.85px !important;
+  background-attachment:scroll,scroll !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum{
+  background-color:var(--nv) !important;
+  background-image:
+    radial-gradient(1100px 680px at 50% 0%,rgba(16,44,88,0.42) 0%,rgba(4,18,38,0.18) 58%,rgba(2,10,22,0.52) 100%),
+    url(/assets/flower-of-life.svg?v=20261229an4) !important;
+  background-size:100% 100%,64px 110.85px !important;
+  background-attachment:scroll,scroll !important;
+}
+
+/* ---- Homepage: 12 rosace rubric labels → compact Art Nouveau concave jewel frames ---- */
+:root{
+  --pwp-label-ruby:url(/assets/pwp-label-concave-ruby.svg?v=20261229an4);
+  --pwp-label-amber:url(/assets/pwp-label-concave-amber.svg?v=20261229an4);
+  --pwp-label-emerald:url(/assets/pwp-label-concave-emerald.svg?v=20261229an4);
+  --pwp-label-amethyst:url(/assets/pwp-label-concave-amethyst.svg?v=20261229an4);
+  --pwp-label-teal:url(/assets/pwp-label-concave-teal.svg?v=20261229an4);
+  --pwp-label-sapphire:url(/assets/pwp-label-concave-sapphire.svg?v=20261229an4);
+}
+.wheel .node .lbl{
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border-style:solid !important;
+  border-color:transparent !important;
+  border-width:9px !important;
+  border-image-slice:16 fill !important;
+  border-image-width:9px !important;
+  border-image-repeat:stretch !important;
+  color:#F8F4EA !important;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45));
+  transition:filter .18s ease;
+}
+.wheel .node .lbl b{color:#F8F4EA !important;text-shadow:0 1px 2px rgba(0,0,0,0.45)}
+.wheel .node.n-12 .lbl{border-image-source:var(--pwp-label-sapphire) !important}  /* PetPolicyCheck */
+.wheel .node.n-1  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Paw News */
+.wheel .node.n-2  .lbl{border-image-source:var(--pwp-label-amethyst) !important}  /* Living & Legacy */
+.wheel .node.n-3  .lbl{border-image-source:var(--pwp-label-amber) !important}     /* Books */
+.wheel .node.n-4  .lbl{border-image-source:var(--pwp-label-teal) !important}      /* Paw Shop */
+.wheel .node.n-5  .lbl{border-image-source:var(--pwp-label-sapphire) !important}  /* Forum */
+.wheel .node.n-6  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Adoption */
+.wheel .node.n-7  .lbl{border-image-source:var(--pwp-label-emerald) !important}   /* Camping & Road trip */
+.wheel .node.n-8  .lbl{border-image-source:var(--pwp-label-ruby) !important}      /* Pet-friendly stays */
+.wheel .node.n-9  .lbl{border-image-source:var(--pwp-label-amethyst) !important}  /* Events & festivals */
+.wheel .node.n-10 .lbl{border-image-source:var(--pwp-label-teal) !important}      /* Travel memories */
+.wheel .node.n-11 .lbl{border-image-source:var(--pwp-label-emerald) !important}   /* 24/7 vet emergencies */
+a.node:hover .lbl,
+a.node:focus-visible .lbl{
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45)) drop-shadow(0 0 7px rgba(245,223,152,0.55)) brightness(1.14);
+}
+a.node:focus-visible .lbl{outline:2px solid #fff3b0;outline-offset:2px}
+@media (max-width:640px){
+  .wheel .node .lbl{
+    border-width:7px !important;
+    border-image-width:7px !important;
+  }
+}
+
+/* ---- Homepage: 12 photo tiles flanking the rosace → concave double-gold gallery bezel ---- */
+.rf-layout .rf{
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  overflow:visible !important;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,0.42));
+}
+.rf-layout .rf .rf-mat{
+  border-radius:0 !important;
+  background:transparent !important;
+  overflow:hidden;
+  -webkit-mask:url(/assets/pwp-photo-concave-mask.svg?v=20261229an4) center/100% 100% no-repeat;
+  mask:url(/assets/pwp-photo-concave-mask.svg?v=20261229an4) center/100% 100% no-repeat;
+}
+.rf-layout .rf img{border-radius:0 !important}
+.rf-layout .rf::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:url(/assets/pwp-photo-concave-gold.svg?v=20261229an4) center/100% 100% no-repeat;
+}
+
+/* ---- Section hero title panels → signature jewel tone (1:1 with rosace labels) ---- */
+.gazette{border-image-source:var(--pwp-jewel-ruby) !important}                                   /* Paw News */
+body.page-books .hero.books-hero-banner{border-image-source:var(--pwp-jewel-amber) !important}   /* Books: library photo kept */
+body.pwp-shop-home .pp-hero,
+body[class*="pwp-shop-"] .pp-hero{border-image-source:var(--pwp-jewel-teal) !important}   /* Paw Shop */
+body.page-adoption .pwp-an-main .growth-hero{
+  border-style:solid !important;
+  border-color:transparent !important;
+  border-width:18px !important;
+  border-image:var(--pwp-jewel-ruby) 28 fill / 18px stretch !important;                          /* Adoption */
+  border-radius:0 !important;
+  padding:6px 18px 10px !important;
+  margin:0 0 18px !important;
+  text-align:center;
+}
+body.page-adoption .pwp-an-main .growth-hero h1{color:#F8F4EA !important;margin:0}
+body.pwp-sec-camping .pp-hero,
+body.cm-lot .pp-hero,
+body:has(.cm-filters) .cm-filters{border-image-source:var(--pwp-jewel-emerald) !important}      /* Camping & Road trip */
+body:has(.st-filters) .pp-hero,
+.st-filters{
+  border-image-source:var(--pwp-jewel-ruby) !important;                                          /* Pet-friendly stays */
+}
+.st-filters{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-image-source:var(--pwp-jewel-ruby) !important;
+  border-radius:0 !important;
+  border-image-slice:28 fill !important;
+  border-image-width:20px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body:has(.ev-filters) .pp-hero,
+.ev-filters{border-image-source:var(--pwp-jewel-amethyst) !important}                           /* Events & festivals */
+.ev-filters{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-image-source:var(--pwp-jewel-amethyst) !important;
+  border-radius:0 !important;
+  border-image-slice:28 fill !important;
+  border-image-width:20px !important;
+  border-image-repeat:stretch !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body:has(.tm-grid) .pp-hero{border-image-source:var(--pwp-jewel-teal) !important}               /* Travel memories */
+
+/* Hero text contrast on jewel enamel */
+.pp-hero h1 .mtext,
+.pp-hero h1{color:#FFF3B0 !important}
+.pp-hero.metal-copper h1 .mtext,
+.pp-hero.metal-rose h1 .mtext,
+.pp-hero.metal-gold h1 .mtext,
+.pp-hero.metal-silver h1 .mtext{
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  color:#FFF3B0 !important;
+  -webkit-text-fill-color:#FFF3B0 !important;
+}
+.pp-hero .pp-intro,
+.pp-hero p:not(.pp-eyebrow){color:#F8F4EA !important}
+.pp-hero .pp-eyebrow{color:#FFF3B0 !important}
+.st-filters .st-flab,
+.ev-filters .ev-flab,
+body:has(.cm-filters) .cm-filters .cm-flab{color:#FFF3B0 !important}
+.st-filters .st-count,
+.ev-filters .ev-count,
+.cm-filters .cm-count{color:#F8F4EA !important}
+.gazette .mast-title{color:#F8F4EA !important}
+
+/* Forum signature sapphire: language / breadcrumb bar */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar::before{
+  border-image:var(--pwp-jewel-sapphire) 28 fill / 20px stretch !important;
+}
+/* Forum 4 quick-access cards: Sapphire / Emerald / Amethyst / Amber */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li:nth-child(1) > a::before{border-image:var(--pwp-jewel-sapphire) 28 fill / 18px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li:nth-child(2) > a::before{border-image:var(--pwp-jewel-emerald) 28 fill / 18px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li:nth-child(3) > a::before{border-image:var(--pwp-jewel-amethyst) 28 fill / 18px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li:nth-child(4) > a::before{border-image:var(--pwp-jewel-amber) 28 fill / 18px stretch !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles .k{color:#FFF3B0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles .t{color:#F8F4EA !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles .d{color:#F8F4EA !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles .go{color:#FFF3B0 !important}
+
+/* Adoption empty panels → ruby concave frames */
+body.page-adoption .pwp-an-main .adopt-empty{
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image:var(--pwp-jewel-ruby) 28 fill / 18px stretch !important;
+  box-shadow:none !important;
+}
+body.page-adoption .pwp-an-main .adopt-empty :is(h2,h3,.adopt-empty__title){color:#F8F4EA !important}
+body.page-adoption .pwp-an-main .adopt-empty :is(p,.adopt-empty__text){color:#F8F4EA !important}
+body.page-adoption .pwp-an-main .adopt-empty .adopt-empty__k{color:#FFF3B0 !important}
+
+/* ---- 24/7 vet emergencies → Emerald concave frames + ogival buttons ---- */
+body.page-vet .vet-hero{
+  border-style:solid !important;
+  border-color:transparent !important;
+  border-width:20px !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-radius:0 !important;
+  padding:8px 22px 12px !important;
+  max-width:760px;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+body.page-vet .vet-hero h1{color:#FFF3B0 !important}
+body.page-vet .vet-hero .lede{color:#F8F4EA !important}
+body.page-vet :is(.vet-box,.cmd-find,.cmd-calls,.line-card,.triage,.lost-card,.phrases,.vet-card-sec .card,.e-card){
+  background:transparent !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+body.page-vet :is(.line-card,.triage,.lost-card,.phrases){
+  border:1px solid transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body.page-vet .vet-box{
+  border:1px solid transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  overflow:visible !important;
+}
+body.page-vet .vet-box-h{
+  border-radius:0 !important;
+  background:linear-gradient(180deg,#0b6a48,#064530) !important;
+  color:#FFF3B0 !important;
+}
+body.page-vet :is(.line-card,.triage,.lost-card,.phrases) :is(h2,h3,h4,p,li,span){color:#F8F4EA}
+body.page-vet :is(.line-card,.triage) h3{color:#FFF3B0 !important}
+body.page-vet .line-card .line-meta,
+body.page-vet .cmd-k{color:#FFF3B0 !important}
+body.page-vet .line-card .off a,
+body.page-vet .cmd-veccs a,
+body.page-vet .lost-card{color:#FFF3B0 !important}
+body.page-vet .triage li{
+  background:transparent !important;
+  border-radius:0 !important;
+}
+body.page-vet :is(.btn-call,.btn-ghost,.btn-print,.lang-btn,.lost-card .lost-go){
+  border-radius:0 !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 14 34 fill / 11px 24px stretch !important;
+  color:#07162e !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,0.42));
+}
+body.page-vet .btn-call .btn-k{color:#0b2360 !important}
+body.page-vet .btn-call .btn-n{color:#07162e !important}
+body.page-vet :is(.btn-ghost,.lang-btn:not(.is-on)){
+  border-image-source:url(/assets/pwp-btn-navy.svg?v=20261229an2) !important;
+  color:#F8F4EA !important;
+}
+body.page-vet .cmd-calls .btn-call{
+  align-items:center !important;
+  text-align:center !important;
+  padding:10px 28px !important;
+}
+
+/* ---- Pointed ogival cartouche buttons: stays, events, memories ---- */
+:is(.st-pill,.st-btn,.st-reset,.ev-pill,.ev-go,.ev-reset,.tm-mail){
+  position:relative;
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:5px 22px !important;
+  background:transparent !important;
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 14 34 fill / 10px 22px stretch !important;
+  box-shadow:none !important;
+  color:#F8F4EA !important;
+  font-family:var(--disp);
+  text-decoration:none;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,0.42));
+}
+:is(.st-pill,.ev-pill)[aria-pressed="true"],
+:is(.st-btn.st-maps,.tm-mail){
+  border-image-source:url(/assets/pwp-btn-gold.svg?v=20261229an2) !important;
+  color:#07162e !important;
+  font-weight:700;
+}
+:is(.st-pill,.ev-pill,.st-btn,.ev-go,.tm-mail):hover{
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,0.46)) drop-shadow(0 0 7px rgba(230,190,88,0.34));
+  color:#fff8e0 !important;
+}
+:is(.st-pill,.ev-pill)[aria-pressed="true"]:hover,
+.st-btn.st-maps:hover,
+.tm-mail:hover{color:#07162e !important}
+
+/* keep [hidden] controls hidden despite ogival display rules */
+:is(.st-reset,.ev-reset,.cm-reset)[hidden]{display:none !important}
+/* vet inner command panels -> emerald like the rest of the section */
+body.page-vet :is(.cmd-find,.cmd-calls){border-image-source:var(--pwp-jewel-emerald) !important}
+
+/* ---- Vet sweep finish: lost & found wrapper, traveler card form, hero spacing ---- */
+body.page-vet .vet-lost{
+  border:0 !important;
+  border-image:none !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  filter:none !important;
+  padding:0 !important;
+}
+body.page-vet .vet-lost .lost-card{box-sizing:border-box}
+body.page-vet .e-card{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:22px 24px !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+body.page-vet .phrases li{
+  border-radius:0 !important;
+  background:rgba(2,32,22,0.42) !important;
+  border-left:2px solid rgba(245,223,152,0.55) !important;
+}
+body.page-vet .vet-hero{margin-bottom:22px !important}
+body:has(.cm-filters) .cm-doors a{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 16px stretch !important;
+  box-shadow:none !important;
+  color:#F8F4EA !important;
+}
+body:has(.cm-filters) .cm-doors a .cm-door-k{color:#FFF3B0 !important}
