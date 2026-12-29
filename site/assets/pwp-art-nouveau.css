@@ -900,6 +900,12 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
   --pwp-jewel-amethyst:url(/assets/pwp-frame-concave-amethyst.svg?v=20261229an3);
   --pwp-jewel-teal:url(/assets/pwp-frame-concave-teal.svg?v=20261229an3);
   --pwp-jewel-sapphire:url(/assets/pwp-frame-concave-sapphire.svg?v=20261229an3);
+  --pwp-jewel-vet-orange:url(/assets/pwp-frame-concave-vet-orange.svg?v=20261229co1);
+  --pwp-jewel-news-slate:url(/assets/pwp-frame-concave-news-slate.svg?v=20261229co1);
+  --pwp-jewel-memories-azure:url(/assets/pwp-frame-concave-memories-azure.svg?v=20261229co1);
+  --pwp-jewel-events-topaz:url(/assets/pwp-frame-concave-events-topaz.svg?v=20261229co1);
+  --pwp-jewel-forum-olive:url(/assets/pwp-frame-concave-forum-olive.svg?v=20261229co1);
+  --pwp-jewel-adoption-raspberry:url(/assets/pwp-frame-concave-adoption-raspberry.svg?v=20261229co1);
 }
 
 /* ---- /news/ : 6 rubric doors + rubric & article pages ---- */
@@ -981,7 +987,7 @@ body.pwp-shop-cat-trees .pp-card{border-image-source:var(--pwp-jewel-amber) !imp
 /* ---- /adoptions/ (7 langs) : adoption & rescue = ruby enamel ---- */
 body.page-adoption .pwp-an-main .gcard,
 body.page-adoption .pwp-an-main .adopt-card,
-body.page-adoption .pwp-an-main .story-card{border-image-source:var(--pwp-jewel-ruby) !important}
+body.page-adoption .pwp-an-main .story-card{border-image-source:var(--pwp-jewel-adoption-raspberry) !important}
 
 /* ---- explicit utility classes ---- */
 .pwp-tone-ruby{border-image-source:var(--pwp-jewel-ruby) !important}
@@ -1081,6 +1087,12 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
   --pwp-label-amethyst:url(/assets/pwp-label-concave-amethyst.svg?v=20261229an4);
   --pwp-label-teal:url(/assets/pwp-label-concave-teal.svg?v=20261229an4);
   --pwp-label-sapphire:url(/assets/pwp-label-concave-sapphire.svg?v=20261229an4);
+  --pwp-label-vet-orange:url(/assets/pwp-label-concave-vet-orange.svg?v=20261229co1);
+  --pwp-label-news-slate:url(/assets/pwp-label-concave-news-slate.svg?v=20261229co1);
+  --pwp-label-memories-azure:url(/assets/pwp-label-concave-memories-azure.svg?v=20261229co1);
+  --pwp-label-events-topaz:url(/assets/pwp-label-concave-events-topaz.svg?v=20261229co1);
+  --pwp-label-forum-olive:url(/assets/pwp-label-concave-forum-olive.svg?v=20261229co1);
+  --pwp-label-adoption-raspberry:url(/assets/pwp-label-concave-adoption-raspberry.svg?v=20261229co1);
 }
 .wheel .node .lbl{
   border:0 !important;
@@ -1099,17 +1111,17 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum
 }
 .wheel .node .lbl b{color:#F8F4EA !important;text-shadow:0 1px 2px rgba(0,0,0,0.45)}
 .wheel .node.n-12 .lbl{background-image:var(--pwp-label-sapphire) !important}  /* PetPolicyCheck */
-.wheel .node.n-1  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Paw News */
+.wheel .node.n-1  .lbl{background-image:var(--pwp-label-news-slate) !important}      /* Paw News */
 .wheel .node.n-2  .lbl{background-image:var(--pwp-label-amethyst) !important}  /* Living & Legacy */
 .wheel .node.n-3  .lbl{background-image:var(--pwp-label-amber) !important}     /* Books */
 .wheel .node.n-4  .lbl{background-image:var(--pwp-label-teal) !important}      /* Paw Shop */
-.wheel .node.n-5  .lbl{background-image:var(--pwp-label-sapphire) !important}  /* Forum */
-.wheel .node.n-6  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Adoption */
+.wheel .node.n-5  .lbl{background-image:var(--pwp-label-forum-olive) !important}  /* Forum */
+.wheel .node.n-6  .lbl{background-image:var(--pwp-label-adoption-raspberry) !important}      /* Adoption */
 .wheel .node.n-7  .lbl{background-image:var(--pwp-label-emerald) !important}   /* Camping & Road trip */
 .wheel .node.n-8  .lbl{background-image:var(--pwp-label-ruby) !important}      /* Pet-friendly stays */
-.wheel .node.n-9  .lbl{background-image:var(--pwp-label-amethyst) !important}  /* Events & festivals */
-.wheel .node.n-10 .lbl{background-image:var(--pwp-label-teal) !important}      /* Travel memories */
-.wheel .node.n-11 .lbl{background-image:var(--pwp-label-emerald) !important}   /* 24/7 vet emergencies */
+.wheel .node.n-9  .lbl{background-image:var(--pwp-label-events-topaz) !important}  /* Events & festivals */
+.wheel .node.n-10 .lbl{background-image:var(--pwp-label-memories-azure) !important}      /* Travel memories */
+.wheel .node.n-11 .lbl{background-image:var(--pwp-label-vet-orange) !important}   /* 24/7 vet emergencies */
 a.node:hover .lbl,
 a.node:focus-visible .lbl{
   filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45)) drop-shadow(0 0 7px rgba(245,223,152,0.55)) brightness(1.14);
@@ -1151,7 +1163,7 @@ a.node:focus-visible .lbl{outline:2px solid #fff3b0;outline-offset:2px}
 }
 
 /* ---- Section hero title panels → signature jewel tone (1:1 with rosace labels) ---- */
-.gazette{border-image-source:var(--pwp-jewel-ruby) !important}                                   /* Paw News */
+.gazette{border-image-source:var(--pwp-jewel-news-slate) !important}                                   /* Paw News */
 body.page-books .hero.books-hero-banner{border-image-source:var(--pwp-jewel-amber) !important}   /* Books: library photo kept */
 body.pwp-shop-home .pp-hero,
 body[class*="pwp-shop-"] .pp-hero{border-image-source:var(--pwp-jewel-teal) !important}   /* Paw Shop */
@@ -1159,7 +1171,7 @@ body.page-adoption .pwp-an-main .growth-hero{
   border-style:solid !important;
   border-color:transparent !important;
   border-width:18px !important;
-  border-image:var(--pwp-jewel-ruby) 28 fill / 18px stretch !important;                          /* Adoption */
+  border-image:var(--pwp-jewel-adoption-raspberry) 28 fill / 18px stretch !important;                          /* Adoption */
   border-radius:0 !important;
   padding:6px 18px 10px !important;
   margin:0 0 18px !important;
@@ -1185,11 +1197,11 @@ body:has(.st-filters) .pp-hero,
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
 }
 body:has(.ev-filters) .pp-hero,
-.ev-filters{border-image-source:var(--pwp-jewel-amethyst) !important}                           /* Events & festivals */
+.ev-filters{border-image-source:var(--pwp-jewel-events-topaz) !important}                           /* Events & festivals */
 .ev-filters{
   background:transparent !important;
   border:1px solid transparent !important;
-  border-image-source:var(--pwp-jewel-amethyst) !important;
+  border-image-source:var(--pwp-jewel-events-topaz) !important;
   border-radius:0 !important;
   border-image-slice:28 fill !important;
   border-image-width:20px !important;
@@ -1197,7 +1209,7 @@ body:has(.ev-filters) .pp-hero,
   box-shadow:none !important;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
 }
-body:has(.tm-grid) .pp-hero{border-image-source:var(--pwp-jewel-teal) !important}               /* Travel memories */
+body:has(.tm-grid) .pp-hero{border-image-source:var(--pwp-jewel-memories-azure) !important}               /* Travel memories */
 
 /* Hero text contrast on jewel enamel */
 .pp-hero h1 .mtext,
@@ -1225,7 +1237,7 @@ body:has(.cm-filters) .cm-filters .cm-flab{color:#FFF3B0 !important}
 
 /* Forum signature sapphire: language / breadcrumb bar */
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar::before{
-  border-image:var(--pwp-jewel-sapphire) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-forum-olive) 28 fill / 20px stretch !important;
 }
 /* Forum 4 quick-access cards: Sapphire / Emerald / Amethyst / Amber */
 html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-tiles > li:nth-child(1) > a::before{border-image:var(--pwp-jewel-sapphire) 28 fill / 18px stretch !important}
@@ -1242,7 +1254,7 @@ body.page-adoption .pwp-an-main .adopt-empty{
   background:transparent !important;
   border:1px solid transparent !important;
   border-radius:0 !important;
-  border-image:var(--pwp-jewel-ruby) 28 fill / 18px stretch !important;
+  border-image:var(--pwp-jewel-adoption-raspberry) 28 fill / 18px stretch !important;
   box-shadow:none !important;
 }
 body.page-adoption .pwp-an-main .adopt-empty :is(h2,h3,.adopt-empty__title){color:#F8F4EA !important}
@@ -1254,7 +1266,7 @@ body.page-vet .vet-hero{
   border-style:solid !important;
   border-color:transparent !important;
   border-width:20px !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 20px stretch !important;
   border-radius:0 !important;
   padding:8px 22px 12px !important;
   max-width:760px;
@@ -1270,17 +1282,17 @@ body.page-vet :is(.vet-box,.cmd-find,.cmd-calls,.line-card,.triage,.lost-card,.p
 }
 body.page-vet :is(.line-card,.triage,.lost-card,.phrases){
   border:1px solid transparent !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 20px stretch !important;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
 }
 body.page-vet .vet-box{
   border:1px solid transparent !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 20px stretch !important;
   overflow:visible !important;
 }
 body.page-vet .vet-box-h{
   border-radius:0 !important;
-  background:linear-gradient(180deg,#0b6a48,#064530) !important;
+  background:linear-gradient(180deg,#94340B,#602207) !important;
   color:#FFF3B0 !important;
 }
 body.page-vet :is(.line-card,.triage,.lost-card,.phrases) :is(h2,h3,h4,p,li,span){color:#F8F4EA}
@@ -1350,7 +1362,7 @@ body.page-vet .cmd-calls .btn-call{
 /* keep [hidden] controls hidden despite ogival display rules */
 :is(.st-reset,.ev-reset,.cm-reset)[hidden]{display:none !important}
 /* vet inner command panels -> emerald like the rest of the section */
-body.page-vet :is(.cmd-find,.cmd-calls){border-image-source:var(--pwp-jewel-emerald) !important}
+body.page-vet :is(.cmd-find,.cmd-calls){border-image-source:var(--pwp-jewel-vet-orange) !important}
 
 /* ---- Vet sweep finish: lost & found wrapper, traveler card form, hero spacing ---- */
 body.page-vet .vet-lost{
@@ -1365,7 +1377,7 @@ body.page-vet .vet-lost .lost-card{box-sizing:border-box}
 body.page-vet .e-card{
   border:1px solid transparent !important;
   border-radius:0 !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 20px stretch !important;
   background:transparent !important;
   box-shadow:none !important;
   padding:22px 24px !important;
@@ -1373,7 +1385,7 @@ body.page-vet .e-card{
 }
 body.page-vet .phrases li{
   border-radius:0 !important;
-  background:rgba(2,32,22,0.42) !important;
+  background:rgba(96,34,7,0.42) !important;
   border-left:2px solid rgba(245,223,152,0.55) !important;
 }
 body.page-vet .vet-hero{margin-bottom:22px !important}
@@ -1399,7 +1411,7 @@ body.page-vet .vet-box-h{
   border:1px solid transparent !important;
   border-radius:0 !important;
   background:transparent !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 20px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 20px stretch !important;
   margin:0 0 16px !important;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
 }
@@ -1433,7 +1445,7 @@ body.page-forum .pj3-hero{
   border:1px solid transparent !important;
   border-radius:0 !important;
   background:transparent !important;
-  border-image:var(--pwp-jewel-sapphire) 28 fill / 22px stretch !important;
+  border-image:var(--pwp-jewel-forum-olive) 28 fill / 22px stretch !important;
   padding:26px 40px 24px !important;
   margin:14px auto 18px !important;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
@@ -1470,7 +1482,7 @@ body.page-lf details.lf-card{
   border:1px solid transparent !important;
   border-radius:0 !important;
   background:transparent !important;
-  border-image:var(--pwp-jewel-emerald) 28 fill / 18px stretch !important;
+  border-image:var(--pwp-jewel-vet-orange) 28 fill / 18px stretch !important;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
 }
 /* Form fields: small square corners instead of rounded 10–12px */
@@ -1879,4 +1891,134 @@ body:has(.cm-card > .cm-credit) .cm-card{
  :root body p.slink > a{color:#f0d99e !important;}
  /* Keep section colour for category counts. */
  :root body section.pp-sec.metal-copper .pp-band p.k{color:#f8d1b6 !important;}
+}
+
+/* Event subpage title banners: same topaz enamel as the Events rosace label. */
+body:has(> .pp-head .pp-rail a[href="/events/"][aria-current="page"]) main :is(.gazette,.pp-hero){
+  border-image-source:var(--pwp-jewel-events-topaz) !important;
+}
+/* Preserve contrast of the six new labels while keeping their gold hover glow. */
+.wheel :is(.n-1,.n-5,.n-6,.n-9,.n-10,.n-11):is(a.node):hover .lbl,
+.wheel :is(.n-1,.n-5,.n-6,.n-9,.n-10,.n-11):is(a.node):focus-visible .lbl{
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,0.45)) drop-shadow(0 0 7px rgba(245,223,152,0.55));
+}
+
+/* /vet-24-7/: common header and banner width, matching /stays/. */
+@media screen{
+body.page-vet .pp-head{--gold:#fff3c0,#e8c05a 32%,#d4a13a 62%,#a06a18 85%,#e8c05a;--silver:#ffffff,#e8eef4 30%,#c5d0dc 55%,#8a9aa8 72%,#e8eef4 90%;--platinum:#fbfdff,#e4ebf3 30%,#c6d0dc 55%,#8d99ab 72%,#e4ebf3 90%;--copper:#ffe0c6,#f0a978 30%,#c9713f 55%,#87401c 72%,#f0a978 90%;--rose:#fff0ea,#efbfb0 30%,#c98c7b 55%,#8c5448 72%,#efbfb0 90%;--m:var(--gold);--mt:#e8c05a;--mbtn:#fff3c0,#e8c05a 45%,#d4a13a;font:400 1rem/1.6 var(--text)}
+body.page-vet .pp-head .metal-gold{--m:var(--gold);--mt:#e8c05a;--mbtn:#fff3c0,#e8c05a 45%,#d4a13a}
+body.page-vet .pp-head .metal-silver{--m:var(--silver);--mt:#dfe4ec;--mbtn:#ffffff,#e6eaf0 45%,#b3bbc8}
+body.page-vet .pp-head .metal-platinum{--m:var(--platinum);--mt:#dce4ee;--mbtn:#fbfdff,#e4ebf3 45%,#c6d0dc}
+body.page-vet .pp-head .metal-copper{--m:var(--copper);--mt:#f3b48a;--mbtn:#ffe0c6,#f0a978 45%,#d98758}
+body.page-vet .pp-head .metal-rose{--m:var(--rose);--mt:#f0c4b6;--mbtn:#fff0ea,#efbfb0 45%,#d39d8d}
+body.page-vet .pp-head{
+  background:linear-gradient(180deg,rgba(3,12,26,0.95),rgba(5,20,40,0.90));
+  border-bottom:1px solid transparent;
+  border-image:linear-gradient(90deg,transparent,rgba(230,190,88,0.48) 16%,#fff3b0 50%,rgba(230,190,88,0.48) 84%,transparent) 1;
+}
+body.page-vet .pp-head .pp-back{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:99px;color:var(--head);text-decoration:none;font-size:.84rem;
+ border:1px solid #d6b25e66;background:#050e2699}
+body.page-vet .pp-head .pp-wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body.page-vet .pp-head .mo{display:block;width:100%;height:100%;overflow:visible}
+body.page-vet .pp-head .mtext{background:linear-gradient(170deg,var(--m));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.page-vet .pp-head .tm{font-size:.45em;vertical-align:super;margin-left:.05em}
+body.page-vet .pp-head .pp-head-in{display:flex;align-items:center;gap:18px;min-height:72px}
+body.page-vet .pp-head .pp-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--head);min-height:48px}
+body.page-vet .pp-head .pp-brand .medal{width:42px;height:42px;flex:none;border-radius:50%;padding:0;overflow:hidden;background:transparent;box-shadow:none}
+body.page-vet .pp-head .pp-brand .medal picture,body.page-vet .pp-head .pp-brand .medal img{display:block;width:100%;height:100%;border-radius:50%}
+body.page-vet .pp-head .pp-brand b{font:400 1.45rem/1 var(--disp);letter-spacing:.04em}
+body.page-vet .pp-head .pp-back svg{width:22px;height:22px}
+body.page-vet .pp-head .pp-back:hover{border-color:#f3d98f}
+body.page-vet .pp-head .pp-back .sm{display:none}
+body.page-vet .pp-head .pp-rail{border-top:1px solid #d6b25e22}
+body.page-vet .pp-head .pp-rail ul{list-style:none;margin:0 auto;padding:6px 20px 8px;max-width:1240px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+body.page-vet .pp-head .pp-rail li{min-width:0}
+body.page-vet .pp-head .pp-rail a,body.page-vet .pp-head .pp-rail span.soon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 5px;border-radius:12px;text-decoration:none;color:var(--ink);text-align:center;min-height:62px}
+body.page-vet .pp-head .pp-rail .ic{width:30px;height:30px;flex:none}
+body.page-vet .pp-head .pp-rail .t{font:500 .7rem/1.15 var(--text);letter-spacing:.01em}
+body.page-vet .pp-head .pp-rail span.soon{color:#8f98ab}
+body.page-vet .pp-head .pp-rail span.soon .ic{opacity:.5;filter:saturate(.4)}
+body.page-vet .pp-head .pp-rail span.soon .t::after{content:"soon";display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#7f889b;margin-top:2px}
+body.page-vet .pp-head .pp-rail a:hover{background:#ffffff0a}
+body.page-vet .pp-head .pp-rail a[aria-current]{background:linear-gradient(180deg,#ffffff10,#ffffff04);box-shadow:inset 0 -2px 0 var(--mt)}
+body.page-vet .pp-head .pp-rail a[aria-current] .t{color:var(--mt)}
+body.page-vet .pp-head *,body.page-vet .pp-head{box-sizing:border-box}
+body.page-vet .pp-head a{color:var(--mt)}
+body.page-vet .pp-head .pp-brand,body.page-vet .pp-head .pp-back{color:var(--head)}
+body.page-vet .pp-head .pp-rail a{color:var(--ink)}
+body.page-vet .pp-head img{max-width:100%;height:auto}
+body.page-vet .pp-head .pp-brand .medal img{height:100%}
+body.page-vet main > nav.vet-crumbs{max-width:1124px;margin:8px auto 10px;padding:0;text-align:center;font-size:.8rem}
+body.page-vet main > nav.vet-crumbs a{color:#c9d1de}
+body.page-vet .vet-hero.vwrap{box-sizing:border-box;width:calc(100% - 56px);max-width:1124px;margin-left:auto !important;margin-right:auto !important}
+@media (max-width:900px){
+body.page-vet .pp-head .pp-rail ul{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 12px 8px;gap:2px;scroll-snap-type:x proximity}
+body.page-vet .pp-head .pp-rail li{flex:none;width:92px;scroll-snap-align:start}
+body.page-vet .pp-head .pp-rail .t{font-size:.68rem}
+body.page-vet .pp-head .pp-rail ul::-webkit-scrollbar{display:none}
+}
+@media (max-width:720px){
+body.page-vet .pp-head .pp-wrap{padding:0 18px}
+body.page-vet .pp-head .pp-head-in{min-height:62px}
+body.page-vet .pp-head .pp-brand b{font-size:1.22rem}
+body.page-vet .pp-head .pp-brand .medal{width:36px;height:36px}
+body.page-vet .pp-head .pp-back{padding:0 12px 0 8px;font-size:.78rem}
+body.page-vet .pp-head .pp-back .lg{display:none}
+body.page-vet .pp-head .pp-back .sm{display:inline}
+body.page-vet .vet-hero.vwrap{width:calc(100% - 36px)}
+body.page-vet main > nav.vet-crumbs{width:calc(100% - 36px)}
+}
+}
+@media print{body.page-vet .pp-head,body.page-vet main > nav.vet-crumbs{display:none!important}}
+@media screen{
+body.page-vet .pp-head .pp-rail .ic{width:32px;height:32px}
+body.page-vet .pp-head .pp-back{display:inline-flex;justify-content:center;gap:9px;min-height:42px;font-family:var(--disp);letter-spacing:.02em}
+/* Compact spacing keeps emergency search and poison-control calls high on the page. */
+body.page-vet main > nav.vet-crumbs{margin:4px auto 6px}
+body.page-vet .vet-hero.vwrap{padding-top:2px !important;padding-bottom:4px !important;margin-bottom:12px !important}
+body.page-vet .vet-icon{width:40px;height:40px;margin-bottom:0}
+body.page-vet .vet-badge{min-height:36px;margin-top:4px;margin-bottom:4px;padding-top:4px !important;padding-bottom:4px !important}
+body.page-vet .vet-box-h{padding-top:10px;padding-bottom:12px;margin-bottom:10px !important}
+body.page-vet .vet-box-h h2::after{margin-top:6px}
+body.page-vet :is(.cmd-find,.cmd-calls){padding-top:12px;padding-bottom:12px}
+body.page-vet .vet-search-label{margin-bottom:4px}
+@media (max-width:860px){
+ body.page-vet .vet-globe-btn{margin-top:4px;padding-top:0}
+ body.page-vet .vet-box-grid{gap:8px}
+ body.page-vet :is(.cmd-find,.cmd-calls){padding-bottom:8px}
+}
+}
+
+/* Readable text only on the six recoloured section palettes. */
+@media screen{
+.gazette .edition::before{display:none !important}
+.gazette .edition-bar,
+.gazette .edition-bar :is(span,time){color:#FFFFFF !important}
+.gazette .edition-bar .sep{opacity:1 !important}
+.gazette .an-article :is(p,li,ul,ol,span,strong,em,time,cite,figcaption,blockquote,dd,dt,td,th):not(.an-card *,button *,.ev-video-play *){
+ color:#FFFFFF !important;
+ -webkit-text-fill-color:#FFFFFF !important;
+}
+.gazette .an-article .an-kicker .an-stamp{color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;border-color:#FFF3B0 !important}
+.gazette .an-article a,
+.gazette .an-article a :is(span,strong,em){color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+.gazette .an-article .an-lead::first-letter{color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+
+body.page-vet :is(.vet-hero,.vet-box-h,.cmd-find,.cmd-calls,.line-card,.triage,.lost-card,.phrases,.e-card) :is(.vet-search-label,.vet-search-ex,.globe-hint,.cmd-fee,.save-note,.lf-lede),
+body.page-vet .e-card .units label.u span,
+body.page-lf details.lf-card :is(.lf-sum,.lf-src){color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+body.page-lf details.lf-card :is(.eyebrow,.lf-src a){color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar .pwp-lang-bar__crumb,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pwp-lang-bar .pwp-lang-bar__crumb *,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .pj3-hero .pj3-eyebrow{color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+
+body.page-adoption .pwp-an-main .growth-hero .pwp-an-eyebrow,
+body.page-adoption .pwp-an-main :is(.gcard,.adopt-card,.story-card,.adopt-empty) a:not(.adopt-card){color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+body.page-adoption .pwp-an-main :is(.growth-hero,.gcard,.adopt-card,.story-card,.adopt-empty) .sub{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+body.page-adoption .pwp-an-main :is(.growth-hero,.gcard,.adopt-card,.story-card,.adopt-empty) .pwp-an-eyebrow{color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important}
+}
+
+@media screen{
+body.page-vet .pp-head .pp-brand .tm{font-family:inherit;font-weight:400;letter-spacing:inherit}
 }
