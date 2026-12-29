@@ -1422,6 +1422,10 @@ body:has(.st-filters) .st-card{
 }
 /* /stays/: photo strip framed on the subject (dog, cat, porch) instead of the paving stones */
 body:has(.st-filters) .st-banner img{object-position:50% 58% !important}
+/* desktop strip is only ~70px tall (16/1): frame it on the dog and cat faces, not the paving */
+@media (min-width:1100px){
+  body:has(.st-filters) .st-banner img{object-position:50% 40% !important}
+}
 /* /forum/ (all languages): title + intro in a Sapphire concave frame */
 body.page-forum .pj3-hero{
   border:1px solid transparent !important;
@@ -1437,3 +1441,51 @@ body.page-forum .pj3-hero :is(.pj3-sub,.lead){color:#F8F4EA !important}
 @media (max-width:640px){
   body.page-forum .pj3-hero{padding:20px 22px 18px !important;border-image-width:16px !important}
 }
+
+/* ---- Computed-style sweep fixes (2026-12-29) ---- */
+/* Shop "View at Amazon" buttons: metallic pills → gold ogival cartouches */
+a.pp-btn{
+  border-radius:0 !important;
+  border:1px solid transparent !important;
+  background:transparent !important;
+  border-image:url(/assets/pwp-btn-gold.svg?v=20261229an2) 14 34 14 34 fill / 10px 22px stretch !important;
+  box-shadow:none !important;
+  color:#07162e !important;
+  padding:6px 22px !important;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,0.42));
+}
+/* 404 "Back to Pawpartout" pill → navy ogival cartouche */
+a.home{
+  border-radius:0 !important;
+  border:1px solid transparent !important;
+  background:transparent !important;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 14 34 fill / 11px 24px stretch !important;
+  box-shadow:none !important;
+  padding:8px 30px !important;
+}
+/* Lost & found checklist cards: rounded navy boxes → emerald concave frames */
+body.page-lf details.lf-card{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 18px stretch !important;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,0.42));
+}
+/* Form fields: small square corners instead of rounded 10–12px */
+.vet-search,
+body.page-vet input:not([type=radio]):not([type=checkbox]):not([type=file]),
+body.page-vet select,
+body.page-vet textarea,
+body.page-lf input:not([type=radio]):not([type=checkbox]):not([type=file]),
+body.page-lf select,
+body.page-lf textarea{
+  border-radius:3px !important;
+}
+/* Small tags / badges: pill shape → small cut corners */
+.st-b, .ev-b, .pp-card-tag, .pp-badge, .units span, .units label{
+  border-radius:2px !important;
+}
+/* Rounded right corners on quote / note blocks → square */
+blockquote.squote, p.why-not{border-radius:0 !important}
+/* Adoption story illustration: 10px rounded corners → square */
+.story-card__illu img, img.story-card__illu, .story-card__illu{border-radius:2px !important}
