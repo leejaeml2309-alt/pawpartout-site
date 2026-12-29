@@ -248,7 +248,7 @@ body.page-books .metal-rose{--m:var(--rose);--mt:#f0c4b6;--mbtn:#fff0ea,#efbfb0 
 body.page-books .pp-wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 body.page-books .mo{display:block;width:100%;height:100%;overflow:visible}
 body.page-books .mtext{background:linear-gradient(170deg,var(--m));-webkit-background-clip:text;background-clip:text;color:transparent}
-body.page-books .pp-head{position:relative;z-index:5;background:linear-gradient(180deg,#04091cf2,#071330e6);border-bottom:1px solid transparent;
+body.page-books .pp-head{position:relative;z-index:5;background:var(--pwp-page-navy);border-bottom:1px solid transparent;
  border-image:linear-gradient(90deg,transparent,#d6b25e88 20%,#f3d98f 50%,#d6b25e88 80%,transparent) 1}
 body.page-books .pp-head-in{display:flex;align-items:center;gap:18px;min-height:72px}
 body.page-books .pp-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--head);min-height:48px}

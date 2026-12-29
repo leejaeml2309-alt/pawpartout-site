@@ -8,7 +8,7 @@ html{scroll-behavior:smooth}
 html.pp-rosace-pending{visibility:hidden}
 /* no-js fallback: keep the top petal labels out from under the viewport edge */
 #wheel,#rosace{scroll-margin-top:4.75rem}
-body{margin:0;background:var(--nv);color:var(--ink);font:400 1rem/1.55 var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--pwp-page-navy);color:var(--ink);font:400 1rem/1.55 var(--text);-webkit-font-smoothing:antialiased}
 a{color:var(--au-l)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--au);color:var(--nv);padding:8px 12px;z-index:9}
 .skip:focus{left:8px}
@@ -16,7 +16,7 @@ a{color:var(--au-l)}
 :focus-visible{outline:2px solid var(--au-l);outline-offset:3px}
 
 /* light, optional top bar of its own */
-.vbar{border-bottom:1px solid #d9b76526;background:#050e26cc;backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+.vbar{border-bottom:1px solid #d9b76526;background:var(--pwp-page-navy);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
 .vbar-in{display:flex;align-items:center;gap:16px;min-height:64px}
 .vbrand{min-height:48px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head);font:400 1.15rem var(--disp)}
 .vbrand svg{width:28px;height:28px;color:var(--au)}
@@ -86,7 +86,7 @@ a.door:hover{border-color:var(--au-l)}
 .door.soon .dot{color:#c9cfdb;box-shadow:inset 0 0 0 1.5px #d9b76577}
 .door .tag{flex:none;font:700 .6rem var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--au);border:1px dashed var(--au);border-radius:99px;padding:4px 8px;white-space:nowrap}
 
-.vfoot{border-top:1px solid #d9b76526;background:var(--nv3)}
+.vfoot{border-top:1px solid #d9b76526;background:var(--pwp-page-navy)}
 .vfoot-in{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-top:18px;padding-bottom:22px;font-size:.82rem;color:var(--mut)}
 .vfoot p{margin:0}
 .vfoot-links,.vfoot nav{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0}
@@ -96,7 +96,7 @@ a.door:hover{border-color:var(--au-l)}
 .vfoot a{color:var(--mut)}
 
 /* ===== the gold rosace (both variants) ===== */
-body{background:radial-gradient(ellipse 70% 55% at 50% 34%,#12306a 0%,#0a1d48 35%,#050d26 75%) fixed,#050d26}
+body{background:var(--pwp-page-navy)}
 .orbit circle{fill:none;stroke:#d9b765;stroke-opacity:.28;stroke-width:1.2;stroke-dasharray:2 10}
 .flower{will-change:transform}
 .flower .g-shadow{filter:url(#vShadow)}
