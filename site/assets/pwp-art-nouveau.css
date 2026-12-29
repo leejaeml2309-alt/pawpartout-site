@@ -1880,3 +1880,279 @@ body:has(.cm-card > .cm-credit) .cm-card{
  /* Keep section colour for category counts. */
  :root body section.pp-sec.metal-copper .pp-band p.k{color:#f8d1b6 !important;}
 }
+
+/* ============================================================================
+   2026-12-29 an13 · Complete the approved Art Nouveau design on remaining pages
+   ============================================================================ */
+@media screen {
+html body.page-books .hero.books-hero-banner :is(.books-hero-bg),
+html body.page-books .hero.books-hero-banner::after{inset:1px !important}
+/* /books/: concave photo corners and an unbroken double-gold frame above the photo */
+html body.page-books .hero.books-hero-banner :is(.books-hero-bg),
+html body.page-books .hero.books-hero-banner::after{
+ -webkit-mask-image:
+  radial-gradient(circle at 0 0,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 100% 0,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 0 100%,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 100% 100%,transparent 15px,#000 15.7px);
+ -webkit-mask-composite:source-in;
+ mask-image:
+  radial-gradient(circle at 0 0,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 100% 0,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 0 100%,transparent 15px,#000 15.7px),
+  radial-gradient(circle at 100% 100%,transparent 15px,#000 15.7px);
+ mask-composite:intersect;
+}
+html body.page-books .hero.books-hero-banner::before{
+ content:"" !important;display:block !important;
+ position:absolute !important;inset:-1px !important;z-index:3 !important;
+ pointer-events:none !important;box-sizing:border-box !important;
+ border:1px solid transparent !important;border-radius:0 !important;
+ border-image:url(/assets/pwp-photo-concave-gold.svg?v=20261229an4) 28 / 22px stretch !important;
+}
+
+/* /news/: remove the pale paper halo left from the previous design */
+html body .gazette .edition::before,
+html body .gazette .mast-title::before{content:none !important;display:none !important;background:none !important}
+
+/* Legal pages, camping article and sections without a jewel colour */
+html body main#main > .pp-prose,
+html body main#main > .cm-article-wrap.cm-article,
+html body main#main.vwrap.nf,
+html body main#main .tm-invite,
+html body.cm-lot main#main .cm-doors > li > a,
+html body main#main .an-article .ev-broadcast{
+ box-sizing:border-box !important;
+ background:transparent !important;
+ border:1px solid transparent !important;
+ border-radius:0 !important;
+ border-image:var(--pwp-jewel-sapphire) 28 fill / 20px stretch !important;
+ box-shadow:none !important;clip-path:none !important;
+ padding:30px 32px !important;
+ color:#F8F4EA !important;
+ filter:drop-shadow(0 10px 22px rgba(0,0,0,.42));
+}
+html body main#main > .pp-prose{margin-top:24px;margin-bottom:36px}
+html body main#main > .cm-article-wrap.cm-article{
+ border-image-source:var(--pwp-jewel-emerald) !important;
+ max-width:900px !important;margin:24px auto 40px !important;padding:36px 42px !important;
+}
+html body main#main.vwrap.nf{
+ max-width:760px !important;min-height:0 !important;
+ margin:48px auto !important;width:calc(100% - 32px) !important;
+ padding:42px 32px !important;
+}
+html body main#main .tm-invite,
+html body main#main .an-article .ev-broadcast{border-image-source:url(/assets/pwp-frame-concave.svg?v=20261229an2) !important}
+html body.cm-lot main#main .cm-doors > li > a{
+ border-image:var(--pwp-jewel-emerald) 28 fill / 16px stretch !important;
+ height:100%;padding:18px 16px !important;
+}
+
+html body main#main:has(> .pp-prose) > .pp-hero{border-image-source:var(--pwp-jewel-sapphire) !important}
+html body main#main .an-article .ev-broadcast{padding:24px 26px 14px !important}
+
+html body main#main :is(.pp-prose,.cm-article,.tm-invite,.ev-broadcast) :is(p,li,div,span,td,th),
+html body main#main :is(.pp-prose,.cm-article,.tm-invite,.ev-broadcast),
+html body main#main.vwrap.nf > p{
+ color:#F8F4EA !important;
+}
+html body main#main :is(.pp-prose,.cm-article,.tm-invite,.ev-broadcast) :is(h1,h2,h3,h4),
+html body main#main :is(.pp-prose,.cm-article,.tm-invite,.ev-broadcast) a,
+html body.cm-lot main#main .cm-doors .cm-door-k,
+html body main#main.vwrap.nf > p.eyebrow{
+ color:#FFF3B0 !important;
+}
+html body main#main .pp-prose > :first-child,
+html body main#main .pp-prose > :first-child + h2{margin-top:0}
+
+/* Forum, all languages. Section colours for forum, news, events, memories and adoptions are handled separately. */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth{
+ background:transparent !important;padding:0 !important;margin:0 !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .fauth::before{content:none !important;display:none !important}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > :is(.note,.warn,.verified),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > section:is(#rules-en,#ko,#adm,#acc-in),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard{
+ position:relative !important;isolation:isolate !important;box-sizing:border-box !important;
+ background:transparent !important;border:0 !important;border-radius:0 !important;
+ box-shadow:none !important;clip-path:none !important;
+ padding:24px 28px !important;margin:20px 0 !important;color:#F8F4EA !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1{text-align:center !important;padding:22px 28px !important;margin:16px 0 0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > :is(.note,.warn,.verified)::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > section:is(#rules-en,#ko,#adm,#acc-in)::before,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard::before{
+ content:"" !important;display:block !important;position:absolute !important;inset:0 !important;
+ box-sizing:border-box !important;pointer-events:none !important;z-index:-1;
+ background:none !important;border-radius:0 !important;box-shadow:none !important;
+ border:20px solid transparent !important;
+ border-image:url(/assets/pwp-frame-concave.svg?v=20261229an2) 28 fill / 20px stretch !important;
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist{list-style:none !important;padding:0 !important;margin:20px 0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard{display:block !important;margin:0 0 18px !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard:first-child{margin-top:0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard > :first-child{margin-top:0}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard > :last-child{margin-bottom:0}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist[hidden],html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard[hidden]{display:none !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist .scard footer{position:static !important}
+
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.scard,#rules-en,#ko,#adm,#acc-in) :is(p,li,span),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > :is(.note,.warn,.verified),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > :is(.note,.warn,.verified) > p{color:#F8F4EA !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1,html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1 span,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.scard,#rules-en,#ko,#adm,#acc-in) :is(h2,h3,h4){color:#FFF3B0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.scard,#rules-en,#ko,#adm,#acc-in) a:not(.fbtn):not([class*="btn"]),
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .scard .ftag{color:#FFF3B0 !important}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > section#acc-in .fform{margin-left:0;margin-right:0}
+
+/* Dialogs: product sheets, camping/event sheets and books */
+html body dialog#pp-shelf-modal .pp-shelf-modal-panel,
+html body dialog#pp-catalog-modal .pp-modal-panel{
+ box-sizing:border-box !important;
+ background:transparent !important;
+ border:1px solid transparent !important;border-radius:0 !important;
+ border-image:var(--pwp-jewel-teal) 28 fill / 20px stretch !important;
+ box-shadow:none !important;clip-path:none !important;
+ padding:30px 32px 28px !important;
+ color:#F8F4EA !important;
+}
+html body.page-books dialog#pp-catalog-modal{
+ border:0 !important;border-image:none !important;background:transparent !important;filter:none !important;
+}
+html body.page-books dialog#pp-catalog-modal .pp-modal-panel{border-image-source:var(--pwp-jewel-amber) !important}
+html body:is(.pwp-sec-camping,.cm-lot) dialog#pp-shelf-modal .pp-shelf-modal-panel{border-image-source:var(--pwp-jewel-emerald) !important}
+html body dialog:is(#pp-shelf-modal,#pp-catalog-modal) :is(.pp-shelf-modal-main,.pp-detail-body) :is(p,li,div),
+html body dialog:is(#pp-shelf-modal,#pp-catalog-modal) details.pp-size,
+html body dialog:is(#pp-shelf-modal,#pp-catalog-modal) details.pp-size summary{
+ color:#F8F4EA !important;
+}
+html body dialog:is(#pp-shelf-modal,#pp-catalog-modal) h2,
+html body dialog:is(#pp-shelf-modal,#pp-catalog-modal) :is(.pp-shelf-modal-main,.pp-detail-body) a:not(.pp-btn):not(.pp-buy){
+ color:#FFF3B0 !important;
+}
+html body dialog#pp-shelf-modal .pp-tip{
+ border-radius:0 !important;background:rgba(5,16,36,.28) !important;
+ border:0 !important;border-left:2px solid rgba(255,243,176,.65) !important;
+}
+html body dialog#pp-shelf-modal .pp-shelf-modal-photo{
+ border-radius:0 !important;
+ -webkit-mask-image:
+  radial-gradient(circle at 0 0,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 100% 0,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 0 100%,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 100% 100%,transparent 12px,#000 12.7px);
+ -webkit-mask-composite:source-in;
+ mask-image:
+  radial-gradient(circle at 0 0,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 100% 0,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 0 100%,transparent 12px,#000 12.7px),
+  radial-gradient(circle at 100% 100%,transparent 12px,#000 12.7px);
+ mask-composite:intersect;
+}
+html body.page-books dialog#pp-catalog-modal .pp-detail-cover,
+html body.page-books .pp-cover,
+html body.page-books .pp-spine,
+html body.page-books .pp-spine::after{border-radius:0 !important}
+
+/* Pointed ogival buttons for remaining controls */
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button.linkbtn,
+html body main#main :is(.ev-video-play,.units .u > span,.tm-lb-close),
+html body dialog :is(.pp-shelf-modal-close,.pp-modal-close),
+html body.page-books .pp-nav-btn,
+html body main#main .tm-play .disc{
+ box-sizing:border-box !important;
+ border:1px solid transparent !important;border-radius:0 !important;
+ background:transparent !important;
+ border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 14 34 fill / 10px 22px stretch !important;
+ box-shadow:none !important;clip-path:none !important;
+ color:#FFF3B0 !important;-webkit-text-fill-color:#FFF3B0 !important;
+ font-family:var(--disp) !important;
+ filter:drop-shadow(0 4px 10px rgba(0,0,0,.42));
+}
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button.linkbtn{
+ appearance:none;display:inline-flex !important;align-items:center;justify-content:center;
+ min-height:36px;padding:4px 22px !important;margin:4px 4px 0 0;
+ font-size:.88rem !important;line-height:1.3;cursor:pointer;text-decoration:none;
+}
+html body main#main .ev-video-play{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;padding:8px 28px !important;
+}
+html body main#main .units .u > span{
+ min-width:58px;min-height:42px;padding:4px 15px !important;
+ border-image-width:10px 14px !important;
+}
+html body main#main .units .u > input:checked + span{
+ border-image-source:url(/assets/pwp-btn-gold.svg?v=20261229an2) !important;
+ color:#07162e !important;-webkit-text-fill-color:#07162e !important;
+}
+html body dialog :is(.pp-shelf-modal-close,.pp-modal-close),
+html body main#main .tm-lb-close,
+html body.page-books .pp-nav-btn{
+ display:inline-flex !important;align-items:center;justify-content:center;
+ width:52px !important;height:40px !important;padding:0 !important;
+ border-image-width:9px 15px !important;
+}
+html body dialog :is(.pp-shelf-modal-close,.pp-modal-close){top:12px !important;right:12px !important}
+html body main#main .tm-play .disc{
+ width:80px !important;height:56px !important;
+ border-image-source:url(/assets/pwp-btn-gold.svg?v=20261229an2) !important;
+ border-image-width:10px 20px !important;color:#07162e !important;
+}
+html body :is(.pp-shelf-modal-close,.pp-modal-close,.tm-lb-close,.pp-nav-btn,.ev-video-play):hover,
+html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main button.linkbtn:hover{
+ border-image-source:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2) !important;
+}
+
+/* Form fields: same gold outline and square corners, without clipping focus indicators */
+html body.page-vet main#main :is(.f input,.f select,.f textarea),
+html body.page-vet main#main .vet-search{
+ border-radius:0 !important;
+ border:1px solid rgba(230,190,88,.72) !important;
+ background-color:#051428 !important;
+}
+html body.page-vet main#main .lf-sheet :is(input,select,textarea),
+html body.page-vet main#main .lf-sheet{border-radius:0 !important}
+html body.page-vet main#main :is(.vet-search,.f input,.f select,.f textarea):focus-visible{
+ outline:2px solid #FFF3B0 !important;outline-offset:2px !important;
+}
+html body main#main :is(.st-b,.ev-b,.pp-card-tag,.pp-badge,.pp-sponsored){border-radius:0 !important}
+html body main#main :is(.story-card__illu,.story-card__illu img,.cm-photo){border-radius:0 !important}
+
+@media(max-width:768px){
+ html body main#main > .pp-prose,
+ html body main#main > .cm-article-wrap.cm-article,
+ html body main#main.vwrap.nf,
+ html body main#main .tm-invite{padding:24px 20px !important}
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1,
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > :is(.note,.warn,.verified),
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > section:is(#rules-en,#ko,#adm,#acc-in),
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main .slist > li.scard{padding:20px 16px !important}
+ html body dialog#pp-shelf-modal .pp-shelf-modal-panel,
+ html body dialog#pp-catalog-modal .pp-modal-panel{
+  padding:66px 18px 22px !important;
+  border-image-width:16px !important;
+ }
+}
+
+/* Keep long words, source URLs and navigation labels inside narrow screens */
+@media(max-width:768px){
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main > h1,
+ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.page-forum main#main :is(.fpost,.fcomments,.fclist,.fclist *){
+  overflow-wrap:anywhere !important;min-width:0;
+ }
+ html body.page-adoption main#main details a{overflow-wrap:anywhere !important}
+ html body.page-adoption main#main .growth-hero h1{overflow-wrap:anywhere !important}
+ html body.page-adoption main#main a.plink--route{
+  max-width:100% !important;white-space:normal !important;
+  box-sizing:border-box !important;height:auto !important;
+ }
+}
+@media(max-width:360px){
+ html body.page-adoption main#main .growth-hero h1{font-size:clamp(1.5rem,8.5vw,2rem) !important}
+}
+}
