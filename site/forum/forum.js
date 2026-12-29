@@ -51,6 +51,14 @@
       if (lbl && el.querySelector(':scope > .pst, :scope > svg')) { lbl.textContent = out; return; }
       if (el.querySelector && el.querySelector('svg, .pst, img')) return;
       el.textContent = out;
+      if (/Pawpartout|PetPolicyCheck|IATA/.test(out)) {
+        el.textContent = '';
+        out.split(/(Pawpartout|PetPolicyCheck|IATA)/).forEach(function (part) {
+          if (/^(Pawpartout|PetPolicyCheck|IATA)$/.test(part)) {
+            var brand = document.createElement('span'); brand.setAttribute('translate', 'no'); brand.textContent = part; el.appendChild(brand);
+          } else if (part) el.appendChild(document.createTextNode(part));
+        });
+      }
     });
     (scope || document).querySelectorAll('[data-i18n-ph]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
@@ -162,7 +170,7 @@
   function author(x) { return (x && x.author && x.author.display_name) || 'Traveller'; }
   function postHref(p) { return C.static && C.static[p.id] ? BASE + C.static[p.id] : BASE + 'post.html?id=' + encodeURIComponent(p.id); }
   function tags(p) {
-    var out = ['topic', 'transport', 'species', 'weight', 'carrier', 'weather', 'season'].filter(function (g) { return p[g]; }).map(function (g) {
+    var out = ['topic', 'species', 'weight'].filter(function (g) { return p[g]; }).map(function (g) {
       return h('span', { 'class': 'ftag t-' + g, text: cat(g, p[g]) });
     });
     if (p.breed) out.push(h('span', { 'class': 'ftag', text: p.breed }));
@@ -584,7 +592,7 @@
         p.operator ? ' · ' + p.operator : '', route ? ' · ' + route : ''),
       h('span', { 'class': 'fex', text: excerpt(p.body, 220) }));
   }
-  var FILTERS = ['topic', 'transport', 'weather', 'season', 'carrier', 'species', 'weight', 'airline', 'plang', 'q']; // plang = post language (lang = UI language)
+  var FILTERS = ['topic', 'species', 'weight', 'plang', 'q']; // plang = post language (lang = UI language)
   function currentTopic() {
     try { return new URLSearchParams(location.search).get('topic') || ''; } catch (e) { return ''; }
   }
@@ -766,15 +774,15 @@
       for (var y = cy; y > cy - 6; y--) yr.add(new Option(String(y), String(y)));
     }
     function syncSpecies() { el.breed.setAttribute('list', 'breeds-' + (el.species.value || 'dog')); }
-    function syncTransport() { show($('subway-note'), el.transport.value === 'subway'); }
+    function syncTransport() { var note = $('subway-note'); if (note) show(note, !!el.transport && el.transport.value === 'subway'); }
     el.species.addEventListener('change', syncSpecies);
-    el.transport.addEventListener('change', syncTransport);
+    if (el.transport) el.transport.addEventListener('change', syncTransport);
     syncSpecies(); syncTransport();
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       msg(err, '');
       var v = function (k) { var x = el[k] && el[k].value.trim(); return x ? x : null; };
-      var row = { site: SITE_KEY, lang: v('lang') || L, topic: v('topic'), title: v('title') || '', body: v('body') || '', transport: v('transport') || 'other', species: v('species'),
+      var row = { site: SITE_KEY, lang: v('lang') || L, topic: v('topic'), title: v('title') || '', body: v('body') || '', transport: 'other', species: v('species'),
         breed: v('breed'), weight: v('weight'), carrier: v('carrier'), weather: v('weather'), season: v('season'),
         airline_slug: v('airline_slug'), operator: v('operator'), route_from: v('route_from'), route_to: v('route_to'),
         trip_date: v('trip_month') && v('trip_year') ? v('trip_year') + '-' + v('trip_month') + '-01' : null };
