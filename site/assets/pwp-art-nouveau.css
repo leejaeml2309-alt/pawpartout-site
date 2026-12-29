@@ -2421,3 +2421,14 @@ html body main .an-thematic-bar{
  box-sizing:border-box !important;
 }
 }
+
+/* Preview: night blue adoption content panels; title banners remain raspberry */
+@media screen{
+html body.pwp-an-page.page-adoption .pwp-an-main :is(.gcard,.adopt-card,.story-card,.adopt-empty):not(.growth-hero){
+ border-image-source:url(/assets/pwp-frame-concave-adoption-navy.svg?v=20261229adoptnavy1) !important;
+}
+html body.pwp-an-page.page-adoption .pwp-an-main .story-card .story-card__illu img{
+ border:2px solid #E8C878 !important;
+ box-sizing:border-box;
+}
+}
