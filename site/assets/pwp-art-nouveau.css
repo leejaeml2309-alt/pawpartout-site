@@ -2022,3 +2022,55 @@ body.page-adoption .pwp-an-main :is(.growth-hero,.gcard,.adopt-card,.story-card,
 @media screen{
 body.page-vet .pp-head .pp-brand .tm{font-family:inherit;font-weight:400;letter-spacing:inherit}
 }
+
+/* Paw News banner logo: same metallic glow as the Travel memories spiral. */
+@media screen{
+.gazette .masthead .mast-seal svg{filter:drop-shadow(0 0 6px rgba(230,190,88,0.32))}
+}
+
+/* /vet-24-7/ and its subpage: align every following section with the title banner. */
+@media screen{
+body.page-vet main > .vet-hero ~ .vwrap{
+  box-sizing:border-box;
+  width:calc(100% - 56px);
+  max-width:1124px;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  padding-left:0;
+  padding-right:0;
+}
+body.page-vet main > .vet-hero ~ .vwrap > :is(.lost-card,.why-not,.lf-sheet){
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+}
+body.page-vet :is(.btn-n,.line-card a[href^="tel:"]){white-space:nowrap}
+@media (max-width:720px){
+ body.page-vet main > .vet-hero ~ .vwrap{width:calc(100% - 36px)}
+}
+@media (max-width:360px){
+ body.page-vet :is(.vet-box-h,.cmd-find,.cmd-calls){padding-left:10px;padding-right:10px}
+ body.page-vet :is(.line-card,.triage,.phrases,.e-card){padding-left:14px;padding-right:14px}
+ body.page-vet .lost-card{padding-left:14px;padding-right:40px}
+ body.page-vet .e-card .f-grid{grid-template-columns:minmax(0,1fr)}
+}
+}
+
+/* Keep the search placeholder readable within the mobile margins. */
+@media screen and (max-width:430px){
+ body.page-vet .cmd-find #place{padding-left:7px;padding-right:7px}
+ body.page-vet .cmd-find #place::placeholder{font-size:12.5px;letter-spacing:-.1px}
+}
+@media screen and (max-width:360px){
+ body.page-vet .cmd-find #place::placeholder{font-size:11px;letter-spacing:-.3px}
+}
+@media screen and (max-width:360px){
+ body.page-vet .cmd-find #place{padding-left:5px;padding-right:5px}
+}
+@media screen and (max-width:360px){
+ body.page-vet .cmd-find .globe-caption{margin-top:4px}
+ body.page-vet .cmd-find .globe-hint{margin-top:2px}
+ body.page-vet .cmd-calls .btn-call{padding-left:14px !important;padding-right:14px !important}
+}
