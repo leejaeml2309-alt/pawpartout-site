@@ -725,3 +725,114 @@ body.pwp-an-page a:hover {
   color: var(--pwp-gold-hi);
   margin-top: 4px;
 }
+
+/* 2026-12-29 Forum quick-access .pj3-tiles clean grid (desktop 4-col, tablet 2-col, mobile 1-col, zero overlap) */
+body.pwp-an-page .pj3-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+body.pwp-an-page .pj3-tiles > li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+body.pwp-an-page .pj3-tiles > li > a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: rgba(5, 16, 36, 0.72);
+  border: 1px solid rgba(212, 175, 99, 0.28);
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+body.pwp-an-page .pj3-tiles > li > a:hover,
+body.pwp-an-page .pj3-tiles > li > a[aria-current="page"] {
+  border-color: var(--pwp-gold, #d4af63);
+  background: rgba(212, 175, 99, 0.1);
+}
+body.pwp-an-page .pj3-tiles .k {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pwp-gold, #d4af63);
+}
+body.pwp-an-page .pj3-tiles .t {
+  display: block;
+  font-family: var(--pwp-disp, Georgia, serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--pwp-ivory, #f4ebd9);
+  line-height: 1.25;
+}
+body.pwp-an-page .pj3-tiles .d {
+  display: block;
+  font-size: 0.81rem;
+  line-height: 1.42;
+  color: var(--pwp-muted, #9eb0c9);
+}
+@media (max-width: 900px) {
+  body.pwp-an-page .pj3-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  body.pwp-an-page .pj3-tiles {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* 2026-12-29 Discreet Art Nouveau bridge callout to PetPolicyCheck Travel Forum */
+body.pwp-an-page aside.pwp-pcc-bridge {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 14px 0 18px !important;
+  padding: 11px 16px !important;
+  background: linear-gradient(90deg, rgba(8, 28, 58, 0.92), rgba(10, 34, 68, 0.82)) !important;
+  border: 1px solid rgba(212, 175, 99, 0.48) !important;
+  border-radius: 10px !important;
+  font-size: 0.88rem;
+  color: var(--pwp-ink, #d4dce8);
+}
+body.pwp-an-page aside.pwp-pcc-bridge .pwp-pcc-bridge__q {
+  color: var(--pwp-ivory, #f4ebd9);
+  opacity: 0.94;
+}
+body.pwp-an-page aside.pwp-pcc-bridge a.pwp-pcc-bridge__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pwp-gold, #d4af63);
+  background: rgba(212, 175, 99, 0.14);
+  color: var(--pwp-gold-hi, #ecd086) !important;
+  font-weight: 700;
+  font-size: 0.83rem;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+body.pwp-an-page aside.pwp-pcc-bridge a.pwp-pcc-bridge__link:hover {
+  background: var(--pwp-gold, #d4af63);
+  color: #06152c !important;
+}
+@media (max-width: 640px) {
+  body.pwp-an-page aside.pwp-pcc-bridge {
+    padding: 10px 12px !important;
+    font-size: 0.84rem;
+  }
+}
