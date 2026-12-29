@@ -2476,3 +2476,9 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
  color:#06152c !important;-webkit-text-fill-color:#06152c !important;
 }
 }
+@media screen{
+html body.pwp-an-page.page-forum main#main .fcomments .fclist > li::marker,
+html body.pwp-an-page.page-forum main#main .fcomments .fclist li[id^="c-"]::marker{
+ content:"" !important;
+}
+}
