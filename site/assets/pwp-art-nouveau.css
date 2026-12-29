@@ -2521,3 +2521,10 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
  padding:17px 15px !important;
 }
 }
+
+/* /news/: 12px between the article count and "Open section" */
+@media screen{
+html body main .gazette .an-card.an-door .an-door-count{
+ margin-bottom:12px !important;
+}
+}
