@@ -1,0 +1,364 @@
+/* /camping/ — country panels, titled categories, pet badges, direct-access buttons.
+   30 December 2026 preview. Loaded after pwp-art-nouveau.css, only on /camping/. */
+
+/* Direct access: three ogival buttons */
+.cm-jump{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px 14px;
+  margin:22px 0 6px;
+}
+.cm-jump-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:150px;
+  min-height:46px;
+  padding:8px 30px;
+  box-sizing:border-box;
+  border:10px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 10px 24px stretch;
+  color:#F8F4EA;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.2;
+  letter-spacing:.04em;
+  text-decoration:none;
+  text-align:center;
+}
+.cm-jump-btn:hover{
+  border-image-source:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2);
+  color:#FFF3B0;
+}
+.cm-jump-btn:focus-visible,
+.cm-back a:focus-visible,
+.cm-pets-sum:focus-visible,
+.cm-pet-src a:focus-visible{
+  outline:3px solid #f0d58c;
+  outline-offset:3px;
+}
+@media (max-width:420px){
+  .cm-jump{gap:8px}
+  .cm-jump-btn{min-width:0;flex:1 1 28%;padding:8px 14px;font-size:15px}
+}
+
+/* Anchor targets clear the top edge */
+#usa,#canada,#gear{scroll-margin-top:18px}
+#usa:focus,#canada:focus,#gear:focus{outline:none}
+
+/* Country panels: emerald, like the Camping section */
+.cm-country{
+  margin:26px 0 30px;
+  padding:26px 26px 18px;
+  border:22px solid transparent;
+  border-radius:0;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 22px stretch;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.46));
+}
+.cm-country-h{
+  margin:0 0 18px;
+  text-align:center;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:34px;
+  line-height:1.15;
+  color:#FFF3B0;
+}
+.cm-country-n{
+  display:block;
+  margin-top:4px;
+  font-family:var(--cm-mono,"IBM Plex Mono",monospace);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#F8F4EA;
+}
+
+/* Category sub-panels: night-blue frame shared with the forum and adoption sub-panels */
+.cm-cat{
+  margin:0 0 20px;
+  padding:16px 16px 18px;
+  border:18px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) 28 fill / 18px stretch;
+}
+.cm-cat-h{
+  margin:0 0 14px;
+  text-align:center;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:24px;
+  line-height:1.2;
+  color:#FFF3B0;
+}
+.cm-cat-n{font-size:.8em;color:#F8F4EA}
+.cm-country .cm-grid,
+.cm-gear-cat .cm-grid{margin-left:auto;margin-right:auto}
+
+@media (max-width:639px){
+  .cm-country{padding:14px 4px 8px;border-width:16px;border-image-width:16px;margin:18px 0 22px}
+  .cm-country-h{font-size:28px}
+  .cm-cat{padding:10px 2px 10px;border-width:12px;border-image-width:12px;margin-bottom:14px}
+  .cm-cat-h{font-size:20px}
+}
+
+/* Back to top at the end of each part */
+.cm-back{margin:4px 0 0;text-align:center}
+.cm-back a,
+.pp-shelf-nav a.cm-back-like{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:6px 26px;
+  border:9px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 9px 22px stretch;
+  color:#F8F4EA;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-size:15px;
+  text-decoration:none;
+}
+.cm-back a:hover{color:#FFF3B0}
+
+/* Pet badges on the photo */
+.cm-spots .cm-card .cm-photo{overflow:visible}
+.cm-spots .cm-photo img{object-fit:cover}
+/* The badge strip is pulled up over the bottom of the photo; the opened rule follows the photo in normal flow */
+.cm-spots .cm-card > .cm-pets{
+  position:relative;
+  z-index:3;
+  margin:-78px 6px 0;
+}
+.cm-spots .cm-card > .cm-pets > .cm-pets-sum{position:relative}
+.cm-pets-sum{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2px;
+  list-style:none;
+  cursor:pointer;
+  padding:3px;
+  background:rgba(5,12,30,.82);
+  border:1px solid rgba(240,213,140,.75);
+  box-sizing:border-box;
+}
+.cm-pets-sum::-webkit-details-marker{display:none}
+.cm-pets-sum::marker{content:""}
+.cm-pet{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  padding:2px 3px;
+  color:#F8F4EA;
+  font-family:var(--text,"Inter",system-ui,sans-serif);
+  font-size:11px;
+  line-height:1.15;
+  text-align:left;
+}
+.cm-pet-ico{flex:0 0 auto;width:16px;height:16px;fill:#FFF3B0}
+.cm-pet-t{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 4px;min-width:0;align-items:baseline}
+.cm-pet-t b{font-weight:600;color:#FFF3B0}
+.cm-pet-s{white-space:nowrap}
+.cm-pet[data-state="accepted"] .cm-pet-s{color:#B9F2C8}
+.cm-pet[data-state="check"] .cm-pet-s{color:#FFE08A}
+.cm-pet[data-state="no"] .cm-pet-s{color:#FFC1B8}
+.cm-pets-more{
+  grid-column:1 / -1;
+  text-align:center;
+  font-family:var(--cm-mono,"IBM Plex Mono",monospace);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#FFF3B0;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.cm-pets[open] .cm-pets-more::after{content:" ▴"}
+.cm-pets:not([open]) .cm-pets-more::after{content:" ▾"}
+
+/* Opened rule: a night-blue panel over the card, below the photo */
+.cm-pet-rule{
+  position:relative;
+  margin:6px -4px 0;
+  padding:10px 10px 8px;
+  box-sizing:border-box;
+  background:#07122d;
+  border:1px solid #E8C878;
+  box-shadow:0 10px 22px rgba(0,0,0,.55);
+  color:#F8F4EA;
+  text-align:left;
+}
+.cm-spots .cm-card{position:relative}
+.cm-pet-rule p{margin:0 0 6px;text-align:left;font-size:12.5px;line-height:1.4;color:#F8F4EA}
+.cm-pet-line{display:flex;flex-wrap:wrap;gap:4px 12px}
+.cm-pet-line b{color:#FFF3B0}
+.cm-spots .cm-card .cm-pet-rule .cm-rule{display:block !important;font-size:12.5px;height:auto !important;max-height:none !important;overflow:visible !important}
+.cm-pet-rule .cm-k{color:#FFF3B0;font-weight:600;margin-right:4px}
+.cm-pet-src{font-size:12px !important}
+.cm-pet-src a{color:#FFF3B0;text-decoration:underline}
+
+/* Wider cards so the badges on the photo stay readable */
+.cm-country .cm-grid.cm-spots,
+.cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(3,minmax(0,1fr)) !important;width:100% !important}
+@media (max-width:1099px){
+  .cm-country .cm-grid.cm-spots,
+  .cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:639px){
+  .cm-country .cm-grid.cm-spots,
+  .cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:639px){
+  .cm-pet{font-size:10.5px;gap:3px;padding:1px 2px}
+  .cm-pet-ico{width:13px;height:13px}
+  .cm-pet-t{flex-direction:column;gap:0}
+}
+@media (max-width:359px){
+  .cm-country .cm-grid.cm-spots{grid-template-columns:minmax(0,1fr) !important}
+  .cm-pet-t{flex-direction:row;gap:0 4px}
+}
+
+/* Rules kept from the former filter-panel selector, now that the panel is gone */
+body.pwp-sec-camping .cm-doors a{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 16px stretch !important;
+  box-shadow:none !important;
+  color:#F8F4EA !important;
+}
+body.pwp-sec-camping .cm-doors a .cm-door-k{color:#FFF3B0 !important}
+body.pwp-sec-camping .cm-card .cm-credit{
+  height:auto !important;
+  margin-bottom:8px !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:anywhere;
+}
+body.pwp-sec-camping .cm-grid > li,
+body.pwp-sec-camping .cm-card{height:auto !important;max-height:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+
+/* ---------- Review fixes, 30 Dec 2026 ---------- */
+
+/* Pictograms: dog in profile, cat face; legible at 18-20 px */
+.cm-pet-ico{width:20px;height:20px}
+
+/* Opened rule overlays the card: neighbours keep their size, nothing moves */
+.cm-spots .cm-card > .cm-pets{position:relative}
+.cm-spots .cm-card > .cm-pets > .cm-pet-rule{
+  position:absolute;
+  left:-4px;
+  right:-4px;
+  top:calc(100% + 6px);
+  z-index:8;
+  margin:0;
+}
+.cm-spots .cm-card,
+.cm-country .cm-grid.cm-spots > li,
+.cm-cat,
+.cm-country{overflow:visible}
+.cm-country .cm-grid.cm-spots > li:has(.cm-pets[open]),
+.cm-spots .cm-card:has(.cm-pets[open]){z-index:9;position:relative}
+.cm-cat:has(.cm-pets[open]){position:relative;z-index:5}
+
+/* Buttons align across a row: title block and credit block keep the same height */
+.cm-country .cm-grid.cm-spots .cm-card{display:flex;flex-direction:column}
+.cm-country .cm-grid.cm-spots .cm-body{display:flex;flex-direction:column;flex:1 1 auto}
+.cm-country .cm-grid.cm-spots .cm-actions{margin-top:auto !important}
+.cm-country .cm-grid.cm-spots .cm-title{
+  min-height:2.4em !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  hyphens:manual !important;
+}
+.cm-country .cm-grid.cm-spots .cm-card > .cm-credit{
+  min-height:56px !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+
+/* Mobile: one card per row, photo visible, status strip compact on the photo */
+@media (max-width:639px){
+  .cm-country .cm-grid.cm-spots{grid-template-columns:minmax(0,1fr) !important}
+  .cm-country .cm-grid.cm-spots > li{grid-column:auto}
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 10}
+  .cm-spots .cm-photo img{width:100%;height:100%;object-fit:cover}
+  .cm-spots .cm-card > .cm-pets{margin:-40px 10px 0}
+  .cm-pets-sum{
+    grid-template-columns:auto auto 1fr;
+    align-items:center;
+    gap:2px 10px;
+    padding:4px 8px;
+  }
+  .cm-pet{font-size:12.5px;gap:5px;padding:1px 0}
+  .cm-pet-ico{width:20px;height:20px}
+  .cm-pet-t{flex-direction:row;gap:0 4px}
+  .cm-pets-more{grid-column:auto;justify-self:end;align-self:center;white-space:nowrap}
+  .cm-country .cm-grid.cm-spots .cm-title{font-size:20px !important;min-height:0 !important}
+  .cm-country .cm-grid.cm-spots .cm-actions{flex-direction:row !important;flex-wrap:nowrap !important}
+  .cm-country .cm-grid.cm-spots .cm-btn{
+    flex:1 1 0 !important;
+    white-space:nowrap !important;
+    height:44px !important;
+    max-height:44px !important;
+    overflow-wrap:normal !important;
+  }
+  .cm-country .cm-grid.cm-spots .cm-card > .cm-credit{min-height:0 !important}
+}
+@media (max-width:359px){
+  .cm-pets-sum{grid-template-columns:auto auto;gap:2px 8px}
+  .cm-pets-more{grid-column:1 / -1;justify-self:center}
+  .cm-spots .cm-card > .cm-pets{margin:-58px 8px 0}
+}
+
+/* Mobile status strip: two compact lines inside the photo, nothing overlapping */
+@media (max-width:639px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 11}
+  .cm-pets-sum{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:3px 12px;
+    padding:5px 10px;
+  }
+  .cm-pet{min-width:0;overflow:hidden}
+  .cm-pet-t{flex-wrap:nowrap;white-space:nowrap}
+  .cm-pets-more{grid-column:1 / -1;justify-self:center}
+  .cm-spots .cm-card > .cm-pets{margin:-62px 12px 0}
+}
+@media (max-width:359px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:4 / 3.2}
+  .cm-pets-sum{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cm-pets-more{grid-column:1}
+  .cm-spots .cm-card > .cm-pets{margin:-74px 10px 0}
+}
+
+/* 360-639 px: stack the two statuses so each word stays fully visible */
+@media (max-width:639px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 12}
+  .cm-pets-sum{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cm-pet{overflow:visible}
+  .cm-pets-more{grid-column:1}
+  .cm-spots .cm-card > .cm-pets{margin:-76px 12px 0}
+}
+
+/* Mobile, one card per row: no neighbours, so the opened rule pushes the next card down instead of covering it */
+@media (max-width:639px){
+  .cm-spots .cm-card > .cm-pets > .cm-pet-rule{
+    position:relative;
+    left:auto;
+    right:auto;
+    top:auto;
+    margin:6px -4px 0;
+  }
+}

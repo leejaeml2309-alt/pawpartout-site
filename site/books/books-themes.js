@@ -1,4 +1,4 @@
-/* Pawpartout /books/ — thematic filter tabs.
+/* Pawpartout /books/ — category links (formerly thematic filter tabs).
    Progressive enhancement: without JS every non-pending shelf is visible in static HTML.
    Themes: all | travel | k9 | fiction | everyday | health | nutrition | sport
    A theme tab is shown only if at least one shelf of that theme contains cards, so the
@@ -79,39 +79,28 @@
       return t;
     }
 
-    function apply(t, updateHash) {
-      if (t !== 'all' && !counts[t]) t = 'all';
-      shelves.forEach(function (sh) {
-        var st = sh.getAttribute('data-theme-shelf');
-        var empty = cardsIn(sh) === 0;
-        var show = !empty && (t === 'all' || st === t);
-        if (show) sh.removeAttribute('hidden'); else sh.setAttribute('hidden', '');
-      });
-      sections.forEach(function (sec) {
-        var any = qsa(sec, '[data-theme-shelf]').some(function (sh) { return !sh.hasAttribute('hidden'); });
-        if (any) sec.removeAttribute('hidden'); else sec.setAttribute('hidden', '');
-      });
-      buttons.forEach(function (b) {
-        var on = b.getAttribute('data-theme-filter') === t;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      if (status) {
-        var total = t === 'all' ? Object.keys(counts).reduce(function (a, k) { return a + counts[k]; }, 0) : counts[t];
-        status.textContent = (t === 'all' ? 'All themes' : label(t)) + ' · ' + total + (total === 1 ? ' book' : ' books');
-      }
-      if (updateHash && window.history && history.replaceState) {
-        history.replaceState(null, '', t === 'all' ? location.pathname + location.search : '#theme-' + t);
-      }
-    }
-
+    // Category links (30 Dec 2026): no "All" button and no filtering. Every book stays
+    // visible; each link jumps to its titled category further down the page.
+    shelves.forEach(function (sh) {
+      if (cardsIn(sh) === 0) sh.setAttribute('hidden', ''); else sh.removeAttribute('hidden');
+    });
+    sections.forEach(function (sec) {
+      var any = qsa(sec, '[data-theme-shelf]').some(function (sh) { return !sh.hasAttribute('hidden'); });
+      if (any) sec.removeAttribute('hidden'); else sec.setAttribute('hidden', '');
+    });
     buttons.forEach(function (b) {
-      b.addEventListener('click', function () { apply(b.getAttribute('data-theme-filter'), true); });
+      b.classList.remove('is-on');
+      b.removeAttribute('aria-pressed');
+      b.addEventListener('click', function () {
+        var id = (b.getAttribute('href') || '').replace(/^#/, '');
+        var target = id && document.getElementById(id);
+        if (!target) return;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        window.setTimeout(function () { target.focus({ preventScroll: true }); }, 0);
+      });
     });
 
     bar.removeAttribute('hidden');
-    var h = (location.hash || '').replace(/^#theme-/, '');
-    apply(h && h !== location.hash ? h : 'all', false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

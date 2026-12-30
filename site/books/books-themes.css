@@ -388,3 +388,31 @@ body.page-books .pp-theme-head::before{
 /* v5: hero H1 keeps the gold gradient but its darkest stop is lifted #a06a18 -> #c8902a
    so the large title stays >= 4.5:1 on the native navy hero panel. */
 body.page-books .hero h1{background-image:linear-gradient(180deg,#fff3c0,#e8c05a 60%,#c8902a)}
+
+/* ---------- category links, 30 Dec 2026: "All" removed, 7 links (4 + 3 centred) ---------- */
+body.page-books a.pp-theme-tab{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+ text-decoration:none;cursor:pointer;
+}
+body.page-books .pp-theme-tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+body.page-books .pp-theme-tabs > li{grid-column:span 3}
+body.page-books .pp-theme-tabs > li:nth-child(5){grid-column:2 / span 3}
+@media (max-width:1023px) and (min-width:640px){
+ body.page-books .pp-theme-tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+}
+@media (max-width:639px){
+ body.page-books .pp-theme-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.page-books .pp-theme-tabs > li{grid-column:auto}
+ body.page-books .pp-theme-tabs > li:nth-child(5){grid-column:auto}
+ body.page-books .pp-theme-tabs > li:last-child{grid-column:1 / -1;width:calc(50% - 4px);justify-self:center}
+}
+body.page-books .pp-theme-title:focus{outline:none}
+body.page-books .pp-theme-title:focus-visible{outline:3px solid #f0e0b0;outline-offset:4px}
+/* The first link (Travel & Relocation) takes the medallion the former "All" button did not have */
+body.page-books .pp-theme-tabs li:first-child .pp-theme-tab{padding-left:18px !important;padding-right:26px !important}
+body.page-books .pp-theme-tabs li:first-child .pp-theme-tab::before{
+ content:"";display:inline-block;flex:0 0 26px;width:26px;height:26px;border-radius:50%;
+ border:1.3px solid #e6be58;background-color:#142d52;background-repeat:no-repeat;background-position:center;background-size:15px 15px;
+ box-shadow:inset 0 0 0 1.5px rgba(4,16,34,0.65),0 0 6px rgba(230,190,88,0.22);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6' fill='%23e6be58' fill-opacity='0.28'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23fff3b0'/%3E%3C/svg%3E");
+}

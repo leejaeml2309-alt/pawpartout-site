@@ -1,0 +1,38 @@
+/* /events/ — 30 Dec 2026: the three "All" buttons are removed and every filter group
+   is one aligned row: the label and the buttons share the same left-aligned grid. */
+.ev-filters .ev-fg{
+  display:grid !important;
+  grid-template-columns:6.4rem minmax(0,1fr);
+  align-items:center;
+  justify-items:start;
+  gap:8px 12px;
+  text-align:left;
+}
+.ev-filters .ev-flab{
+  flex:none;
+  width:auto;
+  text-align:left;
+  align-self:center;
+}
+.ev-filters .ev-pills{
+  justify-content:flex-start;
+  width:100%;
+  text-align:left;
+}
+.ev-filters .ev-status{justify-content:flex-start;text-align:left}
+.ev-filters .ev-count{text-align:left}
+@media (max-width:900px){
+  .ev-filters .ev-fg{grid-template-columns:5.4rem minmax(0,1fr)}
+  .ev-filters .ev-pills{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    padding-bottom:2px;
+  }
+  .ev-filters .ev-pill{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:420px){
+  .ev-filters .ev-fg{grid-template-columns:minmax(0,1fr);gap:6px}
+}
