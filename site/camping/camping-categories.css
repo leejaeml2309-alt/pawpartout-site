@@ -1,0 +1,811 @@
+/* /camping/ — country panels, titled categories, pet badges, direct-access buttons.
+   30 December 2026 preview. Loaded after pwp-art-nouveau.css, only on /camping/. */
+
+/* Direct access: three ogival buttons */
+.cm-jump{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px 14px;
+  margin:22px 0 6px;
+}
+.cm-jump-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:150px;
+  min-height:46px;
+  padding:8px 30px;
+  box-sizing:border-box;
+  border:10px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 10px 24px stretch;
+  color:#F8F4EA;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.2;
+  letter-spacing:.04em;
+  text-decoration:none;
+  text-align:center;
+}
+.cm-jump-btn:hover{
+  border-image-source:url(/assets/pwp-btn-navy-hover.svg?v=20261229an2);
+  color:#FFF3B0;
+}
+.cm-jump-btn:focus-visible,
+.cm-back a:focus-visible,
+.cm-pets-sum:focus-visible,
+.cm-pet-src a:focus-visible{
+  outline:3px solid #f0d58c;
+  outline-offset:3px;
+}
+@media (max-width:420px){
+  .cm-jump{gap:8px}
+  .cm-jump-btn{min-width:0;flex:1 1 28%;padding:8px 14px;font-size:15px}
+}
+
+/* Anchor targets clear the top edge */
+#usa,#canada,#gear{scroll-margin-top:18px}
+#usa:focus,#canada:focus,#gear:focus{outline:none}
+
+/* Country panels: emerald, like the Camping section */
+.cm-country{
+  margin:26px 0 30px;
+  padding:26px 26px 18px;
+  border:22px solid transparent;
+  border-radius:0;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 22px stretch;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.46));
+}
+.cm-country-h{
+  margin:0 0 18px;
+  text-align:center;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:34px;
+  line-height:1.15;
+  color:#FFF3B0;
+}
+.cm-country-n{
+  display:block;
+  margin-top:4px;
+  font-family:var(--cm-mono,"IBM Plex Mono",monospace);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#F8F4EA;
+}
+
+/* Category sub-panels: night-blue frame shared with the forum and adoption sub-panels */
+.cm-cat{
+  margin:0 0 20px;
+  padding:16px 16px 18px;
+  border:18px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) 28 fill / 18px stretch;
+}
+.cm-cat-h{
+  margin:0 0 14px;
+  text-align:center;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-weight:400;
+  font-size:24px;
+  line-height:1.2;
+  color:#FFF3B0;
+}
+.cm-cat-n{font-size:.8em;color:#F8F4EA}
+.cm-country .cm-grid,
+.cm-gear-cat .cm-grid{margin-left:auto;margin-right:auto}
+
+@media (max-width:639px){
+  .cm-country{padding:14px 4px 8px;border-width:16px;border-image-width:16px;margin:18px 0 22px}
+  .cm-country-h{font-size:28px}
+  .cm-cat{padding:10px 2px 10px;border-width:12px;border-image-width:12px;margin-bottom:14px}
+  .cm-cat-h{font-size:20px}
+}
+
+/* Back to top at the end of each part */
+.cm-back{margin:4px 0 0;text-align:center}
+.cm-back a,
+.pp-shelf-nav a.cm-back-like{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:6px 26px;
+  border:9px solid transparent;
+  border-radius:0;
+  border-image:url(/assets/pwp-btn-navy.svg?v=20261229an2) 14 34 fill / 9px 22px stretch;
+  color:#F8F4EA;
+  font-family:"Marcellus",Georgia,"Times New Roman",serif;
+  font-size:15px;
+  text-decoration:none;
+}
+.cm-back a:hover{color:#FFF3B0}
+
+/* Pet badges on the photo */
+.cm-spots .cm-card .cm-photo{overflow:visible}
+.cm-spots .cm-photo img{object-fit:cover}
+/* The badge strip is pulled up over the bottom of the photo; the opened rule follows the photo in normal flow */
+.cm-spots .cm-card > .cm-pets{
+  position:relative;
+  z-index:3;
+  margin:-78px 6px 0;
+}
+.cm-spots .cm-card > .cm-pets > .cm-pets-sum{position:relative}
+.cm-pets-sum{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2px;
+  list-style:none;
+  cursor:pointer;
+  padding:3px;
+  background:rgba(5,12,30,.82);
+  border:1px solid rgba(240,213,140,.75);
+  box-sizing:border-box;
+}
+.cm-pets-sum::-webkit-details-marker{display:none}
+.cm-pets-sum::marker{content:""}
+.cm-pet{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  padding:2px 3px;
+  color:#F8F4EA;
+  font-family:var(--text,"Inter",system-ui,sans-serif);
+  font-size:11px;
+  line-height:1.15;
+  text-align:left;
+}
+.cm-pet-ico{flex:0 0 auto;width:16px;height:16px;fill:#FFF3B0}
+.cm-pet-t{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 4px;min-width:0;align-items:baseline}
+.cm-pet-t b{font-weight:600;color:#FFF3B0}
+.cm-pet-s{white-space:nowrap}
+.cm-pet[data-state="accepted"] .cm-pet-s{color:#B9F2C8}
+.cm-pet[data-state="check"] .cm-pet-s{color:#FFE08A}
+.cm-pet[data-state="no"] .cm-pet-s{color:#FFC1B8}
+.cm-pets-more{
+  grid-column:1 / -1;
+  text-align:center;
+  font-family:var(--cm-mono,"IBM Plex Mono",monospace);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#FFF3B0;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.cm-pets[open] .cm-pets-more::after{content:" ▴"}
+.cm-pets:not([open]) .cm-pets-more::after{content:" ▾"}
+
+/* Opened rule: a night-blue panel over the card, below the photo */
+.cm-pet-rule{
+  position:relative;
+  margin:6px -4px 0;
+  padding:10px 10px 8px;
+  box-sizing:border-box;
+  background:#07122d;
+  border:1px solid #E8C878;
+  box-shadow:0 10px 22px rgba(0,0,0,.55);
+  color:#F8F4EA;
+  text-align:left;
+}
+.cm-spots .cm-card{position:relative}
+.cm-pet-rule p{margin:0 0 6px;text-align:left;font-size:12.5px;line-height:1.4;color:#F8F4EA}
+.cm-pet-line{display:flex;flex-wrap:wrap;gap:4px 12px}
+.cm-pet-line b{color:#FFF3B0}
+.cm-spots .cm-card .cm-pet-rule .cm-rule{display:block !important;font-size:12.5px;height:auto !important;max-height:none !important;overflow:visible !important}
+.cm-pet-rule .cm-k{color:#FFF3B0;font-weight:600;margin-right:4px}
+.cm-pet-src{font-size:12px !important}
+.cm-pet-src a{color:#FFF3B0;text-decoration:underline}
+
+/* Wider cards so the badges on the photo stay readable */
+.cm-country .cm-grid.cm-spots,
+.cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(3,minmax(0,1fr)) !important;width:100% !important}
+@media (max-width:1099px){
+  .cm-country .cm-grid.cm-spots,
+  .cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:639px){
+  .cm-country .cm-grid.cm-spots,
+  .cm-gear-cat .cm-grid.cm-gear{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:639px){
+  .cm-pet{font-size:10.5px;gap:3px;padding:1px 2px}
+  .cm-pet-ico{width:13px;height:13px}
+  .cm-pet-t{flex-direction:column;gap:0}
+}
+@media (max-width:359px){
+  .cm-country .cm-grid.cm-spots{grid-template-columns:minmax(0,1fr) !important}
+  .cm-pet-t{flex-direction:row;gap:0 4px}
+}
+
+/* Rules kept from the former filter-panel selector, now that the panel is gone */
+body.pwp-sec-camping .cm-doors a{
+  border:1px solid transparent !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  border-image:var(--pwp-jewel-emerald) 28 fill / 16px stretch !important;
+  box-shadow:none !important;
+  color:#F8F4EA !important;
+}
+body.pwp-sec-camping .cm-doors a .cm-door-k{color:#FFF3B0 !important}
+body.pwp-sec-camping .cm-card .cm-credit{
+  height:auto !important;
+  margin-bottom:8px !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:anywhere;
+}
+body.pwp-sec-camping .cm-grid > li,
+body.pwp-sec-camping .cm-card{height:auto !important;max-height:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+
+/* ---------- Review fixes, 30 Dec 2026 ---------- */
+
+/* Pictograms: dog in profile, cat face; legible at 18-20 px */
+.cm-pet-ico{width:20px;height:20px}
+
+/* Opened rule overlays the card: neighbours keep their size, nothing moves */
+.cm-spots .cm-card > .cm-pets{position:relative}
+.cm-spots .cm-card > .cm-pets > .cm-pet-rule{
+  position:absolute;
+  left:-4px;
+  right:-4px;
+  top:calc(100% + 6px);
+  z-index:8;
+  margin:0;
+}
+.cm-spots .cm-card,
+.cm-country .cm-grid.cm-spots > li,
+.cm-cat,
+.cm-country{overflow:visible}
+.cm-country .cm-grid.cm-spots > li:has(.cm-pets[open]),
+.cm-spots .cm-card:has(.cm-pets[open]){z-index:9;position:relative}
+.cm-cat:has(.cm-pets[open]){position:relative;z-index:5}
+
+/* Buttons align across a row: title block and credit block keep the same height */
+.cm-country .cm-grid.cm-spots .cm-card{display:flex;flex-direction:column}
+.cm-country .cm-grid.cm-spots .cm-body{display:flex;flex-direction:column;flex:1 1 auto}
+.cm-country .cm-grid.cm-spots .cm-actions{margin-top:auto !important}
+.cm-country .cm-grid.cm-spots .cm-title{
+  min-height:2.4em !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  hyphens:manual !important;
+}
+.cm-country .cm-grid.cm-spots .cm-card > .cm-credit{
+  min-height:56px !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+
+/* Mobile: one card per row, photo visible, status strip compact on the photo */
+@media (max-width:639px){
+  .cm-country .cm-grid.cm-spots{grid-template-columns:minmax(0,1fr) !important}
+  .cm-country .cm-grid.cm-spots > li{grid-column:auto}
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 10}
+  .cm-spots .cm-photo img{width:100%;height:100%;object-fit:cover}
+  .cm-spots .cm-card > .cm-pets{margin:-40px 10px 0}
+  .cm-pets-sum{
+    grid-template-columns:auto auto 1fr;
+    align-items:center;
+    gap:2px 10px;
+    padding:4px 8px;
+  }
+  .cm-pet{font-size:12.5px;gap:5px;padding:1px 0}
+  .cm-pet-ico{width:20px;height:20px}
+  .cm-pet-t{flex-direction:row;gap:0 4px}
+  .cm-pets-more{grid-column:auto;justify-self:end;align-self:center;white-space:nowrap}
+  .cm-country .cm-grid.cm-spots .cm-title{font-size:20px !important;min-height:0 !important}
+  .cm-country .cm-grid.cm-spots .cm-actions{flex-direction:row !important;flex-wrap:nowrap !important}
+  .cm-country .cm-grid.cm-spots .cm-btn{
+    flex:1 1 0 !important;
+    white-space:nowrap !important;
+    height:44px !important;
+    max-height:44px !important;
+    overflow-wrap:normal !important;
+  }
+  .cm-country .cm-grid.cm-spots .cm-card > .cm-credit{min-height:0 !important}
+}
+@media (max-width:359px){
+  .cm-pets-sum{grid-template-columns:auto auto;gap:2px 8px}
+  .cm-pets-more{grid-column:1 / -1;justify-self:center}
+  .cm-spots .cm-card > .cm-pets{margin:-58px 8px 0}
+}
+
+/* Mobile status strip: two compact lines inside the photo, nothing overlapping */
+@media (max-width:639px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 11}
+  .cm-pets-sum{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:3px 12px;
+    padding:5px 10px;
+  }
+  .cm-pet{min-width:0;overflow:hidden}
+  .cm-pet-t{flex-wrap:nowrap;white-space:nowrap}
+  .cm-pets-more{grid-column:1 / -1;justify-self:center}
+  .cm-spots .cm-card > .cm-pets{margin:-62px 12px 0}
+}
+@media (max-width:359px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:4 / 3.2}
+  .cm-pets-sum{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cm-pets-more{grid-column:1}
+  .cm-spots .cm-card > .cm-pets{margin:-74px 10px 0}
+}
+
+/* 360-639 px: stack the two statuses so each word stays fully visible */
+@media (max-width:639px){
+  .cm-spots .cm-card .cm-photo{aspect-ratio:16 / 12}
+  .cm-pets-sum{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cm-pet{overflow:visible}
+  .cm-pets-more{grid-column:1}
+  .cm-spots .cm-card > .cm-pets{margin:-76px 12px 0}
+}
+
+/* Mobile, one card per row: no neighbours, so the opened rule pushes the next card down instead of covering it */
+@media (max-width:639px){
+  .cm-spots .cm-card > .cm-pets > .cm-pet-rule{
+    position:relative;
+    left:auto;
+    right:auto;
+    top:auto;
+    margin:6px -4px 0;
+  }
+}
+
+
+/* ---------- Compact layout, 30 Dec 2026 ---------- */
+
+.cm-jump{margin:32px 0 32px !important}
+#parks{margin-top:0 !important}
+
+body.pwp-sec-camping .cm-country{
+  margin:14px 0 18px;
+  padding:12px 8px 10px;
+  border-width:16px;
+  border-image-width:16px;
+}
+body.pwp-sec-camping .cm-country-h{margin:0 0 8px;font-size:28px;line-height:1.1}
+body.pwp-sec-camping .cm-country-n{display:inline;margin:0 0 0 10px}
+body.pwp-sec-camping .cm-cat{
+  margin:0 0 12px;
+  padding:8px 6px 8px;
+  border-width:12px;
+  border-image-width:12px;
+}
+body.pwp-sec-camping .cm-cat-h{margin:0 0 8px;font-size:21px}
+body.pwp-sec-camping #parks,
+body.pwp-sec-camping #gear{margin-bottom:28px}
+body.pwp-sec-camping .cm-cat:has(+ .cm-back){margin-bottom:8px}
+body.pwp-sec-camping .cm-back{margin:0}
+body.pwp-sec-camping .cm-back a{min-height:34px;padding:2px 22px;font-size:14px;box-sizing:border-box}
+
+/* Cards */
+body.pwp-sec-camping #main .cm-cat ul.cm-grid{
+  --cols:3;
+  --gap:10px;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  align-items:stretch !important;
+  gap:var(--gap) !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0;
+  margin:0 auto !important;
+  padding:0 !important;
+  box-sizing:border-box;
+  list-style:none;
+}
+body.pwp-sec-camping #main .cm-cat ul.cm-grid > li{
+  flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important;
+  width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important;
+  max-width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)) !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box;
+  display:flex;
+}
+body.pwp-sec-camping #main .cm-cat .cm-card{
+  display:flex;
+  flex-direction:column;
+  width:100% !important;
+  min-width:0;
+  box-sizing:border-box;
+  padding:12px 12px 12px !important;
+  border-image-width:16px !important;
+  container-type:inline-size;
+  container-name:cmcard;
+}
+/* A 16px frame keeps the double gold edge; photos use the gained width */
+body.pwp-sec-camping #main .cm-cat .cm-card > .cm-photo{
+  width:100%;
+  flex:0 0 auto;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:4 / 3 !important;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+body.pwp-sec-camping #main .cm-cat .cm-photo img{width:100%;height:100%;object-fit:cover;display:block}
+body.pwp-sec-camping #main .cm-cat .cm-card > .cm-body{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  padding:8px 0 0 !important;
+  min-width:0;
+  box-sizing:border-box;
+}
+body.pwp-sec-camping #main .cm-cat .cm-title{
+  font-size:16px !important;
+  line-height:1.2 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  hyphens:manual !important;
+}
+body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-title{min-height:2.4em !important}
+
+/* Pet status: two lines, "Pet rule" beside them when there is room */
+body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-pets{
+  margin:-48px 4px 0 !important;
+  width:auto;
+  flex:0 0 auto;
+  container-type:normal;
+}
+body.pwp-sec-camping #main .cm-country .cm-pets-sum{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:1px 4px;
+  padding:3px 4px;
+  background:rgba(5,12,30,.88);
+}
+body.pwp-sec-camping #main .cm-country .cm-pet{
+  display:grid;
+  grid-template-columns:18px auto 1fr;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+  padding:0;
+  font-size:12px !important;
+  line-height:18px;
+  overflow:visible;
+}
+body.pwp-sec-camping #main .cm-country .cm-pet-ico{width:18px;height:18px}
+body.pwp-sec-camping #main .cm-country .cm-pet-t{
+  grid-column:2 / 4;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  gap:0 3px;
+  white-space:nowrap;
+  align-items:baseline;
+  font-size:12px;
+}
+body.pwp-sec-camping #main .cm-country .cm-pet-s{font-size:12px !important;line-height:18px}
+body.pwp-sec-camping #main .cm-country .cm-pet b{font-size:12px}
+body.pwp-sec-camping #main .cm-country .cm-pets-more{
+  display:block;
+  grid-column:1;
+  grid-row:auto;
+  justify-self:stretch;
+  width:100%;
+  text-align:center;
+  font-size:12px !important;
+  line-height:16px;
+  letter-spacing:0;
+  text-transform:none;
+  white-space:normal;
+}
+/* Default is 3 lines; adjust the offset below for the narrower layouts */
+body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-pets{margin-top:-61px !important}
+
+@container cmcard (min-width:197px){
+  body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-pets{margin-top:-45px !important}
+  body.pwp-sec-camping #main .cm-country .cm-pets-sum{
+    grid-template-columns:minmax(0,1fr) 48px;
+    grid-template-rows:auto auto;
+    gap:1px 4px;
+  }
+  body.pwp-sec-camping #main .cm-country .cm-pet{grid-column:1}
+  body.pwp-sec-camping #main .cm-country .cm-pets-more{
+    grid-column:2;
+    grid-row:1 / span 2;
+    align-self:center;
+  }
+}
+
+/* Action buttons */
+body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-actions{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  gap:5px !important;
+  width:100% !important;
+  margin-top:auto !important;
+  padding:7px 0 0 !important;
+  box-sizing:border-box;
+}
+body.pwp-sec-camping #main .cm-cat .cm-card .cm-btn{
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  min-height:34px !important;
+  height:auto !important;
+  max-height:none !important;
+  padding:5px 12px !important;
+  border-image-width:8px 11px !important;
+  font-size:12px !important;
+  line-height:1.25 !important;
+  letter-spacing:0 !important;
+  text-align:center;
+  white-space:normal !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+  overflow:visible !important;
+}
+body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-btn{
+  flex:1 1 0 !important;
+  width:auto !important;
+}
+@container cmcard (max-width:226px){
+  body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-actions{
+    flex-direction:column !important;
+    gap:4px !important;
+  }
+  body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-btn{
+    flex:0 0 auto !important;
+    width:100% !important;
+    min-height:30px !important;
+    padding:3px 14px !important;
+  }
+}
+
+body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-card > .cm-credit{
+  min-height:0 !important;
+  margin:6px 0 0 !important;
+  padding:5px 0 0 !important;
+  font-size:11px !important;
+  line-height:1.3 !important;
+  overflow-wrap:normal !important;
+  word-break:normal !important;
+}
+
+/* Desktop and tablet columns */
+@media (min-width:640px) and (max-width:779px){
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{--cols:2}
+}
+@media (min-width:780px) and (max-width:1099px){
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{--cols:3}
+}
+@media (min-width:1100px) and (max-width:1399px){
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{--cols:4}
+}
+@media (min-width:1400px){
+  body.pwp-sec-camping #main.pp-wrap{max-width:1440px !important;padding-left:24px !important;padding-right:24px !important}
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid.cm-spots{--cols:5}
+}
+
+/* Shop: horizontal product cards on wider screens, three separate categories */
+body.pwp-sec-camping #main .cm-gear-cat ul.cm-grid{--cols:3}
+body.pwp-sec-camping #main .cm-gear-cat .cm-card > .cm-photo{aspect-ratio:16 / 10 !important}
+body.pwp-sec-camping #main .cm-gear-cat .cm-actions{margin-top:auto !important;padding-top:6px !important;padding-bottom:0 !important}
+
+@media (min-width:1100px) and (max-width:1399px){
+  body.pwp-sec-camping #main .cm-gear-cat ul.cm-grid{--cols:3}
+}
+@media (min-width:1400px){
+  /* The three titled categories sit beside each other */
+  body.pwp-sec-camping #gear{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    column-gap:12px;
+  }
+  body.pwp-sec-camping #gear > *{grid-column:1 / -1}
+  body.pwp-sec-camping #gear > .cm-gear-cat{grid-column:auto;min-width:0;margin:0 0 10px}
+  body.pwp-sec-camping #main #gear .cm-gear-cat ul.cm-grid{--cols:1;--gap:8px}
+}
+@media (min-width:1400px){
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card{
+    flex-direction:row;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px !important;
+  }
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card > .cm-photo{
+    flex:0 0 36%;
+    width:36%;
+    aspect-ratio:4 / 3 !important;
+  }
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card > .cm-body{
+    padding:0 !important;
+    flex:1 1 0;
+  }
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-title{font-size:14px !important}
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-actions{padding-top:5px !important}
+}
+
+@media (min-width:640px) and (max-width:1399px){
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card > .cm-photo{aspect-ratio:16 / 9 !important}
+  body.pwp-sec-camping #main #gear .cm-gear-cat ul.cm-grid{--cols:3}
+}
+@media (min-width:640px) and (max-width:779px){
+  body.pwp-sec-camping #main #gear .cm-gear-cat ul.cm-grid{--cols:2}
+}
+
+/* Mobile: every category is one horizontal shelf */
+@media (max-width:639px){
+  body.pwp-sec-camping #main.pp-wrap{padding-left:10px !important;padding-right:10px !important}
+  body.pwp-sec-camping .cm-country{
+    margin:10px 0 14px;
+    padding:6px 0 6px;
+    border-width:12px;
+    border-image-width:12px;
+  }
+  body.pwp-sec-camping .cm-country-h{font-size:24px;margin-bottom:6px}
+  body.pwp-sec-camping .cm-cat{
+    padding:4px 0 2px;
+    border-width:10px;
+    border-image-width:10px;
+    margin-bottom:10px;
+  }
+  body.pwp-sec-camping .cm-cat-h{font-size:19px;margin-bottom:4px}
+  body.pwp-sec-camping .cm-jump{margin:28px 0 28px !important;gap:5px;flex-wrap:nowrap}
+  body.pwp-sec-camping .cm-jump-btn{
+    flex:1 1 auto;
+    min-width:0;
+    min-height:42px;
+    padding:4px 9px;
+    border-width:8px 10px;
+    border-image-width:8px 12px;
+    font-size:14px;
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-start !important;
+    align-items:stretch !important;
+    gap:10px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scroll-snap-type:x mandatory;
+    scroll-padding-left:4px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    padding:4px 4px 10px !important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(232,200,120,.85) rgba(255,255,255,.06);
+  }
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid::-webkit-scrollbar{height:5px}
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid::-webkit-scrollbar-thumb{background:rgba(232,200,120,.85)}
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid > li{
+    flex:0 0 80% !important;
+    width:80% !important;
+    max-width:80% !important;
+    scroll-snap-align:start;
+  }
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid:focus-visible{
+    outline:2px solid #f0d58c;
+    outline-offset:-2px;
+  }
+  body.pwp-sec-camping #main .cm-cat .cm-card{
+    padding:10px 10px 11px !important;
+    border-image-width:14px !important;
+  }
+  body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-pets > .cm-pet-rule{
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    width:auto;
+    margin:6px -4px 0 !important;
+    padding:8px;
+    box-shadow:none;
+  }
+  body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-title{
+    font-size:17px !important;
+    min-height:0 !important;
+  }
+  body.pwp-sec-camping #main .cm-cat .cm-card a:focus-visible,
+  body.pwp-sec-camping #main .cm-cat .cm-card summary:focus-visible{
+    outline:2px solid #f0d58c;
+    outline-offset:1px;
+  }
+
+  /* Shop shelves: photo beside the product text keeps each shelf short */
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card{
+    flex-direction:column;
+  }
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card > .cm-photo{aspect-ratio:16 / 9 !important}
+}
+@media (max-width:359px){
+  body.pwp-sec-camping #main.pp-wrap{padding-left:6px !important;padding-right:6px !important}
+  body.pwp-sec-camping .cm-country{border-width:10px;border-image-width:10px}
+  body.pwp-sec-camping .cm-cat{border-width:8px;border-image-width:8px}
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{padding-left:2px !important;padding-right:2px !important;gap:8px !important;scroll-padding-left:2px}
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid > li{flex-basis:82% !important;width:82% !important;max-width:82% !important}
+  body.pwp-sec-camping #main .cm-cat .cm-card{padding:10px 9px !important;border-image-width:13px !important}
+  body.pwp-sec-camping #main .cm-cat .cm-card > .cm-photo{aspect-ratio:4 / 3.3 !important}
+  body.pwp-sec-camping #main #gear .cm-gear-cat .cm-card > .cm-photo{aspect-ratio:16 / 9 !important}
+  body.pwp-sec-camping .cm-jump-btn{padding:4px 5px;border-left-width:6px;border-right-width:6px;border-image-width:7px 9px;font-size:13px}
+  body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-pets{margin-left:2px !important;margin-right:2px !important}
+}
+@media (prefers-reduced-motion:reduce){
+  body.pwp-sec-camping #main .cm-cat ul.cm-grid{scroll-behavior:auto}
+}
+
+/* "Pet rule" in the body font: one line when the card is wide enough,
+   two evenly stacked lines otherwise */
+body.pwp-sec-camping #main .cm-country .cm-pets-more{
+  font-family:var(--text,"Inter",system-ui,sans-serif);
+  font-weight:600;
+}
+@container cmcard (min-width:197px) and (max-width:215px){
+  body.pwp-sec-camping #main .cm-country .cm-pets-more{
+    text-decoration:none;
+    border-left:1px solid rgba(240,213,140,.45);
+    align-self:stretch;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+}
+@container cmcard (min-width:216px){
+  body.pwp-sec-camping #main .cm-country .cm-pets-sum{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+  body.pwp-sec-camping #main .cm-country .cm-pets-more{
+    width:auto;
+    white-space:nowrap;
+    padding-left:3px;
+  }
+}
+
+/* Desktop: slightly lower photos to save scrolling, status still covers under a third */
+@media (min-width:640px){
+  body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-photo{
+    aspect-ratio:3 / 2 !important;
+  }
+}
+@media (min-width:640px) and (max-width:1099px){
+  body.pwp-sec-camping #main .cm-country .cm-spots .cm-card > .cm-photo{
+    aspect-ratio:4 / 3 !important;
+  }
+}
+
+/* Align buttons regardless of photo-credit length */
+body.pwp-sec-camping #main .cm-country .cm-grid.cm-spots .cm-card > .cm-credit{
+  min-height:37px !important;
+  box-sizing:border-box;
+}
+/* An opened rule stays above the following country panel */
+@media (min-width:640px){
+  body.pwp-sec-camping .cm-country:has(.cm-pets[open]){
+    position:relative;
+    z-index:6;
+  }
+  body.pwp-sec-camping .cm-cat:has(.cm-pets[open]){
+    position:relative;
+    z-index:5;
+  }
+}
