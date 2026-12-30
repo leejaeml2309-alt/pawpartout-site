@@ -44,7 +44,10 @@
 
   root.querySelectorAll('.st-pill').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setGroup(btn.getAttribute('data-group'), btn.getAttribute('data-value'));
+      const group = btn.getAttribute('data-group');
+      const value = btn.getAttribute('data-value');
+      // Second click on the active filter clears it; with no filter every stay is shown.
+      setGroup(group, state[group] === value ? 'all' : value);
     });
   });
   if (resetBtn) {

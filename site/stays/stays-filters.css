@@ -1,0 +1,39 @@
+/* /stays/ — proposal, 30 Dec 2026: the three "All" buttons are removed and every filter
+   group is one aligned row: the label and the buttons share the same left-aligned grid. */
+.st-filters .st-fg{
+  display:grid !important;
+  grid-template-columns:6.4rem minmax(0,1fr);
+  align-items:center;
+  justify-items:start;
+  gap:8px 12px;
+  text-align:left;
+  width:100%;
+}
+.st-filters .st-flab{
+  flex:none;
+  width:auto;
+  margin:0;
+  text-align:left;
+}
+.st-filters .st-pills{
+  justify-content:flex-start;
+  width:100%;
+  text-align:left;
+}
+.st-filters .st-status{justify-content:flex-start;text-align:left;margin-left:0}
+.st-filters .st-count{text-align:left}
+@media (max-width:900px){
+  .st-filters .st-fg{grid-template-columns:5.4rem minmax(0,1fr)}
+  .st-filters .st-pills{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    padding-bottom:2px;
+  }
+  .st-filters .st-pill{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:420px){
+  .st-filters .st-fg{grid-template-columns:minmax(0,1fr);gap:6px}
+}
