@@ -449,6 +449,8 @@
     var colR = stage && stage.querySelector('.rf-col-r');
     var sec = layout && (layout.closest('.wheel-sec') || layout);
     if (!wheel || !layout || !stage || !colL || !colR || !sec) return;
+    var stories = document.getElementById('home-pet-travel-stories');
+    if (stories) { stories.style.width = ''; stories.style.marginLeft = ''; stories.style.marginRight = ''; }
     if (!window.matchMedia('(min-width: 1280px)').matches) {
       clear(stage);
       clear(colL);
@@ -478,6 +480,13 @@
     colR.style.top = '0px';
     colL.style.left = leftX + 'px';
     colR.style.left = rightX + 'px';
+    if (stories) {
+      var left = colL.getBoundingClientRect().left;
+      var right = colR.getBoundingClientRect().right;
+      stories.style.width = (right - left) + 'px';
+      stories.style.marginLeft = (left - sec.getBoundingClientRect().left - sec.clientLeft - parseFloat(getComputedStyle(sec).paddingLeft || 0)) + 'px';
+      stories.style.marginRight = '0';
+    }
   }
   window.addEventListener('resize', align);
   window.addEventListener('load', align);
