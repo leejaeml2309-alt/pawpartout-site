@@ -2548,3 +2548,30 @@ html body.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-page.pwp-an-pag
 html body #rosace .wheel .node.n-3 .lbl{translate:-4px 0;}
 html body #rosace .wheel .node.n-9 .lbl{translate:4px 0;}
 }
+
+/* Pet Travel Stories: existing concave night-blue sub-panel and ogival button */
+@media screen{
+html body main#main .pwp-an-panel.pwp-an-panel.pwp-stories-band{
+ box-sizing:border-box;
+ border-image-source:url(/assets/pwp-frame-concave-bg-night.svg?v=20261230fonduni1) !important;
+ border-radius:0 !important;
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+ margin:16px 0;color:var(--ink);
+}
+}
+html body main#main .pwp-stories-band p{margin:0;color:var(--ink);line-height:1.5}
+html body main#main .pwp-stories-band strong{color:var(--head);font-family:var(--disp);font-weight:400}
+html body main#main .pwp-stories-band .pp-card-cta{box-sizing:border-box;max-width:100%;text-align:center}
+html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{position:relative;z-index:1;margin:24px auto 0}
+@media (min-width:1280px){
+html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{width:calc(var(--W) + 2 * var(--gutter) + 2 * var(--col-w));}
+}
+@media (min-width:380px) and (max-width:1279px){
+html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{width:calc(4 * var(--frame) + 3 * var(--fgap));}
+}
+@media (max-width:379px){
+html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{width:calc(2 * var(--frame) + var(--fgap));}
+}
+@media (max-width:640px){
+html body main#main .pwp-stories-band{flex-direction:column;justify-content:center;text-align:center;}
+}
