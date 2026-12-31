@@ -2575,3 +2575,47 @@ html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{width:ca
 @media (max-width:640px){
 html body main#main .pwp-stories-band{flex-direction:column;justify-content:center;text-align:center;}
 }
+
+/* Homepage desktop: center the rosace group and balance the space above and below it.
+   The 1113–1279px range, portrait tablets and phones keep their existing layout. */
+@media screen and (min-width: 1280px), screen and (min-width: 1024px) and (max-width: 1112px){
+ html body main#main #rosace{
+   --home-vertical-gap:32px;
+   --home-label-overhang:calc(87px - .09 * var(--rosace-W));
+   padding-top:calc(var(--home-vertical-gap) + var(--home-label-overhang));
+ }
+ html body main#main #rosace .rf-layout > .wheel{
+   margin-left:auto;
+   margin-right:auto;
+ }
+}
+@media screen and (min-width:1280px){
+ html body main#main #rosace .rf-layout > .wheel{
+   margin-bottom:calc(var(--home-vertical-gap) + var(--home-label-overhang));
+ }
+ html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{
+   margin-top:0;
+   margin-right:0;
+ }
+}
+@media screen and (min-width:1024px) and (max-width:1112px){
+ html body main#main #rosace .rf-layout{
+   align-items:center;
+   justify-content:center;
+ }
+ html body main#main #rosace .rf-stage{
+   justify-content:center;
+ }
+ html body main#main #rosace .pwp-an-panel.pwp-an-panel.pwp-stories-band{
+   /* The photo row already has 14px of bottom padding. */
+   margin-top:calc(var(--home-vertical-gap) - 14px);
+   margin-left:auto;
+   margin-right:auto;
+ }
+}
+@media screen and (max-height:800px) and (min-width:1280px), screen and (max-height:800px) and (min-width:1024px) and (max-width:1112px){
+ html body main#main #rosace{
+   /* The intro paragraph already contributes a 2px bottom margin on short screens. */
+   padding-top:calc(var(--home-vertical-gap) + var(--home-label-overhang) - 2px);
+ }
+}
