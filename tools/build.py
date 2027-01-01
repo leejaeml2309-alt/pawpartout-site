@@ -188,7 +188,7 @@ gifts_body=f'''<p class="pp-crumbs"><a href="/">Pawpartout</a> › <a href="/sho
 </div>
 {portrait()}
 </section>
-<p class="pp-disc metal-rose"><svg viewBox="0 0 100 100" style="--mg:url(#m-rose)" aria-hidden="true"><use href="#g-hexafoil"/></svg><strong>{DISC}</strong> Links on this page are affiliate links. <a href="/affiliate-disclosure/">How that works</a>.</p>
+<p class="pp-disc metal-rose"><svg viewBox="0 0 100 100" style="--mg:url(#m-rose)" aria-hidden="true"><use href="#g-hexafoil"/></svg><strong>{DISC}</strong> Links on this page are affiliate links. <a href="/affiliate-disclosure/">How affiliate links work</a>.</p>
 <nav class="pp-jump metal-rose" aria-label="Gift categories"><ul>{''.join(jump)}</ul></nav>
 {''.join(secs)}
 {rule('rose')}
@@ -217,7 +217,7 @@ shop_body=f'''<p class="pp-crumbs"><a href="/">Pawpartout</a> › Paw Shop</p>
 </div>
 <div class="pp-medal metal-copper"><span class="halo"></span>{icon('hex','copper')}</div>
 </section>
-<p class="pp-disc metal-copper"><svg viewBox="0 0 100 100" style="--mg:url(#m-copper)" aria-hidden="true"><use href="#g-hex"/></svg><strong>{DISC}</strong> Shop links are affiliate links. <a href="/affiliate-disclosure/">How that works</a>.</p>
+<p class="pp-disc metal-copper"><svg viewBox="0 0 100 100" style="--mg:url(#m-copper)" aria-hidden="true"><use href="#g-hex"/></svg><strong>{DISC}</strong> Shop links are affiliate links. <a href="/affiliate-disclosure/">How affiliate links work</a>.</p>
 {rule('copper')}
 <a class="pp-feature metal-rose" href="/shop/gifts/">
 {portrait('ph','(max-width:720px) 120px, 160px')}

@@ -31,7 +31,7 @@
         <p class="pp-detail-buy">
          <a class="pp-buy" href="https://www.amazon.com/dp/ASIN?tag=pawpartout-20" rel="sponsored noopener" target="_blank">View on Amazon</a>
         </p>
-        <p class="pp-detail-aff">As an Amazon Associate I earn from qualifying purchases. <a href="/affiliate-disclosure/">How that works</a>.</p>
+        <p class="pp-detail-aff">As an Amazon Associate I earn from qualifying purchases. <a href="/affiliate-disclosure/">How affiliate links work</a>.</p>
        </div>
       </div>
      </article>
