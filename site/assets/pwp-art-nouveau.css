@@ -2619,3 +2619,22 @@ html body main#main .pwp-stories-band{flex-direction:column;justify-content:cent
    padding-top:calc(var(--home-vertical-gap) + var(--home-label-overhang) - 2px);
  }
 }
+
+/* Related internal links */
+p.pp-related-links {
+  margin: 24px 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+p.pp-related-links.vwrap {
+  margin-left: auto;
+  margin-right: auto;
+}
+p.pp-related-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media print {
+  p.pp-related-links { display: none; }
+}
