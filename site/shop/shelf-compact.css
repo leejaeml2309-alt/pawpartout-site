@@ -729,3 +729,13 @@ html.pp-shelf-modal-open body{overflow:hidden}
   .pp-shelf-modal-actions .cm-rules{flex:1 1 100%;width:100%}
 }
 
+
+/* pwp-320-fix 20270102: gift names were limited to 2 lines and clipped (20 names at 320 px, 3 at 360 px).
+   On phones the name area grows to fit the full name (at least 3 lines), with a slightly smaller size at 320-360 px so long words are not cut. */
+@media (max-width:480px){
+  h3.pp-name:has(> button.pp-shelf-open){height:auto;min-height:calc(var(--pp-name-size) * var(--pp-name-lh) * 3);max-height:none;overflow:visible}
+  h3.pp-name > button.pp-shelf-open{display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible;overflow-wrap:break-word}
+}
+@media (max-width:360px){
+  h3.pp-name > button.pp-shelf-open{font-size:.9rem}
+}
