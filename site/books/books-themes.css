@@ -416,3 +416,7 @@ body.page-books .pp-theme-tabs li:first-child .pp-theme-tab::before{
  box-shadow:inset 0 0 0 1.5px rgba(4,16,34,0.65),0 0 6px rgba(230,190,88,0.22);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5df98' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12,2 14.4,9.6 22,12 14.4,14.4 12,22 9.6,14.4 2,12 9.6,9.6' fill='%23e6be58' fill-opacity='0.28'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23fff3b0'/%3E%3C/svg%3E");
 }
+
+/* pwp-320-fix 20270102: author line (.pp-card-by) was one nowrap line cut with "…" (up to 375 px hidden at 320 px).
+   It now wraps on up to 4 lines; every card reserves the same 4-line author block so cards stay identical. */
+body.page-books .pp-card .pp-card-by{white-space:normal;text-overflow:clip;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:calc(1.4em * 4)}

@@ -832,3 +832,9 @@ body.pwp-an-page aside.pwp-pcc-bridge a.pwp-pcc-bridge__link:hover {
     font-size: 0.84rem;
   }
 }
+
+/* pwp-320-fix 20270102: adoption country grid used minmax(270px, 1fr); at 320 px the column stayed 270 px wide in a 238 px grid,
+   so the card stuck out by 32 px. The column can now shrink to the available width. */
+@media (max-width:480px){
+  .pwp-an-main .adopt-grid{grid-template-columns:minmax(0,1fr)}
+}
